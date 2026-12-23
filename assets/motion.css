@@ -3,7 +3,7 @@
 /* ---------- scroll progress ---------- */
 #progress{
   position:fixed;top:0;left:0;right:0;height:3px;z-index:90;
-  background:linear-gradient(90deg,#1F4FD8,#0E8F8A);
+  background:linear-gradient(90deg,#324FE3,#324FE3);
   transform:scaleX(0);transform-origin:0 50%;
   will-change:transform;pointer-events:none;
 }
@@ -59,7 +59,7 @@ header.site.scrolled{box-shadow:0 10px 30px -22px rgba(15,27,51,.55);border-bott
   .unit:hover .ph .tag{transform:translateY(-2px)}
 
   .btn{position:relative;overflow:hidden;transition:transform .22s cubic-bezier(.2,.7,.2,1),background .2s,border-color .2s,box-shadow .24s}
-  .btn:hover{transform:translateY(-1.5px);box-shadow:0 12px 24px -16px rgba(31,79,216,.85)}
+  .btn:hover{transform:translateY(-1.5px);box-shadow:0 12px 24px -16px rgba(50,79,227,.85)}
   .btn:active{transform:translateY(0)}
   .btn:after{
     content:"";position:absolute;inset:0;pointer-events:none;
