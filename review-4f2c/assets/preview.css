@@ -719,3 +719,6 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
 .jbody ul li{position:relative;padding-inline-start:15px;font-size:13px;line-height:1.8;color:#3A4453}
 .jbody ul li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#324EDE}
 .jcard .btn{margin-top:auto}
+/* build 56: only the clicked job card grows */
+.jobsgrid{align-items:start}
+.jcard{height:auto}

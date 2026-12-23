@@ -360,3 +360,15 @@
     if (e.key === "ArrowRight") go(current() - 1);
   });
 })();
+
+/* build 56: one job card expanded at a time */
+(function () {
+  var ds = [].slice.call(document.querySelectorAll("details.jmore"));
+  if (!ds.length) return;
+  ds.forEach(function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      ds.forEach(function (o) { if (o !== d && o.open) o.open = false; });
+    });
+  });
+})();
