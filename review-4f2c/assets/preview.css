@@ -604,3 +604,4 @@ nav.main a{font-size:14px}
 .jcard ul:not(.jmeta){direction:ltr;text-align:left;padding-inline-start:18px}
 .jcard .plab{text-align:left;direction:ltr}
 .js [data-rv]{opacity:0;transform:translateY(22px)}
+.js [data-rv].in{opacity:1;transform:none}
