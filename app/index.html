@@ -122,16 +122,22 @@ p.sub{color:var(--ink2);font-size:13.5px;margin:0 0 4px}
   width:34px;height:34px;border-radius:11px;background:var(--blue-soft);color:var(--blue);
   display:grid;place-items:center;font-size:16px;
 }
-.hcards{display:flex;gap:12px;overflow-x:auto;padding:2px 18px 6px;scroll-snap-type:x mandatory;-ms-overflow-style:none;scrollbar-width:none}
-.hcards::-webkit-scrollbar{display:none}
+.hcards{display:grid;gap:10px;padding:10px 18px 2px}
 .pcard{
-  flex:0 0 200px;scroll-snap-align:start;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;
-  text-align:right;padding:0;font-family:inherit;cursor:pointer;
+  display:flex;align-items:center;gap:12px;width:100%;
+  border:1px solid var(--line);border-radius:14px;background:#fff;
+  text-align:right;padding:10px;font-family:inherit;cursor:pointer;
 }
-.pcard img{width:100%;height:96px;object-fit:contain;background:#fff;display:block;padding:8px;border-bottom:1.5px solid var(--blue)}
-.pcard .b{padding:10px 12px 12px}
-.pcard b{display:block;font-size:14px}
+.pcard:active{background:#F5F7FE;border-color:rgba(50,79,227,.35)}
+.pcard .th{
+  flex:0 0 74px;width:74px;height:64px;border-radius:10px;overflow:hidden;
+  border:1px solid var(--line);background:#fff;display:grid;place-items:center;
+}
+.pcard img{width:100%;height:100%;object-fit:contain;display:block;padding:4px;background:#fff}
+.pcard .b{flex:1;min-width:0}
+.pcard b{display:block;font-size:14.5px;line-height:1.35}
 .pcard span{display:block;font-size:11.5px;color:var(--ink2);margin-top:3px;line-height:1.5}
+.pcard .cv{flex:0 0 auto;color:#C6CCDE;display:grid;place-items:center}
 
 /* ---------- lists ---------- */
 .seg{display:flex;gap:8px;margin:14px 0 4px}
@@ -606,8 +612,10 @@ function renderGrid(){
 function renderCards(){
   $("#hcards").innerHTML = PRODUCTS.map(function(p, i){
     return '<button class="pcard" onclick="openProduct(' + i + ')">' +
-      '<img src="../assets/products/' + p.k + '.jpg?v=6" alt="' + p.t + '">' +
-      '<div class="b"><b>' + p.t + '</b><span>' + p.d + '</span></div></button>';
+      '<div class="th"><img src="../assets/products/' + p.k + '.jpg?v=6" alt="' + p.t + '"></div>' +
+      '<div class="b"><b>' + p.t + '</b><span>' + p.d + '</span></div>' +
+      '<i class="cv"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i>' +
+      '</button>';
   }).join("");
 }
 
