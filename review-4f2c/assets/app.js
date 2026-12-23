@@ -144,7 +144,7 @@
       var box = document.getElementById("form-wrap");
       box.innerHTML =
         '<div class="success" role="status"><h3>وصلنا طلبك يا ' + name + "</h3>" +
-        "<p>تم استلام طلبك، وحد من فريق تمويل هيكلمك في خلال يومين عمل.</p>" +
+        "<p>تم استلام طلبك، وأحد أعضاء فريق تمويل سيتواصل معك خلال يومي عمل. بعد الموافقة يُنشأ حساب لك على التطبيق لمتابعة الطلب والأقساط والمدفوعات.</p>" +
         '<span class="ref">' + ref + "</span>" +
         '<p style="margin-top:16px"><a class="btn" href="calculator.html">احسب قسطك أثناء الانتظار</a></p></div>';
       box.scrollIntoView({ behavior: "smooth", block: "center" });
