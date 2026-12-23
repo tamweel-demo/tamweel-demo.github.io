@@ -538,7 +538,7 @@ body{background:#FDFCFA}
 .hprod .himg{height:150px;border-bottom:1.5px solid #324FE3}
 .hprod .himg img{padding:8px}
 .hprod .hb{padding:18px 18px 20px;gap:9px;justify-content:flex-start}
-.hprod h3{font-size:19px;line-height:1.45;margin:0;min-height:2.9em}
+.hprod h3{font-size:19px;line-height:1.45;margin:0;min-height:1.5em}
 .hprod p.hdesc{font-size:14.5px;line-height:1.7;color:var(--ink);margin:0;min-height:3.4em}
 .hprod p.hwho{font-size:14px;line-height:1.7;color:var(--ink2);margin:0;min-height:3.4em}
 .hprod .hwho .wl{color:#324FE3;font-weight:800;margin-inline-end:5px}
