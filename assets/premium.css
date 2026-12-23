@@ -560,3 +560,10 @@ header.site{z-index:60}
   header.site.open nav.main a[aria-current="page"]{color:var(--brand)}
   header.site.open nav.main a:after{display:none}
 }
+
+/* ---------- mobile: section heads (heading, subtitle, side button) align to the right ---------- */
+@media(max-width:980px){
+  .sec-head{align-items:flex-start;text-align:right}
+  .sec-head > *{margin-inline-start:0}
+  .steps,.grid3,.grid4{text-align:right}
+}
