@@ -236,3 +236,5 @@ footer .brandlogo{height:44px}
 .stats b{display:block;font-size:26px;font-weight:800;color:#fff}
 .stats span{display:block;font-size:13px;color:#AEB9CE;margin-top:4px}
 @media(max-width:820px){.stats .sgrid{grid-template-columns:repeat(2,1fr);gap:18px}.stats b{font-size:21px}.brandlogo{height:34px}}
+
+:root{--teal:#1B3A6B}
