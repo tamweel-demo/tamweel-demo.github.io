@@ -552,7 +552,7 @@ function scrPay(kk){
   }
   view.innerHTML =
     '<div class="hero-card"><div class="lab">القسط المطلوب</div><div class="big">'+fmt(amount)+' <small>ج.م</small></div>'+
-      '<div class="meta"><span>'+monthLabel(k)+'</span><span>'+(HISTORY[k].due||"")+'</span></div></div>'+
+      '<div class="meta"><span>قسط '+monthLabel(k)+'</span><span>'+(HISTORY[k].due||"")+'</span></div></div>'+
     '<div class="card stack"><h3>اختار طريقة الدفع</h3>'+
       '<div class="seg" id="mseg"><button data-m="insta" aria-pressed="true">إنستاباي / تحويل</button><button data-m="card" aria-pressed="false">بطاقة</button><button data-m="link" aria-pressed="false">لينك دفع</button></div>'+
       '<div id="mbody"></div>'+
