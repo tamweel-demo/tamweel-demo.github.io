@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة التمويل — تمويل</title>
+<meta name="description" content="حاسبة تمويل عقاري فورية بدون كابتشا: احسب القسط الشهري والمبلغ الممول وإجمالي الفائدة.">
+<meta name="theme-color" content="#1F4FD8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/motion.css">
+</head>
+<body>
+<div class="demo-bar">نسخة تجريبية للعرض — الأرقام والأسعار تقديرية، ومفيش بيانات بتتبعت لأي جهة</div>
+<header class="site">
+  <div class="wrap hd">
+    <a class="brand" href="index.html" aria-label="تمويل للتمويل العقاري"><img class="brandlogo" src="assets/logo.png" alt="تمويل للتمويل العقاري"></a>
+    <button class="burger" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav class="main"><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="units.html">الوحدات</a><a href="calculator.html" aria-current="page">الحاسبة</a><a href="preapproval.html">الموافقة المبدئية</a><a href="about.html">عن تمويل</a></nav>
+    <div class="hd-cta">
+      <a class="btn ghost sm hide-sm" href="app.html">تطبيق العميل</a>
+      <a class="btn sm" href="preapproval.html">قدّم موافقة مبدئية</a>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="blk" style="padding-top:46px">
+  <div class="wrap">
+    <span class="kicker">الحاسبة</span>
+    <h1 style="font-size:clamp(28px,3.4vw,40px)">احسب قسطك بالتفصيل</h1>
+    <p class="lead" style="margin-bottom:30px">حرّك الأرقام وشوف القسط بيتغير قدامك. من غير كابتشا، ومن غير ما تسجل.</p>
+    
+    <div class="grid2" style="align-items:start" data-calc>
+      <div class="card calc-card">
+        <h2>بيانات التمويل</h2>
+        <p class="hint">كل الأرقام تقديرية وبتتحدث لحظيًا.</p>
+        <div class="field">
+          <label for="f-price">سعر الوحدة (جنيه)</label>
+          <input id="f-price" data-price type="text" inputmode="numeric" value="3,000,000">
+          <div class="sub">أقصى تمويل 30 مليون جنيه للسكني و60 مليون للتجاري.</div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="f-dp">المقدم %</label>
+            <input id="f-dp" data-dp type="number" min="0" max="90" step="5" value="20">
+          </div>
+          <div class="field">
+            <label for="f-years">مدة السداد (سنين)</label>
+            <input id="f-years" data-years type="number" min="1" max="20" value="15">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-rate">نسبة الفائدة السنوية %</label>
+          <input id="f-rate" data-rate type="number" min="1" max="40" step="0.5" value="20">
+          <div class="sub">نسبة افتراضية للنموذج. النسبة الفعلية حسب عرض تمويل.</div>
+        </div>
+      </div>
+      <div>
+        <div class="result" style="border-radius:16px;padding:26px">
+          <div class="lab">القسط الشهري التقديري</div>
+          <div class="big" style="font-size:42px"><span data-out-monthly>18,000</span> <small>ج.م</small></div>
+          <div class="meta" style="flex-direction:column;gap:8px;align-items:stretch">
+            <div style="display:flex;justify-content:space-between"><span>المبلغ الممول</span><b data-out-loan>—</b></div>
+            <div style="display:flex;justify-content:space-between"><span>إجمالي المسدد</span><b data-out-total>—</b></div>
+            <div style="display:flex;justify-content:space-between"><span>إجمالي الفائدة</span><b data-out-interest>—</b></div>
+          </div>
+        </div>
+        <a class="btn block" href="preapproval.html" style="margin-top:16px">قدّم على موافقة مبدئية</a>
+        <div class="empty" style="margin-top:16px;text-align:right;font-size:13.5px">
+          <b style="color:#0F1B33">ملحوظة:</b> الحاسبة بتقدّر القسط فقط. الرسوم الإدارية والتأمين ومصاريف العقد بتتحدد في العرض الرسمي.
+        </div>
+      </div>
+    </div>
+    
+    <div class="grid3" style="margin-top:40px">
+      <div class="num"><b>1</b><span>حدد سعر الوحدة والمقدم</span></div>
+      <div class="num"><b>2</b><span>اختار مدة السداد</span></div>
+      <div class="num"><b>3</b><span>قدّم موافقة مبدئية بالرقم اللي ظهر</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="index.html" aria-label="تمويل للتمويل العقاري"><img class="brandlogo" src="assets/logo-white.png" alt="تمويل للتمويل العقاري"></a>
+        <p style="margin-top:14px">تمويل عقاري للسكني والتجاري، وتشطيب، وإجارة، وإدارة محافظ. بنمشي مع العميل من أول حساب القسط لحد مفتاح الوحدة.</p>
+        <p class="lic">الشركة خاضعة لإشراف ورقابة الهيئة العامة للرقابة المالية بترخيص رقم 2/41 بتاريخ 29/8/2006.</p>
+      </div>
+      <div>
+        <h4>المنتجات</h4>
+        <a href="products.html#buy">تمويل الشراء</a>
+        <a href="products.html#ijara">الإجارة</a>
+        <a href="products.html#finish">التشطيب والفرش</a>
+        <a href="products.html#portfolio">الحافظة العقارية</a>
+      </div>
+      <div>
+        <h4>الشركة</h4>
+        <a href="about.html">عن تمويل</a>
+        <a href="units.html">الوحدات المعروضة</a>
+        <a href="calculator.html">حاسبة التمويل</a>
+        <a href="preapproval.html">الموافقة المبدئية</a>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <p>الخط الساخن: <b style="color:#fff">15279</b><br>
+        واتساب: 01016009266<br>
+        csr@tamweel-mortgage.com</p>
+        <p style="margin-top:10px">جاردن سيتي: 106 شارع قصر العيني، كايرو سنتر، الدور 12<br>
+        الشيخ زايد: ذا لاين مول، مكتب C3</p>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© <span id="yr">2026</span> شركة تمويل للتمويل العقاري — نموذج تجريبي غير رسمي أعدّه أحمد عاطف للعرض.</span>
+      <span>الأحكام والشروط · سياسة الخصوصية</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/motion.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

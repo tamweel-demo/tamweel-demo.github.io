@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الموافقة المبدئية — تمويل</title>
+<meta name="description" content="قدّم طلب موافقة مبدئية على التمويل العقاري في دقيقة: بياناتك، المنتج، وسعر الوحدة.">
+<meta name="theme-color" content="#1F4FD8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/motion.css">
+</head>
+<body>
+<div class="demo-bar">نسخة تجريبية للعرض — الأرقام والأسعار تقديرية، ومفيش بيانات بتتبعت لأي جهة</div>
+<header class="site">
+  <div class="wrap hd">
+    <a class="brand" href="index.html" aria-label="تمويل للتمويل العقاري"><img class="brandlogo" src="assets/logo.png" alt="تمويل للتمويل العقاري"></a>
+    <button class="burger" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav class="main"><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="units.html">الوحدات</a><a href="calculator.html">الحاسبة</a><a href="preapproval.html" aria-current="page">الموافقة المبدئية</a><a href="about.html">عن تمويل</a></nav>
+    <div class="hd-cta">
+      <a class="btn ghost sm hide-sm" href="app.html">تطبيق العميل</a>
+      <a class="btn sm" href="preapproval.html">قدّم موافقة مبدئية</a>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="blk" style="padding-top:46px">
+  <div class="wrap">
+    <div class="grid2" style="gap:44px;align-items:start">
+      <div class="prose">
+        <span class="kicker">الموافقة المبدئية</span>
+        <h1 style="font-size:clamp(26px,3vw,36px);margin-top:6px">دقيقة واحدة، وبعدها بنكلمك</h1>
+        <p>الفورم بياخد بيانات أساسية بس. مش محتاج ترفع مستندات دلوقتي، ولا تدفع أي رسوم على الطلب.</p>
+        <ul>
+          <li>الطلب بيروح لفرع تمويل المختار، مش لصندوق بريد.</li>
+          <li>الرد في خلال يومين عمل، بحد أقصى.</li>
+          <li>الموافقة المبدئية مش ملزمة للطرفين، وبتفضل صالحة 30 يوم.</li>
+        </ul>
+        <div class="quote" style="margin-top:22px">«بنحط العميل في المقام الأول في كل خطوة، بدءًا من أول سؤال لحد توقيع العقد.» — بيان العضو المنتدب</div>
+      </div>
+      <div id="form-wrap">
+        <form class="form-card" id="preapproval" novalidate>
+          <h2 style="font-size:19px;margin-bottom:18px">بياناتك</h2>
+          <div class="form-grid">
+            <div class="field"><label for="name">الاسم بالكامل</label><input id="name" name="name" required autocomplete="name"><div class="err">اكتب اسمك.</div></div>
+            <div class="field"><label for="mobile">رقم الموبايل</label><input id="mobile" name="mobile" required inputmode="numeric" placeholder="01xxxxxxxxx"><div class="err">رقم مصري 11 رقم يبدأ بـ 010 أو 011 أو 012 أو 015.</div></div>
+            <div class="field"><label for="email">الإيميل</label><input id="email" name="email" type="email" autocomplete="email"><div class="err">راجع الإيميل.</div></div>
+            <div class="field"><label for="city">المحافظة</label>
+              <select id="city" name="city" required>
+                <option value="">اختار</option>
+                <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option>
+                <option>القليوبية</option><option>الدقهلية</option><option>أخرى</option>
+              </select><div class="err">اختار المحافظة.</div>
+            </div>
+            <div class="field"><label for="product">المنتج</label>
+              <select id="product" name="product" required>
+                <option value="">اختار</option>
+                <option>تمويل شراء وحدة</option><option>إجارة</option>
+                <option>تمويل تشطيب وفرش</option><option>حافظة عقارية</option>
+              </select><div class="err">اختار المنتج.</div>
+            </div>
+            <div class="field"><label for="price">سعر الوحدة (جنيه)</label><input id="price" name="price" inputmode="numeric" placeholder="3,000,000"><div class="err">اكتب سعر تقديري.</div></div>
+            <div class="field full"><label for="notes">ملاحظات (اختياري)</label><textarea id="notes" name="notes" rows="3" placeholder="المنطقة اللي بتدور عليها، أو أي تفاصيل تفيدنا"></textarea></div>
+            <div class="field full">
+              <label class="check"><input type="checkbox" name="agree" required> أوافق على إن تمويل تتواصل معايا على الرقم ده بخصوص الطلب.</label>
+              <div class="err">لازم توافق قبل الإرسال.</div>
+            </div>
+          </div>
+          <button class="btn block" type="submit" style="margin-top:18px">ابعت الطلب</button>
+          <p style="font-size:12px;color:#8B93A3;margin-top:12px;text-align:center">نموذج تجريبي: مفيش بيانات بتطلع من الصفحة.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="index.html" aria-label="تمويل للتمويل العقاري"><img class="brandlogo" src="assets/logo-white.png" alt="تمويل للتمويل العقاري"></a>
+        <p style="margin-top:14px">تمويل عقاري للسكني والتجاري، وتشطيب، وإجارة، وإدارة محافظ. بنمشي مع العميل من أول حساب القسط لحد مفتاح الوحدة.</p>
+        <p class="lic">الشركة خاضعة لإشراف ورقابة الهيئة العامة للرقابة المالية بترخيص رقم 2/41 بتاريخ 29/8/2006.</p>
+      </div>
+      <div>
+        <h4>المنتجات</h4>
+        <a href="products.html#buy">تمويل الشراء</a>
+        <a href="products.html#ijara">الإجارة</a>
+        <a href="products.html#finish">التشطيب والفرش</a>
+        <a href="products.html#portfolio">الحافظة العقارية</a>
+      </div>
+      <div>
+        <h4>الشركة</h4>
+        <a href="about.html">عن تمويل</a>
+        <a href="units.html">الوحدات المعروضة</a>
+        <a href="calculator.html">حاسبة التمويل</a>
+        <a href="preapproval.html">الموافقة المبدئية</a>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <p>الخط الساخن: <b style="color:#fff">15279</b><br>
+        واتساب: 01016009266<br>
+        csr@tamweel-mortgage.com</p>
+        <p style="margin-top:10px">جاردن سيتي: 106 شارع قصر العيني، كايرو سنتر، الدور 12<br>
+        الشيخ زايد: ذا لاين مول، مكتب C3</p>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© <span id="yr">2026</span> شركة تمويل للتمويل العقاري — نموذج تجريبي غير رسمي أعدّه أحمد عاطف للعرض.</span>
+      <span>الأحكام والشروط · سياسة الخصوصية</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/motion.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
