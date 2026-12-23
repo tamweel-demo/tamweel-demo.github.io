@@ -274,4 +274,23 @@
       done.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   }
+
+
+  /* numbers band entrance */
+  (function () {
+    var bands = document.querySelectorAll(".statband");
+    if (!bands.length) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      bands.forEach(function (b) { b.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.25 });
+    bands.forEach(function (b) { io.observe(b); });
+  })();
+
 })();
