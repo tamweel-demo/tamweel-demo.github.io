@@ -168,4 +168,23 @@
     tagAll();
     startCounters();
   };
+
+
+  /* numbers band entrance (statband) */
+  (function () {
+    var bands = document.querySelectorAll(".statband");
+    if (!bands.length) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      Array.prototype.forEach.call(bands, function (b) { b.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.2 });
+    Array.prototype.forEach.call(bands, function (b) { io.observe(b); });
+  })();
+
 })();
