@@ -338,8 +338,10 @@ function scrHome(){
     '</div>'+
     '<div class="card stack">'+
       '<h3>محتاج تعمل إيه؟</h3>'+
-      '<div class="row"><span class="muted">قسط '+monthLabel(3)+'</span><span class="pill warn">مستحق 5 ديسمبر 2026</span></div>'+
-      '<div class="row"><span class="muted">شيك '+HISTORY[4].ref+'</span><span class="pill bad">مرتجع</span></div>'+
+      '<div class="row"><span class="muted">قسط '+monthLabel(3)+'</span><span class="pill warn">الشيك في التحصيل</span></div>'+
+      '<div class="tiny" style="margin-top:-4px">شيك '+HISTORY[3].ref+' مودع — التحصيل '+HISTORY[3].due+'</div>'+
+      '<div class="row" style="margin-top:10px"><span class="muted">قسط '+monthLabel(4)+'</span><span class="pill bad">شيك مرتجع</span></div>'+
+      '<div class="tiny" style="margin-top:-4px">شيك '+HISTORY[4].ref+' رجع من البنك — تقدر تسدد بتحويل</div>'+
       '<div class="note" style="margin-top:4px"><b>'+payState(3).label+':</b> '+payState(3).msg+'</div>'+
       '<div class="split"><a class="btn ghost sm" href="#/cheques">الشيكات</a><a class="btn ghost sm" href="#/installments">كل الأقساط</a></div>'+
     '</div>'+
