@@ -26,7 +26,7 @@
       <a href="index.html">الرئيسية</a>
       <div class="navitem has-sub"><a href="about.html">من نحن</a><button class="navtoggle" type="button" aria-expanded="false" aria-label="افتح قائمة من نحن"><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><div class="sub"><a href="about.html#vision">رؤيتنا ورسالتنا</a><a href="about.html#shareholders">تعرف على مساهمينا القيمين</a><a href="about.html#md">بيان العضو المنتدب</a><a href="about.html#team">فريقنا</a></div></div>
       <div class="navitem has-sub"><a href="products.html">المنتجات</a><button class="navtoggle" type="button" aria-expanded="false" aria-label="افتح قائمة المنتجات"><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><div class="sub"><a href="products.html#buy">تمويل الشراء</a><a href="products.html#ijara">الإجارة</a><a href="products.html#finish">تمويل التشطيب والفرش</a><a href="products.html#portfolio">الحافظة العقارية</a></div></div>
-      <div class="navitem has-sub"><a href="projects.html" aria-current="page">المشاريع</a><button class="navtoggle" type="button" aria-expanded="false" aria-label="افتح قائمة المشاريع"><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><div class="sub"><a href="projects.html">المشاريع المعتمدة</a><a href="projects.html#groups">المطورون المعتمدون</a></div></div>
+      <div class="navitem has-sub"><a href="projects.html" aria-current="page">الوحدات والمشاريع</a><button class="navtoggle" type="button" aria-expanded="false" aria-label="افتح قائمة المشاريع"><svg width="10" height="7" viewBox="0 0 10 7" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><div class="sub"><a href="projects.html#sakan">وحدات سكنية</a><a href="projects.html#edari">وحدات إدارية</a><a href="projects.html#tegari">وحدات تجارية</a><a href="projects.html#approved">المشاريع المعتمدة</a></div></div>
       <a href="calculator.html">الحاسبة</a>
       <a href="apply.html">قدّم طلبك</a>
       <a href="news.html">أخبار</a>
@@ -41,17 +41,31 @@
 
 <section class="blk" style="padding-top:46px">
   <div class="wrap">
-    <span class="kicker">المشاريع</span>
-    <h1 style="font-size:clamp(28px,3.4vw,40px)">المشاريع المعتمدة</h1>
-    <p class="lead">مشاريع مطورين معتمدين لدى تمويل، مجمّعة بالمطور، مع بحث وفلترة توصل للمشروع بسرعة. من كل مشروع تقدر تحسب قسطه أو تبدأ طلب.</p>
+    <span class="kicker">الوحدات والمشاريع</span>
+    <h1 style="font-size:clamp(28px,3.4vw,40px)">الوحدات والمشاريع المعتمدة</h1>
+    <p class="lead">اختار وحدتك الأول — سكني أو إداري أو تجاري — وبعدها احسب قسطها. وتحتها المشاريع المعتمدة عند تمويل، مجمّعة بالمطور.</p>
     <div class="note" style="margin-top:20px">
       <b>عن اللوجوهات:</b> لوجوهات المطورين متجمعة من صفحة «المشاريع المعتمدة» في موقع تمويل الرسمي، واللي مش موجود فيها بيتم جمع لوجوه من موقع المطور نفسه. المجموعات اللي لسه من غير لوجو بيظهر جنبها اسم الشركة. الأسماء والمشاريع منقولة زي ما هي من موقع تمويل.
     </div>
   </div>
 </section>
 
-<section class="blk tight" style="padding-top:0">
+<section class="blk tight" id="units">
   <div class="wrap">
+    <div class="sec-head"><div><h2>الوحدات المعروضة</h2><p>وحدات بنماذج وأسعار تجريبية للعرض، مصنّفة سكني وإداري وتجاري.</p></div></div>
+    <div class="filters" style="margin:14px 0 22px">
+      <button class="chip" data-filter="الكل" aria-pressed="true">الكل</button>
+      <button class="chip" data-filter="سكني" aria-pressed="false">وحدات سكنية</button>
+      <button class="chip" data-filter="إداري" aria-pressed="false">وحدات إدارية</button>
+      <button class="chip" data-filter="تجاري" aria-pressed="false">وحدات تجارية</button>
+    </div>
+    <div class="grid3" id="units-grid" data-limit="0"></div>
+  </div>
+</section>
+
+<section class="blk tight" id="approved" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>المشاريع المعتمدة</h2><p>مشاريع مطورين معتمدين لدى تمويل، ومجموعة المطورين باللوجو تحت.</p></div></div>
     <div class="logokick"><span class="sbkick"><i></i>مطورون معتمدون</span></div>
     <div class="logobar" data-logobar role="region" aria-label="مطورون معتمدون"><div class="logotrack"></div></div>
   </div>
@@ -101,7 +115,7 @@
         <p style="margin-top:14px">نسخة مراجعة من موقع تمويل وتطبيقه — بيانات وأرقام تجريبية، ومفيش طلب أو مستند أو دفع بيتبعت.</p>
         <p class="lic">نسخة تجريبية غير رسمية أعدّها أحمد عاطف للعرض والنقاش. الشركة الأصلية خاضعة لإشراف الهيئة العامة للرقابة المالية بترخيص رقم 2/41.</p>
       </div>
-      <div><h4>الموقع</h4><a href="products.html">المنتجات</a><a href="projects.html">المشاريع</a><a href="calculator.html">الحاسبة</a><a href="apply.html">قدّم طلبك</a><a href="about.html">من نحن</a></div>
+      <div><h4>الموقع</h4><a href="products.html">المنتجات</a><a href="projects.html">الوحدات والمشاريع</a><a href="calculator.html">الحاسبة</a><a href="apply.html">قدّم طلبك</a><a href="about.html">من نحن</a></div>
       <div><h4>الشركة</h4><a href="about.html">من نحن</a><a href="news.html">أخبار</a><a href="careers.html">وظائف</a></div>
       <div><h4>ملاحظات النسخة</h4><p>كل الأرقام والمدد تجريبية. مفيش طلبات أو مستندات أو مدفوعات بتتبعت أو بتتحفظ. الدفع في التطبيق محاكاة.</p></div>
     </div>
@@ -114,6 +128,7 @@ var GROUPS = [{"c": "أركو", "p": ["رويال ميدوز", "ميدوز با�
 </script>
 <script src="assets/preview.js?v=7"></script>
 <script src="assets/logobar.js?v=7"></script>
+<script src="assets/app.js?v=7"></script>
 <script>
 (function(){
   var host=document.getElementById("groups");
@@ -169,5 +184,19 @@ var GROUPS = [{"c": "أركو", "p": ["رويال ميدوز", "ميدوز با�
 })();
 </script>
 <script src="assets/nav.js?v=1"></script>
+<script>
+(function(){
+  var map={sakan:"سكني",edari:"إداري",tegari:"تجاري"};
+  function apply(){
+    var h=(location.hash||"").replace("#","");
+    if(!map[h]) return;
+    var chips=document.querySelectorAll("#units [data-filter]");
+    for(var i=0;i<chips.length;i++){ if(chips[i].getAttribute("data-filter")===map[h]){ chips[i].click(); break; } }
+    var u=document.getElementById("units"); if(u) u.scrollIntoView({block:"start"});
+  }
+  window.addEventListener("hashchange",apply);
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",apply); else apply();
+})();
+</script>
 </body>
 </html>
