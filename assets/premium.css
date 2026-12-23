@@ -33,47 +33,64 @@ h1,h2,h3,h4{letter-spacing:-.3px;line-height:1.28}
 .bgfx{
   position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
   background:
-    radial-gradient(1100px 720px at 88% -12%, rgba(27,73,208,.075), transparent 62%),
-    radial-gradient(900px 620px at -6% 18%, rgba(12,138,133,.055), transparent 60%),
-    radial-gradient(700px 500px at 50% 108%, rgba(27,73,208,.05), transparent 65%);
+    radial-gradient(1100px 720px at 88% -12%, rgba(27,73,208,.10), transparent 62%),
+    radial-gradient(900px 620px at -6% 18%, rgba(12,138,133,.08), transparent 60%),
+    radial-gradient(700px 500px at 50% 108%, rgba(27,73,208,.07), transparent 65%);
 }
-.bgfx span{position:absolute;display:block}
+.bgfx span{position:absolute;display:block;will-change:transform}
 .bgfx .g1{
   inset:-15%;
   background-image:
-    linear-gradient(rgba(11,20,36,.05) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(11,20,36,.05) 1px,transparent 1px);
-  background-size:78px 78px;
-  -webkit-mask-image:radial-gradient(72% 58% at 62% 12%,#000 0%,transparent 78%);
-  mask-image:radial-gradient(72% 58% at 62% 12%,#000 0%,transparent 78%);
-  animation:griddrift 52s linear infinite;
+    linear-gradient(rgba(11,20,36,.085) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(11,20,36,.085) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(78% 62% at 62% 12%,#000 0%,transparent 82%);
+  mask-image:radial-gradient(78% 62% at 62% 12%,#000 0%,transparent 82%);
+  animation:griddrift 20s linear infinite;
 }
 .bgfx .g2{
   width:62vw;height:62vw;border-radius:50%;
-  border:1px solid rgba(27,73,208,.13);
+  border:1px solid rgba(27,73,208,.22);
   top:-20vw;right:-16vw;
-  animation:orb 42s ease-in-out infinite alternate;
+  animation:orb 18s ease-in-out infinite alternate;
 }
 .bgfx .g2:after{
   content:"";position:absolute;inset:12%;border-radius:50%;
-  border:1px solid rgba(27,73,208,.08);
+  border:1px solid rgba(27,73,208,.14);
 }
 .bgfx .g3{
   width:44vw;height:44vw;border-radius:50%;
-  border:1px solid rgba(12,138,133,.13);
+  border:1px solid rgba(12,138,133,.22);
   bottom:-18vw;left:-12vw;
-  animation:orb 52s ease-in-out infinite alternate-reverse;
+  animation:orb2 24s ease-in-out infinite alternate-reverse;
 }
 .bgfx .g4{
-  inset:0;
-  background-image:repeating-linear-gradient(118deg,rgba(11,20,36,.045) 0 1px,transparent 1px 130px);
+  inset:-10%;
+  background-image:repeating-linear-gradient(118deg,rgba(11,20,36,.07) 0 1px,transparent 1px 120px);
   -webkit-mask-image:linear-gradient(180deg,transparent,rgba(0,0,0,.9) 35%,transparent 92%);
   mask-image:linear-gradient(180deg,transparent,rgba(0,0,0,.9) 35%,transparent 92%);
-  animation:linesway 64s ease-in-out infinite alternate;
+  animation:linesway 26s ease-in-out infinite alternate;
 }
-@keyframes griddrift{to{transform:translate3d(-78px,-78px,0)}}
-@keyframes orb{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-3vw,3vw,0) scale(1.06)}}
-@keyframes linesway{from{transform:translate3d(0,0,0)}to{transform:translate3d(-70px,40px,0)}}
+.bgfx .g5{
+  width:70vw;height:46vw;right:-10vw;bottom:-8vw;
+  background-image:
+    repeating-linear-gradient(45deg,rgba(27,73,208,.10) 0 1px,transparent 1px 34px),
+    repeating-linear-gradient(-45deg,rgba(27,73,208,.10) 0 1px,transparent 1px 34px);
+  -webkit-mask-image:radial-gradient(60% 60% at 70% 70%,#000 0%,transparent 76%);
+  mask-image:radial-gradient(60% 60% at 70% 70%,#000 0%,transparent 76%);
+  animation:trendup 30s ease-in-out infinite alternate;
+}
+.bgfx .g6{
+  width:56vw;height:56vw;left:-14vw;top:22vh;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, rgba(12,138,133,.13), rgba(12,138,133,0) 68%);
+  animation:blob 22s ease-in-out infinite alternate;
+}
+@keyframes griddrift{to{transform:translate3d(-64px,-64px,0)}}
+@keyframes orb{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-6vw,5vw,0) scale(1.1)}}
+@keyframes orb2{from{transform:translate3d(0,0,0) scale(1.04)}to{transform:translate3d(5vw,-4vw,0) scale(1)}}
+@keyframes linesway{from{transform:translate3d(0,0,0)}to{transform:translate3d(-120px,70px,0)}}
+@keyframes trendup{from{transform:translate3d(0,26px,0)}to{transform:translate3d(-90px,-40px,0)}}
+@keyframes blob{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(18vw,-6vh,0) scale(1.18)}}
 
 /* everything above the background */
 header.site,main,footer.site,.demo-bar{position:relative;z-index:1}
@@ -310,9 +327,12 @@ footer.site .lic{font-size:11.5px;color:#7D879B;margin-top:14px}
   .app-strip{padding:30px;border-radius:20px}
   .band{padding:30px;border-radius:20px}
   .calc-card{padding:22px}
-  .bgfx .g1{background-size:58px 58px}
+  .bgfx .g1{background-size:52px 52px}
+  .bgfx .g5{width:96vw;height:70vw;right:-18vw}
+  .bgfx .g2{width:88vw;height:88vw;top:-26vw;right:-22vw}
+  .bgfx .g3{width:64vw;height:64vw;bottom:-20vw;left:-16vw}
 }
 
 @media (prefers-reduced-motion: reduce){
-  .bgfx .g1,.bgfx .g2,.bgfx .g3,.bgfx .g4,.hero:after{animation:none}
+  .bgfx .g1,.bgfx .g2,.bgfx .g3,.bgfx .g4,.bgfx .g5,.bgfx .g6,.hero:after{animation:none}
 }
