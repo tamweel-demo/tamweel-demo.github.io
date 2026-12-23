@@ -537,3 +537,26 @@ body{background:#FDFCFA}
 }
 .hprod .more:hover{background:#2740c4;transform:translateY(-1px);box-shadow:0 14px 24px -14px rgba(50,79,227,.85)}
 .hprod:hover .more{background:#2740c4}
+
+/* ---------- mobile menu: burger at the left, logo at the right, solid white panel ---------- */
+header.site{z-index:60}
+@media(max-width:980px){
+  .hd .brand{order:1}
+  .hd .hd-cta{order:2}
+  .hd .burger{order:3;margin-inline-start:auto}
+  header.site.open nav.main{
+    display:flex;position:absolute;top:100%;inset-inline:0;z-index:2;
+    background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    box-shadow:0 30px 44px -32px rgba(11,20,36,.6);
+    flex-direction:column;align-items:stretch;gap:0;
+    padding:6px 20px calc(14px + env(safe-area-inset-bottom));
+    max-height:calc(100dvh - 70px);overflow-y:auto;
+  }
+  header.site.open nav.main a{
+    display:block;padding:14px 2px;border-bottom:1px solid #F1EEE8;
+    font-size:16px;font-weight:700;color:var(--ink);
+  }
+  header.site.open nav.main a:last-child{border-bottom:0}
+  header.site.open nav.main a[aria-current="page"]{color:var(--brand)}
+  header.site.open nav.main a:after{display:none}
+}
