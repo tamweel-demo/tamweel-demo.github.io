@@ -511,3 +511,26 @@ nav.main a{font-size:14px}
 @media(max-width:1024px){.uflt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.uflt-grid{grid-template-columns:1fr}.uf-two{grid-template-columns:1fr 1fr}}
 .unit .meta{flex-wrap:wrap;white-space:normal;overflow:visible;row-gap:6px}
+
+/* ---------- small page notes at the end of every page ---------- */
+.pagenotes{border-top:1px solid var(--line);margin-top:8px;padding:26px 0 30px;background:#FBFBF9}
+.pagenotes h4{font-size:13px;font-weight:800;color:#6B7690;margin:0 0 10px;letter-spacing:.02em}
+.pagenotes ol{margin:0;padding-inline-start:20px;color:#7A8296;font-size:12.5px;line-height:1.9;max-width:900px}
+.pagenotes li{margin:0 0 2px}
+.pagenotes li::marker{color:#B9C0D0;font-weight:700}
+
+/* ---------- visible hover / active state on selectable controls ---------- */
+.chip{transition:background .2s ease,border-color .2s ease,color .2s ease,transform .18s ease}
+.chip:hover{background:#F2F5FD;border-color:#324EDE;color:#324EDE}
+.chip[aria-pressed="true"]{background:#324EDE;border-color:#324EDE;color:#fff}
+.chip:active{transform:scale(.97)}
+.uf select:hover,.uf input:hover{border-color:#9FB0F2;background:#fff}
+.uf:focus-within>span:first-child{color:#324EDE}
+.uf select:focus-visible,.uf input:focus-visible{outline:2px solid rgba(50,78,222,.45);outline-offset:1px}
+.btn{transition:transform .18s ease,box-shadow .25s ease,background .2s ease,color .2s ease,border-color .2s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+
+/* illustration column must fill the card height, not a fixed 150px band */
+.facts .fact .ph{height:auto;min-height:0;align-self:stretch}
+.facts .fact .ph img{height:100%;min-height:100%;max-height:none;object-fit:cover}
