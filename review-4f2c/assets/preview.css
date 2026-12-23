@@ -679,3 +679,14 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
 .pslides .prod .pimg{background:#fff;border:1px solid #324EDE;border-radius:14px;margin:14px;padding:10px;overflow:hidden}
 .pslides .prod .pimg img{width:100%;height:100%;object-fit:contain}
 @media(max-width:900px){.pslides .prod .pimg{margin:12px;padding:8px;aspect-ratio:16/10;height:auto}}
+/* build 51: RTL bullets, frame hugs the illustration, single clean dot row */
+.pslides .prod{align-items:center}
+.pslides .prod .pimg{aspect-ratio:3/2;height:auto;align-self:center;margin:16px;padding:0;background:#fff;border:1px solid #324EDE;border-radius:14px;overflow:hidden;display:block}
+.pslides .prod .pimg img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.pslides .prod .pbody .pdocs{list-style:none;margin:8px 0 0;padding:0}
+.pslides .prod .pbody .pdocs li{position:relative;padding-inline-start:15px;font-size:13.5px;line-height:1.85;color:#3A4453}
+.pslides .prod .pbody .pdocs li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#324EDE}
+.pdots{display:flex;align-items:center;gap:10px}
+.pdot{width:8px;height:8px;background:#CBD3E4;transition:background .2s}
+.pdot.on{background:#324EDE;transform:none}
+@media(max-width:900px){.pslides .prod .pimg{margin:12px;aspect-ratio:3/2;height:auto}}
