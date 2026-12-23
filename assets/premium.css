@@ -494,3 +494,9 @@ body{background:#FDFCFA}
 .prod .pbody{justify-content:space-between}
 .prod .btn{margin-top:16px}
 .prod .pdesc{margin-bottom:2px}
+
+/* purchase solutions: one complete line each */
+.prod .psol{gap:7px}
+.prod .psol li{display:block;font-size:11px;line-height:1.5;white-space:nowrap;letter-spacing:-.1px;color:var(--ink)}
+.prod .psol .lbl{color:var(--teal);font-weight:800}
+.prod .psol b{color:var(--brand);font-weight:800}
