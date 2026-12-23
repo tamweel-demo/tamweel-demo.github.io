@@ -131,17 +131,34 @@ input.f:focus,select.f:focus{outline:2px solid #C7D4FB;border-color:var(--brand)
 .login .brandmark{font-size:26px;font-weight:800;color:var(--brand);text-align:center}
 .login .tag2{text-align:center;font-size:12.5px;color:var(--ink2);margin-top:-6px}
 @media print{ .tabs,.topbar,.protostrip,.btn{display:none!important} .view{padding:0} body{background:#fff} .phone{max-width:none} }
+
+/* ---- old app shell: light header, latin wordmark, baseline tokens ---- */
+:root{--brand:#324ede;--brand-dk:#2438ad;--ink:#231f20;--ink2:#5a6079;--ink3:#8b8f9e;--soft:#e6f2ff;--line:#dbe2ef;--ok:#1b7a4b;--teal:#1b7a4b}
+.phone{background:#fff}
+.topbar{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:12px 16px;gap:12px}
+.topbar .t{color:var(--ink);font-size:15.5px}
+.topbar .s{color:var(--ink2);opacity:1}
+.topbar .back{background:#eef2fb;color:var(--brand);margin-inline-start:auto}
+.topbar .ttl{display:grid;gap:1px;min-width:0}
+.wm{font-weight:800;font-size:20px;letter-spacing:-.7px;color:var(--brand);line-height:1}
+.wm b{color:var(--brand);font-weight:800}
+.card{box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.hero-card{background:linear-gradient(160deg,#324ede,#2438ad)}
+.tabs{background:#fff;border-top:1px solid var(--line)}
+.tabs a{color:var(--ink2);font-weight:600}
+.tabs a[aria-current="page"]{color:var(--brand);background:transparent}
 </style>
 </head>
 <body>
 <div class="phone" id="app">
   <div class="protostrip">نسخة تجريبية · بيانات وهمية · الدفع محاكاة · مفيش أي بيانات بتطلع من الصفحة</div>
   <div class="topbar">
-    <button class="back hide" id="back" aria-label="رجوع">‹</button>
-    <div>
+    <div class="wm" aria-label="tamweel">tamweel<b>.</b></div>
+    <div class="ttl">
       <div class="t" id="title">تمويل</div>
       <div class="s" id="sub">تطبيق العميل — نسخة مراجعة</div>
     </div>
+    <button class="back hide" id="back" aria-label="رجوع">‹</button>
   </div>
   <main class="view" id="view"></main>
   <nav class="tabs" id="tabs">
