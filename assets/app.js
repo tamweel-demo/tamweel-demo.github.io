@@ -90,18 +90,6 @@
       setNum(outT, res.m * res.n, " ج.م");
       setNum(outI, res.m * res.n - res.loan, " ج.م");
     }
-    var vbox = root.querySelector("[data-verify-box]");
-    if (vbox) {
-      var syncGate = function () {
-        root.classList.toggle("verified", !!vbox.checked);
-      };
-      vbox.addEventListener("change", function () {
-        syncGate();
-        if (vbox.checked) update();
-      });
-      syncGate();
-    }
-
     root.querySelectorAll("input").forEach(function (i) {
       i.addEventListener("input", update);
       i.addEventListener("change", update);

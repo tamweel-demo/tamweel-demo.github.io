@@ -401,29 +401,8 @@ ul.mini .tag{flex:0 0 auto;font-size:10.5px;font-weight:700;color:var(--teal);ba
   .unit .thumbs img{height:66px}
 }
 
-/* ---------- quick human check inside the calculator ---------- */
-.verify{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 2px}
-.verify .vbox{
-  display:inline-flex;align-items:center;gap:9px;cursor:pointer;
-  background:#F4F2EC;border:1px solid rgba(11,20,36,.1);border-radius:10px;
-  padding:9px 12px;font-size:13px;font-weight:700;color:var(--ink);
-}
-.verify .vbox input{width:17px;height:17px;accent-color:var(--brand);cursor:pointer}
-.verify .vnote{font-size:12px;color:var(--ink2)}
+/* calculator shows its result directly: no verification step */
 .result{position:relative}
-.vgate{
-  display:none;position:absolute;inset:0;z-index:2;border-radius:inherit;
-  flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;
-  background:rgba(247,245,241,.84);backdrop-filter:blur(3px);padding:16px;
-}
-.vgate b{font-size:14px;color:var(--ink)}
-.vgate span{font-size:12.5px;color:var(--ink2)}
-[data-calc]:not(.verified) .result .big span,
-[data-calc]:not(.verified) .result .meta b{filter:blur(7px);opacity:.6}
-[data-calc]:not(.verified) .vbox{background:#fff}
-[data-calc]:not(.verified) .vgate{display:flex}
-[data-calc].verified .vnote{color:var(--teal)}
-[data-calc].verified .vnote::after{content:" ✓"}
 
 /* ---------- products: four separate product cards ---------- */
 .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:6px;align-items:start}
@@ -547,3 +526,14 @@ body{background:#FDFCFA}
   .hprod h3,.hprod p.hdesc,.hprod p.hwho{min-height:0}
   .hprod .himg{height:170px}
 }
+
+/* homepage: اعرف أكتر as a clear button, not a text link */
+.hprod .more{
+  margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:#324FE3;color:#fff;border-radius:11px;padding:11px 14px;
+  font-size:14.5px;font-weight:800;text-decoration:none;letter-spacing:-.1px;
+  box-shadow:0 10px 20px -14px rgba(50,79,227,.75);
+  transition:background .3s ease,transform .3s ease,box-shadow .3s ease;
+}
+.hprod .more:hover{background:#2740c4;transform:translateY(-1px);box-shadow:0 14px 24px -14px rgba(50,79,227,.85)}
+.hprod:hover .more{background:#2740c4}
