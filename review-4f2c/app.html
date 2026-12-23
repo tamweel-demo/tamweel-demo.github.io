@@ -279,7 +279,7 @@ function scrHome(){
     '</div>'+
     '<div class="card stack">'+
       '<h3>محتاج تعمل إيه؟</h3>'+
-      '<div class="row"><span class="muted">قسط '+monthLabel(5)+'</span><span class="pill warn">مستحق 5 فبراير 2027</span></div>'+
+      '<div class="row"><span class="muted">قسط '+monthLabel(3)+'</span><span class="pill warn">مستحق 5 ديسمبر 2026</span></div>'+
       '<div class="row"><span class="muted">شيك '+HISTORY[4].ref+'</span><span class="pill bad">مرتجع</span></div>'+
       '<div class="split"><a class="btn sm" href="#/pay">ادفع القسط</a><a class="btn ghost sm" href="#/cheques">الشيكات</a></div>'+
     '</div>'+
@@ -423,7 +423,7 @@ function scrInstDetail(k){
 function scrCheques(){
   var CH = [
     {ref:"001245", month:2, st:"محصل", cls:"ok", note:"اتحصل في 6 نوفمبر 2026"},
-    {ref:"001246", month:3, st:"مودع", cls:"info", note:"بيتم التحصيل 5 يناير 2027"},
+    {ref:"001246", month:3, st:"مودع", cls:"info", note:"بيتم التحصيل 5 ديسمبر 2026"},
     {ref:"001247", month:4, st:"مرتجع", cls:"bad", note:"رجع من البنك — رصيد غير كافي"},
     {ref:"001248", month:5, st:"مع تمويل", cls:"", note:"لسه محتفظ بيه — مش مودع"}
   ];
@@ -460,7 +460,7 @@ function scrPay(){
   var amount = D.plan.m;
   view.innerHTML =
     '<div class="hero-card"><div class="lab">القسط المطلوب</div><div class="big">'+fmt(amount)+' <small>ج.م</small></div>'+
-      '<div class="meta"><span>'+monthLabel(5)+'</span><span>5 مارس 2027</span></div></div>'+
+      '<div class="meta"><span>'+monthLabel(3)+'</span><span>5 ديسمبر 2026</span></div></div>'+
     '<div class="card stack"><h3>اختار طريقة الدفع</h3>'+
       '<div class="seg" id="mseg"><button data-m="insta" aria-pressed="true">إنستاباي / تحويل</button><button data-m="card" aria-pressed="false">بطاقة</button><button data-m="link" aria-pressed="false">لينك دفع</button></div>'+
       '<div id="mbody"></div>'+
@@ -502,7 +502,7 @@ function scrPay(){
   document.getElementById("doPay").addEventListener("click", function(){
     var ref = "PAY-" + Math.floor(100000 + Math.random()*899999);
     view.innerHTML = '<div class="okbox"><h3>تم تسجيل الدفعة (محاكاة)</h3><p>رقم الإيصال <b>'+ref+'</b></p>'+
-      '<p style="margin-top:6px">'+fmt(amount)+' ج.م · '+monthLabel(5)+'</p></div>'+
+      '<p style="margin-top:6px">'+fmt(amount)+' ج.م · '+monthLabel(3)+'</p></div>'+
       '<div class="card stack"><h3>الخطوة اللي بعدها في النسخة الحقيقية</h3>'+
         '<div class="tl"><div class="it done"><h4>الدفعة وصلت</h4><p>إشعار فوري</p></div>'+
         '<div class="it now"><h4>تسوية مع الشيك</h4><p>إيقاف تحصيل الشيك المودع أو استبداله</p></div>'+
