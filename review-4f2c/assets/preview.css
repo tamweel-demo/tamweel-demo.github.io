@@ -606,3 +606,5 @@ nav.main a{font-size:14px}
 .js [data-rv]{opacity:0;transform:translateY(22px)}
 .js [data-rv].in{opacity:1;transform:none}
 footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8}
+/* filter panel: area and price take double width so the grid closes with no gap */
+@media(min-width:561px){.uflt-grid .uf.span2{grid-column:span 2}}
