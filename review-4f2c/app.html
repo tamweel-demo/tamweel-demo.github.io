@@ -172,6 +172,22 @@ dialog::backdrop{background:#1a2147a6}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{body>*:not(dialog){display:none!important}dialog{position:static;max-height:none;width:100%}.sheet .btn,.x{display:none}}
 </style>
+<style>
+.pswitch{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin:0 0 4px;scrollbar-width:none}
+.pswitch::-webkit-scrollbar{display:none}
+.pchip{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;align-items:flex-start;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer;font:inherit;text-align:start;min-height:52px}
+.pchip .pnm{font-size:13px;font-weight:800;color:#0B1424}
+.pchip .pno{font-size:11px;color:#8B93A3}
+.pchip.on{border-color:#324EDE;background:#F2F5FD}
+.pchip.on .pnm{color:#324EDE}
+.pchip.all{align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#324EDE}
+.svcs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.svcs li+li{border-top:1px solid var(--line)}
+.svcs button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:none;border:0;padding:14px 2px;cursor:pointer;font:inherit;text-align:start}
+.svtx{display:flex;flex-direction:column;gap:3px}
+.svtx b{font-size:14px;color:#0B1424}
+.svgo{color:#324EDE;font-size:20px;line-height:1}
+</style>
 </head>
 <body>
 <div class="proto" id="proto"></div>
@@ -207,7 +223,15 @@ doneT:"Payment received",doneS:"{a} paid with Visa ending {c}",viewR:"View recei
 decl:"Your bank declined this card. Nothing was charged. Try another card or contact your bank.",
 acctS:"Your details and contract",contractT:"Contract",financed:"Financed amount",monthly:"Monthly installment",term:"Term",months:"{n} months",start:"First installment",ends:"Last installment",property:"Property",propV:"Apartment, New Cairo (sample)",you:"Your details",language:"Language",logout:"Log out",
 eReq:"Enter your {f}.",eMob:"Enter an 11-digit mobile number starting with 010, 011, 012 or 015.",eNid:"National ID must be 14 digits, starting with 2 or 3.",ePass:"Use at least 8 characters with a letter and a number.",eLogin:"The mobile number or password is incorrect.",eCode:"That code is incorrect. Use 123456 in this prototype.",eAgree:"Agree to the terms to continue.",eExists:"This mobile number already has an account. Log in instead.",eNoAcc:"No account uses this mobile number. Check it or sign up.",
-eCard:"This card number isn't valid. Check the 16 digits.",eVisa:"Only Visa cards are accepted. Visa numbers start with 4.",eTest:"This prototype accepts test cards only. Use 4242 4242 4242 4242.",eExp:"Enter an expiry date that hasn't passed.",eCvv:"Enter the 3-digit CVV.",month:"Month",egp:"EGP"},
+eCard:"This card number isn't valid. Check the 16 digits.",eVisa:"Only Visa cards are accepted. Visa numbers start with 4.",eTest:"This prototype accepts test cards only. Use 4242 4242 4242 4242.",eExp:"Enter an expiry date that hasn't passed.",eCvv:"Enter the 3-digit CVV.",month:"Month",egp:"EGP",allMy:"All my products",myProducts:"My products",myProductsS:"Every product you hold, each with its own installments, payments and contact.",activeP:"Open",inactiveP:"Switch to",switchTo:"Open this product",paidOf:"Installments paid",detailsContact:"Details and contact",pRes:"Home unit finance",pCom:"Commercial unit finance",propC:"Commercial unit, New Cairo (sample)",
+afterSales:"After-sales services",svcNew:"Get a new finance product",svcNewS:"Apply for another unit or a new product",svcInfo:"Our products and services",svcInfoS:"What Tamweel finances",svcContact:"Contact us and complaints",svcContactS:"15279, email, or raise a complaint",svcCert:"Settlement certificate or letter",svcCertS:"A balance or payment letter",svcFaq:"Frequently asked questions",svcFaqS:"Payments, cheques, early settlement",svcData:"Update my details",svcDataS:"Mobile, address or employer",
+newProdT:"New finance product",newProdS:"You can hold more than one product: a home unit, a commercial unit, finishing, or a real estate portfolio for companies. A new contract gets its own schedule, separate from the one you have now.",newProdSteps:"How to apply",step1:"Choose the product that fits what you want to finance.",step2:"Submit the request from the website or at a branch, with the required documents.",step3:"After approval the new contract appears here beside your current products.",goSite:"Open the website",callUs:"Call 15279",
+prodInfoT:"Our products and services",prodBuy:"Home finance",prodBuyS:"Up to 15 years; up to 30 million for residential and 60 million for commercial units.",prodIjara:"Ijara",prodIjaraS:"The unit is sold then leased to you, and ownership passes at the end of the term.",prodFinish:"Finishing and furnishing finance",prodFinishS:"Up to 7 years to finish or furnish your unit.",prodPort:"Real estate portfolio",prodPortS:"Acquisition, management and collection of portfolios for companies.",
+contactT:"Contact us and complaints",contactS:"Customer service on the unified number.",phone:"Unified number",email:"Email",branch1:"Garden City: 106 Kasr El Aini St, Cairo Center, 12th floor",branch2:"Sheikh Zayed: The Line Mall, office C3, Giza",complaintT:"Raise a complaint",complaintS:"Send it from the app and you get a reference number; customer service replies within 3 working days.",complaintBtn:"Send a sample complaint",complaintDone:"Complaint registered in this prototype. Reference CMP-1042.",
+certT:"Settlement certificate or letter",certS:"Ask for a statement of the paid and remaining amounts, or a letter addressed to a bank or an employer.",certBtn:"Request a sample letter",certDone:"Request registered in this prototype. It is ready within 2 working days.",
+faqT:"Frequently asked questions",faq1:"When is the installment due?",faq1a:"On the 28th of every month. Paying earlier is fine and goes to the oldest installment.",faq2:"What happens if a cheque is returned?",faq2a:"The installment stays unpaid and the late fee applies until it is settled. You can pay it from the app.",faq3:"Can I pay several installments at once?",faq3a:"Yes. Select them on the Installments screen and pay in one Visa payment.",faq4:"Can I settle early?",faq4a:"Early settlement is available on request; the figure is issued by Tamweel and shown in the app.",
+dataT:"Update my details",dataS:"To change your mobile number, address or employer, contact customer service so the change is verified against your contract.",dataBtn:"Request an update",dataDone:"Request registered in this prototype. Customer service calls you to verify.",
+protoNote:"Sample screen in the prototype. No real request is sent.",},
 ar:{proto:"نموذج تجريبي. لا تدخل بيانات بطاقة أو هوية حقيقية.",lang:"English",
 say:"كل شهر في تمويل بيتك، في مكان واحد.",
 login:"تسجيل الدخول",loginSub:"اعرف المستحق عليك وادفع أقساطك.",mobile:"رقم الموبايل",pass:"كلمة المرور",show:"إظهار",hide:"إخفاء",forgot:"نسيت كلمة المرور؟",
@@ -231,7 +255,15 @@ doneT:"تم استلام الدفعة",doneS:"تم دفع {a} ببطاقة في�
 decl:"رفض البنك هذه البطاقة ولم يُخصم أي مبلغ. جرّب بطاقة أخرى أو تواصل مع البنك.",
 acctS:"بياناتك وبيانات العقد",contractT:"العقد",financed:"مبلغ التمويل",monthly:"القسط الشهري",term:"المدة",months:"عدد الشهور: {n}",start:"أول قسط",ends:"آخر قسط",property:"الوحدة",propV:"شقة، القاهرة الجديدة (مثال)",you:"بياناتك",language:"اللغة",logout:"تسجيل الخروج",
 eReq:"أدخل {f}.",eMob:"أدخل رقم موبايل من 11 رقمًا يبدأ بـ 010 أو 011 أو 012 أو 015.",eNid:"الرقم القومي 14 رقمًا ويبدأ بـ 2 أو 3.",ePass:"استخدم 8 أحرف على الأقل تشمل حرفًا ورقمًا.",eLogin:"رقم الموبايل أو كلمة المرور غير صحيحة.",eCode:"الرمز غير صحيح. استخدم 123456 في هذا النموذج.",eAgree:"وافق على الشروط للمتابعة.",eExists:"يوجد حساب بهذا الرقم بالفعل. سجّل الدخول.",eNoAcc:"لا يوجد حساب بهذا الرقم. راجعه أو أنشئ حسابًا.",
-eCard:"رقم البطاقة غير صحيح. راجع الـ 16 رقمًا.",eVisa:"نقبل بطاقات فيزا فقط، وتبدأ أرقامها بـ 4.",eTest:"يقبل هذا النموذج بطاقات الاختبار فقط. استخدم \u20664242 4242 4242 4242\u2069.",eExp:"أدخل تاريخ انتهاء لم يمر بعد.",eCvv:"أدخل رمز CVV المكوّن من 3 أرقام.",month:"شهر",egp:"ج.م"}};
+eCard:"رقم البطاقة غير صحيح. راجع الـ 16 رقمًا.",eVisa:"نقبل بطاقات فيزا فقط، وتبدأ أرقامها بـ 4.",eTest:"يقبل هذا النموذج بطاقات الاختبار فقط. استخدم \u20664242 4242 4242 4242\u2069.",eExp:"أدخل تاريخ انتهاء لم يمر بعد.",eCvv:"أدخل رمز CVV المكوّن من 3 أرقام.",month:"شهر",egp:"ج.م",allMy:"كل منتجاتي",myProducts:"منتجاتي",myProductsS:"كل منتج تمويلي لديك، ولكل واحد أقساطه ومدفوعاته وجهة التواصل الخاصة به.",activeP:"مفتوح",inactiveP:"تحويل إليه",switchTo:"افتح هذا المنتج",paidOf:"الأقساط المسددة",detailsContact:"التفاصيل والتواصل",pRes:"تمويل وحدة سكنية",pCom:"تمويل وحدة تجارية",propC:"وحدة تجارية، القاهرة الجديدة (مثال)",
+afterSales:"خدمات ما بعد البيع",svcNew:"احصل على منتج تمويلي جديد",svcNewS:"تقديم على وحدة أخرى أو منتج جديد",svcInfo:"منتجاتنا وخدماتنا",svcInfoS:"ما يموله تمويل",svcContact:"تواصل معنا والشكاوى",svcContactS:"15279 أو البريد أو تقديم شكوى",svcCert:"شهادة سداد أو خطاب",svcCertS:"بيان بالمبالغ أو خطاب لجهة",svcFaq:"الأسئلة الشائعة",svcFaqS:"الأقساط والشيكات والسداد المعجل",svcData:"تحديث بياناتي",svcDataS:"الموبايل أو العنوان أو جهة العمل",
+newProdT:"منتج تمويلي جديد",newProdS:"يمكنك أن يكون لديك أكثر من منتج: وحدة سكنية، أو وحدة تجارية، أو تشطيب وفرش، أو محفظة عقارية للشركات. العقد الجديد يكون له جدول أقساط مستقل عن العقد الحالي.",newProdSteps:"خطوات التقديم",step1:"اختر المنتج المناسب لما ترغب في تمويله.",step2:"قدّم الطلب من الموقع أو من الفرع، مع المستندات المطلوبة.",step3:"بعد الموافقة يظهر العقد الجديد هنا بجوار منتجاتك الحالية.",goSite:"افتح الموقع",callUs:"اتصل على 15279",
+prodInfoT:"منتجاتنا وخدماتنا",prodBuy:"تمويل الشراء",prodBuyS:"حتى 15 سنة، وبتمويل يصل إلى 30 مليون للسكني و60 مليون للتجاري.",prodIjara:"الإجارة",prodIjaraS:"تُباع الوحدة ثم تُؤجَّر لك، وينتقل الملك في نهاية المدة.",prodFinish:"تمويل التشطيب والفرش",prodFinishS:"حتى 7 سنوات لإنهاء الوحدة أو تأثيثها.",prodPort:"الحافظة العقارية",prodPortS:"استحواذ وإدارة وتحصيل المحافظ لصالح الشركات.",
+contactT:"تواصل معنا والشكاوى",contactS:"خدمة العملاء على الرقم الموحد.",phone:"الرقم الموحد",email:"البريد الإلكتروني",branch1:"جاردن سيتي: 106 شارع قصر العيني، مبنى كايرو سنتر، الدور 12",branch2:"الشيخ زايد: ذا لاين مول، مكتب سي 3، الجيزة",complaintT:"تقديم شكوى",complaintS:"أرسلها من التطبيق ويصلك رقم مرجعي، وترد خدمة العملاء خلال 3 أيام عمل.",complaintBtn:"أرسل شكوى تجريبية",complaintDone:"تم تسجيل الشكوى في النموذج التجريبي. الرقم المرجعي CMP-1042.",
+certT:"شهادة سداد أو خطاب",certS:"اطلب بيانًا بالمبالغ المسددة والمتبقية، أو خطابًا موجهًا لبنك أو جهة عمل.",certBtn:"اطلب خطابًا تجريبيًا",certDone:"تم تسجيل الطلب في النموذج التجريبي، ويكون جاهزًا خلال يومي عمل.",
+faqT:"الأسئلة الشائعة",faq1:"متى يستحق القسط؟",faq1a:"يوم 28 من كل شهر، ويجوز السداد قبل ذلك ويُحسب على الأقدم أولًا.",faq2:"ماذا يحدث لو ارتد الشيك؟",faq2a:"يبقى القسط غير مدفوع وتُطبق غرامة التأخير حتى السداد، ويمكنك دفعه من التطبيق.",faq3:"هل أستطيع دفع أكثر من قسط مرة واحدة؟",faq3a:"نعم، اختر الأقساط من شاشة الأقساط وادفعها ببطاقة فيزا واحدة.",faq4:"هل يمكن السداد المعجل؟",faq4a:"السداد المعجل متاح بطلب، ويصدر تمويل قيمة السداد ويظهر في التطبيق.",
+dataT:"تحديث بياناتي",dataS:"لتغيير رقم الموبايل أو العنوان أو جهة العمل، تواصل مع خدمة العملاء لمراجعة التغيير مقابل بيانات العقد.",dataBtn:"اطلب التحديث",dataDone:"تم تسجيل الطلب في النموذج التجريبي، وستتصل بك خدمة العملاء للتحقق.",
+protoNote:"شاشة تجريبية في النموذج، ولا يُرسل طلب حقيقي.",}};
 
 /* ============================ API =============================
    Everything the screens need goes through `api`. The bodies below are
@@ -244,25 +276,39 @@ const DAY=864e5,mid=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
 const TODAY=mid(new Date()),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const api=(()=>{
   const users=[{name:"Mona Adel",mobile:"01000000000",pass:"Demo1234",contract:"TM-2024-01873"}];
-  const TERM=84,AMT=9450,PAID=30,sched=[],pays=[];
-  for(let i=0;i<TERM;i++)sched.push({no:i+1,due:new Date(TODAY.getFullYear(),TODAY.getMonth()-PAID-1+i,28),amount:AMT,fee:0,paid:i<PAID});
-  sched.forEach(s=>{if(!s.paid&&s.due<TODAY)s.fee=Math.round(AMT*.0005*Math.round((TODAY-s.due)/DAY))}); // sample late-fee rule
-  const add=(date,items,amount,method,last,status="ok")=>pays.unshift({id:pays.length+1,date,items,amount,method,last,status,ref:"SMP-"+(100200+pays.length*37)});
-  for(let i=0;i<PAID;i++){const m=i<18?"cheque":i%5==0?"bank":"visa";add(new Date(+sched[i].due-(i%4)*DAY),[i+1],AMT,m,m=="visa"?"4242":"")}
-  add(new Date(+sched[PAID].due+DAY>+TODAY?TODAY:+sched[PAID].due+DAY),[PAID+1],AMT,"cheque","","bounced");
-  let pending=null;
+  function build(cfg){
+    const sched=[],pays=[];
+    for(let i=0;i<cfg.term;i++)sched.push({no:i+1,due:new Date(TODAY.getFullYear(),TODAY.getMonth()-cfg.paid-1+i,28),amount:cfg.monthly,fee:0,paid:i<cfg.paid});
+    sched.forEach(s=>{if(!s.paid&&s.due<TODAY)s.fee=Math.round(cfg.monthly*.0005*Math.round((TODAY-s.due)/DAY))}); // sample late-fee rule
+    const add=(date,items,amount,method,last,status="ok")=>pays.unshift({id:pays.length+1,date,items,amount,method,last,status,ref:"SMP-"+(100200+pays.length*37)});
+    for(let i=0;i<cfg.paid;i++){const m=i<18?"cheque":i%5==0?"bank":"visa";add(new Date(+sched[i].due-(i%4)*DAY),[i+1],cfg.monthly,m,m=="visa"?"4242":"")}
+    if(cfg.bounced)add(new Date(+sched[cfg.paid].due+DAY>+TODAY?TODAY:+sched[cfg.paid].due+DAY),[cfg.paid+1],cfg.monthly,"cheque","","bounced");
+    return {contract:cfg.contract,typeKey:cfg.typeKey,propKey:cfg.propKey,financed:cfg.financed,monthly:cfg.monthly,term:cfg.term,sched,pays};
+  }
+  const P=[
+    build({contract:"TM-2024-01873",typeKey:"pRes",propKey:"propV",financed:480000,monthly:9450,term:84,paid:30,bounced:true}),
+    build({contract:"TM-2025-04112",typeKey:"pCom",propKey:"propC",financed:1200000,monthly:14300,term:60,paid:8})
+  ];
+  let active=0,pending=null;
+  const cur=()=>P[active];
   return{
     async login(m,p){await wait(500);const u=users.find(u=>u.mobile==m&&u.pass==p);if(!u)throw"eLogin";return u},
     async exists(m){await wait(300);return users.some(u=>u.mobile==m)},
     async verify(code){await wait(400);if(code!="123456")throw"eCode"},
     async register(u){users.push(u);return u},
     async reset(m,p){users.find(u=>u.mobile==m).pass=p},
-    contract:()=>({financed:480000,monthly:AMT,term:TERM}),
-    schedule:()=>sched, payments:()=>pays,
-    async startPayment(nos,card){await wait(900);if(card=="4000000000000002")throw"decl";pending={nos,last:card.slice(-4)}},
+    products:()=>P.map((x,i)=>({i,contract:x.contract,typeKey:x.typeKey,propKey:x.propKey,financed:x.financed,monthly:x.monthly,term:x.term,paid:x.sched.filter(s=>s.paid).length,next:x.sched.find(s=>!s.paid)})),
+    active:()=>active,
+    setActive(i){if(i>=0&&i<P.length)active=i},
+    contract:()=>({financed:cur().financed,monthly:cur().monthly,term:cur().term,typeKey:cur().typeKey,propKey:cur().propKey,contract:cur().contract}),
+    schedule:()=>cur().sched, payments:()=>cur().pays,
+    async startPayment(nos,card){await wait(900);if(card=="4000000000000002")throw"decl";pending={nos,last:card.slice(-4),p:active}},
     async confirmPayment(code){await wait(900);if(code!="123456")throw"eCode";
+      const prod=P[pending.p],sched=prod.sched,pays=prod.pays;
+      const add=(date,items,amount,method,last,status="ok")=>pays.unshift({id:pays.length+1,date,items,amount,method,last,status,ref:"SMP-"+(100200+pays.length*37)});
       const it=sched.filter(s=>pending.nos.includes(s.no));
-      add(new Date(),pending.nos,it.reduce((a,s)=>a+s.amount+s.fee,0),"visa",pending.last);it.forEach(s=>s.paid=true);pending=null;return pays[0]}
+      add(new Date(),pending.nos,it.reduce((a,s)=>a+s.amount+s.fee,0),"visa",pending.last);it.forEach(s=>s.paid=true);
+      const out=pays[0];pending=null;return out}
   };
 })();
 
@@ -301,6 +347,11 @@ async function busy(form,fn){const b=$("button[type=submit]",form),h=b.innerHTML
 
 /* ============================ AUTH SCREENS ============================ */
 const poster=()=>`<section class="poster"><div class="top">${logo}<button class="link" data-a="lang" lang="${S.lang=="en"?"ar":"en"}">${t("lang")}</button></div><p class="say" style="font-weight:700;line-height:1.2">${t("say")}</p><div class="pgrid" aria-hidden="true">${Array.from({length:84},(_,i)=>`<span class="${i<17?"on":i==17?"nx":""}" style="--i:${i}"><i class="bar"></i></span>`).join("")}</div></section>`;
+/* ---- products switcher + after-sales services (added on top of the baseline) ---- */
+const switcher=()=>{const P=api.products(),a=api.active();
+  return`<div class="pswitch" role="tablist" aria-label="${t("myProducts")}">${P.map(p=>`<button role="tab" class="pchip${p.i==a?" on":""}" data-prod="${p.i}" aria-selected="${p.i==a}"><span class="pnm">${t(p.typeKey)}</span><span class="pno"><bdi>${esc(p.contract)}</bdi></span></button>`).join("")}<button class="pchip all" data-go="prods">${t("allMy")}</button></div>`};
+const services=()=>{const it=[["newProd","svcNew","svcNewS"],["productsInfo","svcInfo","svcInfoS"],["contact","svcContact","svcContactS"],["cert","svcCert","svcCertS"],["faq","svcFaq","svcFaqS"],["myData","svcData","svcDataS"]];
+  return`<section class="sec"><h2>${t("afterSales")}</h2><ul class="svcs">${it.map(([a,k,d])=>`<li><button data-a="${a}"><span class="svtx"><b>${t(k)}</b><span class="small mute">${t(d)}</span></span><span class="svgo" aria-hidden="true">‹</span></button></li>`).join("")}</ul></section>`};
 const V={
 login:()=>`<h1 tabindex="-1">${t("login")}</h1><p class="sub" style="margin-top:-14px">${t("loginSub")}</p>
  <form data-form="login" novalidate>${alertBox}${field("mobile",t("mobile"),{num:1,max:11,value:S.draft.mobile})}${field("pass",t("pass"),{type:"password"})}
@@ -323,7 +374,7 @@ home(){
   `<section class="due"><div>${late.length?`<span class="tagl">${late.length==1?t("overdueT"):t("overdueN",{n:late.length})}</span>`:""}<p>${late.length?t("amtDue"):t("nextDue")}</p><p class="big num">${S.lang=="en"?`<small>EGP</small> ${num(owed(show))}`:`<bdi>${num(owed(show))}</bdi> <small>${t("egp")}</small>`}</p></div>
   <dl>${show.length==1?`<div><dt>${t("installment")}</dt><dd>${mon(f.due)}</dd></div>`:""}<div><dt>${t("dueOn")}</dt><dd>${date(f.due)}</dd></div>${fee?`<div><dt>${t("lateFee")}</dt><dd>${money(fee)}</dd></div>`:""}${late.length&&u[late.length]?`<div><dt>${t("nextDue")}</dt><dd>${date(u[late.length].due)}</dd></div>`:""}</dl>
   <button class="btn sky" data-pay="${show.length}">${t("payNow")}</button></section>`;
-  return`<div class="titl"><h1 tabindex="-1">${t("hello")}${esc(S.user.name.split(" ")[0])}</h1><p class="mute">${t("contract")} <bdi>${esc(S.user.contract)}</bdi></p></div>
+  return`<div class="titl"><h1 tabindex="-1">${t("hello")}${esc(S.user.name.split(" ")[0])}</h1><p class="mute">${t("contract")} <bdi>${esc(api.contract().contract)}</bdi> · ${t(api.contract().typeKey)}</p></div>${switcher()}
   <div class="home">${due}<section class="sec"><div><h2>${t("planT")}</h2><p class="stat mute" style="margin-top:4px">${t("planS",{p:all.length-u.length,t:all.length})}. ${t("remaining")}: ${money(owed(u))}</p></div>${map(all)}
   <div class="legend">${[["paid","paid"],["late","overdue"],["now","dueNow"],["rest","upcoming"]].filter(([k])=>k!="late"||late.length).map(([k,l])=>`<span class="${k}"><i class="bar"></i>${t(l)}</span>`).join("")}</div></section></div>
   <section class="sec" style="gap:0"><div class="sech"><h2>${t("recent")}</h2><button class="link" data-go="hist">${t("seeAll")}</button></div>${payRows(api.payments().slice(0,3))}</section>`},
@@ -345,7 +396,12 @@ acct(){
   return`<div class="titl"><h1 tabindex="-1">${t("acct")}</h1><p class="mute">${t("acctS")}</p></div><div class="home">
   <section class="sec"><h2>${t("you")}</h2>${kv([[t("name"),esc(S.user.name)],[t("mobile"),`<bdi>${esc(S.user.mobile)}</bdi>`]])}
   <button class="btn line" data-a="lang">${t("language")}: ${t("lang")}</button><button class="btn line" data-a="logout" style="color:var(--late)">${t("logout")}</button></section>
-  <section class="sec"><h2>${t("contractT")}</h2>${kv([[t("contract"),`<bdi>${esc(S.user.contract)}</bdi>`],[t("property"),t("propV")],[t("financed"),money(c.financed)],[t("monthly"),money(c.monthly)],[t("term"),t("months",{n:c.term})],[t("start"),date(s[0].due)],[t("ends"),date(s.at(-1).due)]])}</section></div>`}
+  <section class="sec"><h2>${t("contractT")}</h2>${kv([[t("contract"),`<bdi>${esc(c.contract)}</bdi>`],[t("property"),t(c.propKey)],[t("financed"),money(c.financed)],[t("monthly"),money(c.monthly)],[t("term"),t("months",{n:c.term})],[t("start"),date(s[0].due)],[t("ends"),date(s.at(-1).due)]])}</section>${services()}</div>`},prods(){const P=api.products(),a=api.active();
+  return`<div class="titl"><h1 tabindex="-1">${t("myProducts")}</h1><p class="mute">${t("myProductsS")}</p></div><div class="home">
+  ${P.map(p=>`<section class="sec"><div class="sech"><h2>${t(p.typeKey)}</h2><span class="st ${p.i==a?"o":"f"}">${p.i==a?t("activeP"):t("inactiveP")}</span></div>
+  <dl class="kv"><div><dt>${t("contract")}</dt><dd><bdi>${esc(p.contract)}</bdi></dd></div><div><dt>${t("financed")}</dt><dd>${money(p.financed)}</dd></div><div><dt>${t("monthly")}</dt><dd>${money(p.monthly)}</dd></div><div><dt>${t("paidOf")}</dt><dd>${p.paid} / ${p.term}</dd></div><div><dt>${t("nextDue")}</dt><dd>${p.next?date(p.next.due):t("allPaid")}</dd></div></dl>
+  <button class="btn" data-prod="${p.i}">${p.i==a?t("activeP"):t("switchTo")}</button><button class="btn line" data-pdet="${p.i}">${t("detailsContact")}</button></section>`).join("")}
+  </div>`}
 };
 /* One row per calendar year, one slanted bar per month */
 function map(all){
@@ -376,6 +432,17 @@ function openPay(n){payN=n;const it=unpaid().slice(0,n),fee=it.reduce((a,s)=>a+s
   sheet(t("payT"),`<dl class="kv"><div><dt>${nSel(n)}</dt><dd>${money(owed(it)-fee)}</dd></div>${fee?`<div><dt>${t("lateFee")}</dt><dd>${money(fee)}</dd></div>`:""}<div class="tot"><dt>${t("total")}</dt><dd>${money(owed(it))}</dd></div></dl>
   <form data-form="card" novalidate>${alertBox}${field("card",t("cardNo"),{num:1,max:19})}<div class="two">${field("exp",t("exp"),{num:1,max:5})}${field("cvv",t("cvv"),{num:1,max:3,hint:t("cvvH")})}</div>${field("cname",t("cname"))}
   <button class="btn" type="submit">${t("pay")} ${money(owed(it))}</button></form><div class="note">${t("testCard")}<br><button class="link" data-a="fillCard">${t("fillCard")}</button></div>`)}
+
+function openProductDet(i){const p=api.products()[i];
+  sheet(t("detailsContact"),`<dl class="kv"><div><dt>${t("property")}</dt><dd>${t(p.propKey)}</dd></div><div><dt>${t("contract")}</dt><dd><bdi>${esc(p.contract)}</bdi></dd></div><div><dt>${t("financed")}</dt><dd>${money(p.financed)}</dd></div><div><dt>${t("monthly")}</dt><dd>${money(p.monthly)}</dd></div><div><dt>${t("term")}</dt><dd>${t("months",{n:p.term})}</dd></div><div><dt>${t("paidOf")}</dt><dd>${p.paid} / ${p.term}</dd></div><div><dt>${t("nextDue")}</dt><dd>${p.next?date(p.next.due):t("allPaid")}</dd></div></dl>
+  <p class="mute small">${t("phone")}: <bdi>15279</bdi> · ${t("email")}: <bdi>csr@tamweel-mortgage.com</bdi></p>
+  <button class="btn line" data-a="contact">${t("svcContact")}</button><p class="sample">${t("protoNote")}</p>`)}
+function openNewProd(){sheet(t("newProdT"),`<p>${t("newProdS")}</p><h3 style="margin:14px 0 6px;font-size:15px">${t("newProdSteps")}</h3><ol style="margin:0;padding-inline-start:20px;line-height:1.9"><li>${t("step1")}</li><li>${t("step2")}</li><li>${t("step3")}</li></ol><button class="btn line" data-a="productsInfo">${t("prodInfoT")}</button><button class="btn line" data-a="contact">${t("callUs")}</button><p class="sample">${t("protoNote")}</p>`)}
+function openProductsInfo(){sheet(t("prodInfoT"),`<dl class="kv"><div><dt>${t("prodBuy")}</dt><dd>${t("prodBuyS")}</dd></div><div><dt>${t("prodIjara")}</dt><dd>${t("prodIjaraS")}</dd></div><div><dt>${t("prodFinish")}</dt><dd>${t("prodFinishS")}</dd></div><div><dt>${t("prodPort")}</dt><dd>${t("prodPortS")}</dd></div></dl><p class="sample">${t("protoNote")}</p>`)}
+function openContact(){sheet(t("contactT"),`<p class="mute">${t("contactS")}</p><dl class="kv"><div><dt>${t("phone")}</dt><dd><bdi>15279</bdi></dd></div><div><dt>${t("email")}</dt><dd><bdi>csr@tamweel-mortgage.com</bdi></dd></div><div><dt>${t("branch1").split(":")[0]}</dt><dd>${t("branch1").split(":").slice(1).join(":")}</dd></div><div><dt>${t("branch2").split(":")[0]}</dt><dd>${t("branch2").split(":").slice(1).join(":")}</dd></div></dl><h3 style="margin:14px 0 6px;font-size:15px">${t("complaintT")}</h3><p class="mute small">${t("complaintS")}</p><button class="btn" data-a="complaint">${t("complaintBtn")}</button><p class="sample">${t("protoNote")}</p>`)}
+function openCert(){sheet(t("certT"),`<p>${t("certS")}</p><button class="btn" data-a="certReq">${t("certBtn")}</button><p class="sample">${t("protoNote")}</p>`)}
+function openFaq(){sheet(t("faqT"),`<dl class="kv"><div><dt>${t("faq1")}</dt><dd>${t("faq1a")}</dd></div><div><dt>${t("faq2")}</dt><dd>${t("faq2a")}</dd></div><div><dt>${t("faq3")}</dt><dd>${t("faq3a")}</dd></div><div><dt>${t("faq4")}</dt><dd>${t("faq4a")}</dd></div></dl>`)}
+function openData(){sheet(t("dataT"),`<p>${t("dataS")}</p><button class="btn" data-a="dataReq">${t("dataBtn")}</button><p class="sample">${t("protoNote")}</p>`)}
 function openBank(){sheet(t("bankT"),`<p>${t("bankS",{a:`<b>${money(owed(unpaid().slice(0,payN)))}</b>`})}</p><form data-form="bank" novalidate>${field("code",t("code"),{num:1,max:6,hint:t("demoCode"),ac:"one-time-code"})}<button class="btn" type="submit">${t("confirm")}</button></form>`)}
 function openDone(p){sheet(t("doneT"),`<div class="done paid"><div class="bars fresh" aria-hidden="true">${p.items.slice(0,8).map(()=>`<i class="bar"></i>`).join("")}</div><p style="font-size:17px">${t("doneS",{a:`<b>${money(p.amount)}</b>`,c:`<bdi>${p.last}</bdi>`})}</p><p class="mute small">${t("ref")} <bdi>${p.ref}</bdi></p></div><button class="btn" data-rec="${p.id}">${t("viewR")}</button><button class="btn line" data-a="close">${t("close")}</button><p class="sample">${t("sampleR")}</p>`)}
 const openReset=()=>sheet(t("resetT"),`<p>${t("resetS")}</p><form data-form="reset1" novalidate>${field("mobile",t("mobile"),{num:1,max:11})}<button class="btn" type="submit">${t("sendCode")}</button></form>`);
@@ -411,11 +478,15 @@ fillDemo(){set({mobile:"01000000000",pass:"Demo1234"},app)},
 fillCard(){set({card:"4242424242424242",exp:"12"+String(TODAY.getFullYear()+3).slice(2),cvv:"123",cname:"Test Card"},dlg)},
 reset:openReset,resend(){toast(t("resent"))},more(){S.more+=12;const y=scrollY;render();scrollTo(0,y)},
 logout(){S.user=null;S.sel=1;S.more=6;S.filter="toPay";S.year="";go("login")},
-close(){dlg.close()},print(){window.print()}};
+close(){dlg.close()},print(){window.print()},
+newProd:openNewProd,productsInfo:openProductsInfo,contact:openContact,cert:openCert,faq:openFaq,myData:openData,
+complaint(){toast(t("complaintDone"))},certReq(){toast(t("certDone"))},dataReq(){toast(t("dataDone"))}};
 document.addEventListener("click",e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)dlg.close();return}
   const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.a)A[d.a](b);else if(d.go)go(d.go);else if(d.pay)openPay(+d.pay);else if(d.inst)openInst(+d.inst);else if(d.rec)openRec(+d.rec);
-  else if(d.filter){S.filter=d.filter;render()}else if("year"in d){S.year=d.year;render()}});
+  else if(d.filter){S.filter=d.filter;render()}else if("year"in d){S.year=d.year;render()}
+  else if(d.prod!==undefined){api.setActive(+d.prod);S.sel=1;S.more=6;S.year="";go("home")}
+  else if(d.pdet!==undefined){openProductDet(+d.pdet)}});
 dlg.addEventListener("close",()=>{dlg.innerHTML="";if(S.fresh.length&&S.view=="home")render()});
 render();
 </script>
