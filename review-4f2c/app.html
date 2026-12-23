@@ -244,7 +244,7 @@ dialog::backdrop{background:#1a2147a6}
 .pm.late .pmd{color:#B3261E}
 .pm.now .pmd{color:#324EDE}
 .pm.paid .pmd{color:#324EDE}
-.pm .pmf{display:block;margin-top:2px;font-size:9px;font-weight:800;color:#B3261E}
+.pm .pmf{display:block;margin-top:2px;font-size:9.5px;font-weight:800;color:#B3261E;white-space:nowrap}
 .pm.pick .pmd,.pm.pick .pmf{color:#fff}
 .planNote{margin:12px 0 0;font-size:11.5px;line-height:1.6}
 </style>
@@ -450,7 +450,7 @@ inst(){const all=api.schedule(),u=all.filter(s=>!s.paid),c=api.contract();
   <section class="sec"><div class="planh"><span>${t("planTerm",{y:Math.round(c.term/12),n:c.term})}</span><span class="mute">${t("planPaid",{p:all.length-u.length,t:all.length})}</span></div>
   <div class="pygrid">${years.map(yy=>{const a=all.filter(s=>s.due.getFullYear()==yy),p=a.filter(s=>s.paid).length,dn=p==a.length;return `<button class="py${dn?" done":""}${yy==y?" on":""}" data-yr="${yy}"><b>${yy}</b><span>${dn?t("done"):t("paidInYear",{p,n:a.length})}</span></button>`}).join("")}</div>
   <div class="planh"><span>${y}</span><span class="mute">${t("paidInYear",{p:paidY,n:inY.length})}</span></div>
-  <div class="pmgrid">${inY.map(s=>{const st=kind(s),pk=S.pick.includes(s.no),stl=st=="paid"?t("pmPaid"):st=="late"?t("pmLate"):st=="now"?t("pmNow"):t("pmDue",{d:s.due.getDate()+"."+(s.due.getMonth()+1)});return `<button class="pm ${st}${pk?" pick":""}" data-mon="${s.no}" aria-pressed="${pk}"><b>${MN[s.due.getMonth()]}</b><span>${t("no")} ${s.no}</span><span class="pmv">${money(s.amount)}</span><span class="pmd">${stl}</span>${st=="late"&&s.fee?`<span class="pmf">+${money(s.fee)} ${t("pmFee")}</span>`:""}</button>`}).join("")}</div>
+  <div class="pmgrid">${inY.map(s=>{const st=kind(s),pk=S.pick.includes(s.no),stl=st=="paid"?t("pmPaid"):st=="late"?t("pmLate"):st=="now"?t("pmNow"):t("pmDue",{d:s.due.getDate()+"."+(s.due.getMonth()+1)});return `<button class="pm ${st}${pk?" pick":""}" data-mon="${s.no}" aria-pressed="${pk}"><b>${MN[s.due.getMonth()]}</b><span>${t("no")} ${s.no}</span><span class="pmv">${money(s.amount)}</span><span class="pmd">${stl}</span>${st=="late"&&s.fee?`<span class="pmf">+${money(s.fee)}</span>`:""}</button>`}).join("")}</div>
   <p class="small mute planNote">${t("planHint")}</p></section>
   ${picked.length?`<div class="paybar"><div><span class="small mute">${nSel(picked.length)}</span><b>${money(owed(picked))}</b></div><button class="btn w" data-paynos="${S.pick.join(",")}">${t("payNow")}</button></div>`:""}`},
 hist(){
@@ -490,7 +490,7 @@ function openRec(id){const p=api.payments().find(p=>p.id==id),s=api.schedule();
   const it=p.items.map(n=>s[n-1]);
   sheet(t("receipt"),`${logo}<dl class="kv"><div><dt>${t("ref")}</dt><dd><bdi>${p.ref}</bdi></dd></div><div><dt>${t("date")}</dt><dd>${date(p.date)}</dd></div><div><dt>${t("method")}</dt><dd>${meth(p)}</dd></div><div><dt>${t("status")}</dt><dd class="st ${p.status=="ok"?"o":"l"}">${t(p.status=="ok"?"okS":"bounced")}</dd></div><div><dt>${t("covers")}</dt><dd>${it.length>2?`${mon(it[0].due)} – ${mon(it.at(-1).due)}`:it.map(x=>mon(x.due)).join("<br>")}</dd></div><div class="tot"><dt>${t("total")}</dt><dd>${money(p.amount)}</dd></div></dl>${p.status=="ok"?`<button class="btn line" data-a="print">${t("print")}</button>`:`<p class="alert">${t("bouncedS")}</p>`}<p class="sample">${t("sampleR")}</p>`)}
 function openPay(nos){payN=nos;const it=api.schedule().filter(s=>nos.includes(s.no)),fee=it.reduce((a,s)=>a+s.fee,0);
-  sheet(t("payT"),`<dl class="kv"><div><dt>${nSel(n)}</dt><dd>${money(owed(it)-fee)}</dd></div>${fee?`<div><dt>${t("lateFee")}</dt><dd>${money(fee)}</dd></div>`:""}<div class="tot"><dt>${t("total")}</dt><dd>${money(owed(it))}</dd></div></dl>
+  sheet(t("payT"),`<dl class="kv"><div><dt>${nSel(nos.length)}</dt><dd>${money(owed(it)-fee)}</dd></div>${fee?`<div><dt>${t("lateFee")}</dt><dd>${money(fee)}</dd></div>`:""}<div class="tot"><dt>${t("total")}</dt><dd>${money(owed(it))}</dd></div></dl>
   <form data-form="card" novalidate>${alertBox}${field("card",t("cardNo"),{num:1,max:19})}<div class="two">${field("exp",t("exp"),{num:1,max:5})}${field("cvv",t("cvv"),{num:1,max:3,hint:t("cvvH")})}</div>${field("cname",t("cname"))}
   <button class="btn" type="submit">${t("pay")} ${money(owed(it))}</button></form><div class="note">${t("testCard")}<br><button class="link" data-a="fillCard">${t("fillCard")}</button></div>`)}
 
