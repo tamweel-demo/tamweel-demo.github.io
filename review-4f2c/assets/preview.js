@@ -265,6 +265,8 @@
       };
       try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (err) {}
       document.getElementById("ap-form-wrap").style.display = "none";
+      var g = document.getElementById("ap-form-wrap").parentElement;
+      if (g && g.classList.contains("grid2")) g.style.gridTemplateColumns = "1fr";
       var done = document.getElementById("ap-done");
       done.style.display = "block";
       document.getElementById("ap-ref").textContent = ref;
