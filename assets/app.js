@@ -90,6 +90,18 @@
       setNum(outT, res.m * res.n, " ج.م");
       setNum(outI, res.m * res.n - res.loan, " ج.م");
     }
+    var vbox = root.querySelector("[data-verify-box]");
+    if (vbox) {
+      var syncGate = function () {
+        root.classList.toggle("verified", !!vbox.checked);
+      };
+      vbox.addEventListener("change", function () {
+        syncGate();
+        if (vbox.checked) update();
+      });
+      syncGate();
+    }
+
     root.querySelectorAll("input").forEach(function (i) {
       i.addEventListener("input", update);
       i.addEventListener("change", update);
@@ -99,12 +111,25 @@
 
   /* ---------- units ---------- */
   var UNITS = [
+    /* سكني */
     { n: "شاليه سيزر باي", loc: "رأس الحكمة · الساحل الشمالي", area: 110, price: 12000000, type: "سكني", specs: "غرفتين نوم · 2 حمام", img: "chalet", more: ["pool", "living"], pc: 6 },
     { n: "شقة كمبوند رودس R7", loc: "العاصمة الإدارية الجديدة", area: 150, price: 3000000, type: "سكني", specs: "غرفتين نوم · استلام فوري", img: "rhodes", more: ["living", "kitchen"], pc: 5 },
     { n: "شقة في 6 أكتوبر", loc: "الحي السابع · 6 أكتوبر", area: 120, price: 4200000, type: "سكني", specs: "3 غرف · 2 حمام", img: "october", more: ["kitchen", "bedroom"], pc: 4 },
-    { n: "مكتب إداري", loc: "ذا لاين مول · الشيخ زايد", area: 85, price: 5500000, type: "إداري", specs: "تشطيب كامل · 2 مكتب", img: "office", more: ["living", "kitchen"], pc: 4 },
-    { n: "محل تجاري", loc: "التجمع · القاهرة الجديدة", area: 60, price: 7800000, type: "تجاري", specs: "واجهة 6 متر · أرضي", img: "retail", more: ["office", "pool"], pc: 5 },
-    { n: "شقة بإطلالة بحرية", loc: "سموحة · الإسكندرية", area: 180, price: 5100000, type: "سكني", specs: "3 غرف · 3 حمام", img: "alex", more: ["living", "bedroom"], pc: 4 }
+    { n: "فيلا بالشيخ زايد", loc: "الشيخ زايد · الجيزة", area: 320, price: 18500000, type: "سكني", specs: "4 غرف · حديقة خاصة", img: "villa", more: ["pool", "living"], pc: 7 },
+    { n: "شقة بإطلالة بحرية", loc: "سموحة · الإسكندرية", area: 180, price: 5100000, type: "سكني", specs: "3 غرف · 3 حمام", img: "alex", more: ["living", "bedroom"], pc: 4 },
+    /* إداري */
+    { n: "مكتب إداري", loc: "ذا لاين مول · الشيخ زايد", area: 85, price: 5500000, type: "إداري", specs: "تشطيب كامل · 2 مكتب", img: "office", more: ["offint", "cowork"], pc: 4 },
+    { n: "مكتب في برج إداري", loc: "التجمع الخامس", area: 120, price: 8900000, type: "إداري", specs: "دور 7 · 3 مكاتب", img: "offtower", more: ["offint", "cowork"], pc: 5 },
+    { n: "مكتب متشطب", loc: "الحي الحكومي · العاصمة", area: 95, price: 6300000, type: "إداري", specs: "جاهز للعمل · 2 مكتب", img: "offint", more: ["office", "cowork"], pc: 4 },
+    { n: "مكتب كو-وركينج", loc: "وسط البلد · القاهرة", area: 60, price: 4100000, type: "إداري", specs: "8 مقاعد · إنترنت", img: "cowork", more: ["offint", "office"], pc: 4 },
+    { n: "مكتب إداري كبير", loc: "مدينة نصر · عباس العقاد", area: 140, price: 7200000, type: "إداري", specs: "4 مكاتب · قاعة", img: "adminplaza", more: ["offint", "office"], pc: 6 },
+    /* تجاري */
+    { n: "محل تجاري", loc: "التجمع · القاهرة الجديدة", area: 60, price: 7800000, type: "تجاري", specs: "واجهة 6 متر · أرضي", img: "retail", more: ["shopstreet", "mall"], pc: 5 },
+    { n: "وحدة داخل مول", loc: "مول أفنيوز · الشيخ زايد", area: 45, price: 6900000, type: "تجاري", specs: "أرضي · واجهة زجاج", img: "mall", more: ["mall2", "retail"], pc: 4 },
+    { n: "محل على ناصية", loc: "مصر الجديدة", area: 70, price: 8400000, type: "تجاري", specs: "واجهتين · 5 متر", img: "corner", more: ["shopstreet", "retail"], pc: 4 },
+    { n: "معرض تجاري", loc: "طريق الأوتوستراد", area: 160, price: 9600000, type: "تجاري", specs: "معرض · موقف خاص", img: "showroom", more: ["mall2", "retail"], pc: 5 },
+    { n: "وحدة بمول كبير", loc: "سيتي ستارز · مدينة نصر", area: 55, price: 11200000, type: "تجاري", specs: "دور أول · تشطيب", img: "mall2", more: ["mall", "retail"], pc: 4 },
+    { n: "محل بشارع تجاري", loc: "التجمع الأول", area: 90, price: 7300000, type: "تجاري", specs: "واجهة 8 متر · مخزن", img: "shopstreet", more: ["mall", "corner"], pc: 4 }
   ];
 
   var grid = document.getElementById("units-grid");
