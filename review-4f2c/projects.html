@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المشاريع المعتمدة — كتالوج بفلترة | تمويل (نسخة مراجعة)</title>
+<meta name="description" content="كتالوج المشاريع المعتمدة بفلترة بالمطور والمنطقة ونوع الوحدة، وكل مشروع مربوط بالحاسبة والطلب.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#324FE3">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; form-action 'none'; base-uri 'none'">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/premium.css">
+<link rel="stylesheet" href="assets/preview.css">
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"><span class="g1"></span><span class="sky-far"></span><span class="sky-near"></span><span class="g6"></span><span class="g7"></span><span class="h1"></span><span class="h2"></span><span class="h3"></span><span class="h4"></span><span class="k1"></span><span class="p1"></span></div>
+<div class="protobar">نسخة تجريبية للمراجعة — <b>بيانات وأرقام تجريبية</b>، ومفيش أي طلب أو مستند أو دفع بيتبعت أو بيتحفظ في أي مكان. الصفحة مش موقع تمويل الرسمي.</div>
+<header class="site">
+  <div class="wrap hd">
+    <a class="brand" href="index.html" aria-label="تمويل للتمويل العقاري"><img class="brandlogo" src="assets/logo.png" alt="تمويل للتمويل العقاري"></a>
+    <button class="burger" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav class="main">
+      <a href="index.html">الرحلة</a>
+      <a href="products.html">المنتجات</a>
+      <a href="projects.html" aria-current="page">المشاريع</a>
+      <a href="calculator.html">الحاسبة</a>
+      <a href="apply.html">قدّم طلبك</a>
+      <a href="app.html">تطبيق العميل</a>
+    </nav>
+    <div class="hd-cta">
+      <a class="btn ghost sm hide-sm" href="app.html">جرّب التطبيق</a>
+      <a class="btn sm" href="calculator.html">احسب قسطك</a>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="blk" style="padding-top:46px">
+  <div class="wrap">
+    <span class="kicker">المحطة 01 · يسمع ويدور</span>
+    <h1 style="font-size:clamp(28px,3.4vw,40px)">المشاريع المعتمدة بقت أداة اختيار</h1>
+    <p class="lead">قبل كده كان جدول بأسماء المشاريع والمطورين، من غير فلترة ولا سعر ولا زرار. دلوقتي كل مشروع ليه سعر ومساحة، وزرار «احسب قسطها» بيروح للحاسبة بالأرقام دي، وزرار «قدّم» بيبدأ الطلب.</p>
+  </div>
+</section>
+
+<section class="blk tight">
+  <div class="wrap">
+    <div class="selrow">
+      <div class="field">
+        <label for="f-dev">المطور</label>
+        <select id="f-dev">
+          <option value="">كل المطورين</option>
+          <option value="طلعت مصطفى">طلعت مصطفى</option>
+          <option value="بالم هيلز">بالم هيلز</option>
+          <option value="عامر جروب">عامر جروب</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-area">المنطقة</label>
+        <select id="f-area">
+          <option value="">كل المناطق</option>
+          <option value="القاهرة الجديدة">القاهرة الجديدة</option>
+          <option value="الشيخ زايد">الشيخ زايد</option>
+          <option value="6 أكتوبر">6 أكتوبر</option>
+          <option value="العاصمة الإدارية">العاصمة الإدارية</option>
+          <option value="المعادي">المعادي</option>
+          <option value="الإسكندرية">الإسكندرية</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-type">نوع الوحدة</label>
+        <select id="f-type">
+          <option value="">كل الأنواع</option>
+          <option value="سكني">سكني</option>
+          <option value="إداري">إداري</option>
+          <option value="تجاري">تجاري</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-sort">الترتيب</label>
+        <select id="f-sort">
+          <option value="desc">الأعلى سعرًا</option>
+          <option value="asc">الأقل سعرًا</option>
+        </select>
+      </div>
+    </div>
+    <p style="font-size:13.5px;color:#5C667A;margin-bottom:18px">النتايج: <b id="proj-count">9</b> مشروع · القسط التقديري محسوب على مقدم 20% و12 سنة و21% تناقصي.</p>
+
+    <div class="grid3" id="proj-grid">
+
+      <article class="proj" data-dev="طلعت مصطفى" data-area="القاهرة الجديدة" data-type="سكني" data-price="4200000">
+        <div class="ph"><span class="dev">طلعت مصطفى</span><img src="assets/units/villa.jpg" alt=""></div>
+        <div class="bd">
+          <h3>سكني 180 م — القاهرة الجديدة</h3>
+          <div class="meta"><span>سكني</span><span>3 غرف</span><span>تسليم 2027</span></div>
+          <div class="price">4,200,000 <small>ج.م</small></div>
+          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
+          <div class="acts">
+            <a class="btn ghost" href="calculator.html?price=4200000&amp;dp=20&amp;years=12">احسب قسطها</a>
+            <a class="btn" href="apply.html?price=4200000&amp;dp=20&amp;years=12">قدّم</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-dev="بالم هيلز" data-area="الشيخ زايد" data-type="سكني" data-price="3600000">
+        <div class="ph"><span class="dev">بالم هيلز</span><img src="assets/units/living.jpg" alt=""></div>
+        <div class="bd">
+          <h3>سكني 145 م — الشيخ زايد</h3>
+          <div class="meta"><span>سكني</span><span>3 غرف</span><span>تسليم 2026</span></div>
+          <div class="price">3,600,000 <small>ج.م</small></div>
+          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
+          <div class="acts">
+            <a class="btn ghost" href="calculator.html?price=3600000&amp;dp=20&amp;years=12">احسب قسطها</a>
+            <a class="btn" href="apply.html?price=3600000&amp;dp=20&amp;years=12">قدّم</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-dev="عامر جروب" data-area="العاصمة الإدارية" data-type="إداري" data-price="2400000">
+        <div class="ph"><span class="dev">عامر جروب</span><img src="assets/units/office.jpg" alt=""></div>
+        <div class="bd">
+          <h3>إداري 90 م — العاصمة الإدارية</h3>
+          <div class="meta"><span>إداري</span><span>مكتب</span><span>تسليم 2027</span></div>
+          <div class="price">2,400,000 <small>ج.م</small></div>
+          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
+          <div class="acts">
+            <a class="btn ghost" href="calculator.html?price=2400000&amp;dp=20&amp;years=12">احسب قسطها</a>
+            <a class="btn" href="apply.html?price=2400000&amp;dp=20&amp;years=12">قدّم</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-dev="بالم هيلز" data-area="6 أكتوبر" data-type="سكني" data-price="4900000">
+        <div class="ph"><span class="dev">بالم هيلز</span><img src="assets/units/october.jpg" alt=""></div>
+        <div class="bd">
+          <h3>سكني 220 م — 6 أكتوبر</h3>
+          <div class="meta"><span>سكني</span><span>4 غرف</span><span>تسليم 2028</span></div>
+          <div class="price">4,900,000 <small>ج.م</small></div>
+          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
+          <div class="acts">
+            <a class="btn ghost" href="calculator.html?price=4900000&amp;dp=20&amp;years=12">احسب قسطها</a>
+            <a class="btn" href="apply.html?price=4900000&amp;dp=20&amp;years=12">قدّم</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-dev="عامر جروب" data-area="المعادي" data-type="تجاري" data-price="3100000">
+        <div class="ph"><span class="dev">عامر جروب</span><img src="assets/units/mall.jpg" alt=""></div>
+        <div class="bd">
+          <h3>تجاري 65 م — المعادي</h3>
+          <div class="meta"><span>تجاري</span><span>محل</span><span>تسليم فوري</span></div>
+          <div class="price">3,100,000 <small>ج.م</small></div>
+          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
+          <div class="acts">
+            <a class="btn ghost" href="calculator.html?price=3100000&amp;dp=20&amp;years=12">احسب قسطها</a>
+            <a class="btn" href="apply.html?price=3100000&amp;dp=20&amp;years=12">قدّم</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-dev="طلعت مصطفى" data-area="القاهرة الجديدة" data-type="سكني" data-price="2850000">
+        <div class="ph"><span class="dev">طلعت مصطفى</span><img src="assets/units/compound2.jpg" alt=""></div>
+        <div class="bd">
+          <h3>سكني 120 م — القاهرة الجديدة</h3>
+          <div class="meta"><span>سكني</span><span>2 غرفة</span><span>تسليم 2027</span></div>
+          <div class="price">2,850,000 <small>ج.م</small></div>
+          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
+          <div class="acts">
+            <a class="btn ghost" href="calculator.html?price=2850000&amp;dp=20&amp;years=12">احسب قسطها</a>
+            <a class="btn" href="apply.html?price=2850000&amp;dp=20&amp;years=12">قدّم</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-dev="طلعت مصطفى" data-area="الشيخ زايد" data-type="سكني" data-price="7400000">
+        <div class="ph"><span class="dev">طلعت مصطفى</span><img src="assets/units/bedroom.jpg" alt=""></div>
+        <div class="bd">
+          <h3>سكني 260 م — الشيخ زايد</h3>
+          <div class="meta"><span>سكني</span><span>4 غرف</span><span>تسليم 2028</span></div>
+          <div class="price">7,400,000 <small>ج.م</small></div>
+          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
+          <div class="acts">
+            <a class="btn ghost" href="calculator.html?price=7400000&amp;dp=20&amp;years=12">احسب قسطها</a>
+            <a class="btn" href="apply.html?price=7400000&amp;dp=20&amp;years=12">قدّم</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-dev="بالم هيلز" data-area="القاهرة الجديدة" data-type="إداري" data-price="3300000">
+        <div class="ph"><span class="dev">بالم هيلز</span><img src="assets/units/cowork.jpg" alt=""></div>
+        <div class="bd">
+          <h3>إداري 110 م — القاهرة الجديدة</h3>
+          <div class="meta"><span>إداري</span><span>مكتب</span><span>تسليم 2027</span></div>
+          <div class="price">3,300,000 <small>ج.م</small></div>
+          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
+          <div class="acts">
+            <a class="btn ghost" href="calculator.html?price=3300000&amp;dp=20&amp;years=12">احسب قسطها</a>
+            <a class="btn" href="apply.html?price=3300000&amp;dp=20&amp;years=12">قدّم</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj" data-dev="عامر جروب" data-area="الإسكندرية" data-type="سكني" data-price="1950000">
+        <div class="ph"><span class="dev">عامر جروب</span><img src="assets/units/alex.jpg" alt=""></div>
+        <div class="bd">
+          <h3>سكني 95 م — الإسكندرية</h3>
+          <div class="meta"><span>سكني</span><span>2 غرفة</span><span>تسليم 2026</span></div>
+          <div class="price">1,950,000 <small>ج.م</small></div>
+          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
+          <div class="acts">
+            <a class="btn ghost" href="calculator.html?price=1950000&amp;dp=20&amp;years=12">احسب قسطها</a>
+            <a class="btn" href="apply.html?price=1950000&amp;dp=20&amp;years=12">قدّم</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="note" style="margin-top:24px">
+      <b>عن البيانات:</b> أسماء المطورين من قايمة المشاريع المعتمدة على موقع تمويل. أسماء الوحدات والأسعار والمساحات <b>أمثلة للعرض</b>، ومحتاجة بيانات الوحدات من تمويل والمطورين قبل أي نشر.
+    </div>
+  </div>
+</section>
+
+<section class="blk tight" style="background:#F7F5F1">
+  <div class="wrap">
+    <div class="band">
+      <div><h2>مش لاقي اللي بتدور عليه؟</h2><p>قول المنطقة والميزانية، والكتالوج يفلترلك الأنسب — أو ابدأ بالحاسبة على أي رقم.</p></div>
+      <a class="btn" href="calculator.html">احسب على أي سعر</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="index.html" aria-label="تمويل للتمويل العقاري"><img class="brandlogo" src="assets/logo-white.png" alt="تمويل للتمويل العقاري"></a>
+        <p style="margin-top:14px">نسخة مراجعة بتوضح الرحلة الكاملة من أول ما يسمع العميل عن تمويل لحد إقفال الملف واستلام الوحدة.</p>
+        <p class="lic">نسخة تجريبية غير رسمية أعدّها أحمد عاطف للعرض والنقاش. الشركة الأصلية خاضعة لإشراف الهيئة العامة للرقابة المالية بترخيص رقم 2/41.</p>
+      </div>
+      <div><h4>الموقع</h4><a href="products.html">المنتجات</a><a href="projects.html">المشاريع</a><a href="calculator.html">الحاسبة</a><a href="apply.html">قدّم طلبك</a></div>
+      <div><h4>التطبيق</h4><a href="app.html#/journey">حالة الطلب والتعاقد</a><a href="app.html#/installments">الأقساط والسداد</a><a href="app.html#/cheques">الشيكات</a><a href="app.html#/closure">الإقفال والاستلام</a></div>
+      <div><h4>ملاحظات النسخة</h4><p>كل الأرقام والمدد تجريبية. مفيش طلبات أو مستندات أو مدفوعات بتتبعت أو بتتحفظ. الدفع في التطبيق محاكاة.</p></div>
+    </div>
+    <div class="fbot"><span>© 2026 — نسخة مراجعة داخلية</span><span>بيانات تجريبية · لا تُستخدم لأي غرض رسمي</span></div>
+  </div>
+</footer>
+<script src="assets/preview.js"></script>
+<script>
+/* fill estimated monthly per project card */
+(function(){
+  document.querySelectorAll("#proj-grid [data-price]").forEach(function(c){
+    var p = parseFloat(c.getAttribute("data-price"));
+    var r = TW.pay(p, 20, 12, TW.RATE).m;
+    var el = c.querySelector("[data-m]");
+    if (el) el.textContent = TW.fmt(r);
+  });
+})();
+</script>
+</body>
+</html>

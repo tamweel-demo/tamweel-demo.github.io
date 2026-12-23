@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الحاسبة وخطة السداد — تمويل (نسخة مراجعة)</title>
+<meta name="description" content="حاسبة شغالة على طول: القسط، جدول السداد الكامل، وتحويل الخطة لطلب موافقة مبدئية.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#324FE3">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; form-action 'none'; base-uri 'none'">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/premium.css">
+<link rel="stylesheet" href="assets/preview.css">
+</head>
+<body id="calc-page">
+<div class="bgfx" aria-hidden="true"><span class="g1"></span><span class="sky-far"></span><span class="sky-near"></span><span class="g6"></span><span class="g7"></span><span class="h1"></span><span class="h2"></span><span class="h3"></span><span class="h4"></span><span class="k1"></span><span class="p1"></span></div>
+<div class="protobar">نسخة تجريبية للمراجعة — <b>بيانات وأرقام تجريبية</b>، ومفيش أي طلب أو مستند أو دفع بيتبعت أو بيتحفظ في أي مكان. الصفحة مش موقع تمويل الرسمي.</div>
+<header class="site">
+  <div class="wrap hd">
+    <a class="brand" href="index.html" aria-label="تمويل للتمويل العقاري"><img class="brandlogo" src="assets/logo.png" alt="تمويل للتمويل العقاري"></a>
+    <button class="burger" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav class="main">
+      <a href="index.html">الرحلة</a>
+      <a href="products.html">المنتجات</a>
+      <a href="projects.html">المشاريع</a>
+      <a href="calculator.html" aria-current="page">الحاسبة</a>
+      <a href="apply.html">قدّم طلبك</a>
+      <a href="app.html">تطبيق العميل</a>
+    </nav>
+    <div class="hd-cta">
+      <a class="btn ghost sm hide-sm" href="app.html">جرّب التطبيق</a>
+      <a class="btn sm" href="apply.html">قدّم طلبك</a>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="blk" style="padding-top:44px">
+  <div class="wrap">
+    <span class="kicker">المحطة 02 · الحاسبة الدائمة</span>
+    <h1 style="font-size:clamp(28px,3.4vw,40px)">العميل بيحسب القسط، وبيطلع بخطة سداد مش رقم</h1>
+    <p class="lead">الحاسبة مفتوحة على طول: القسط + إجمالي المدفوع + إجمالي الفايدة + جدول السداد كامل، وبعدها نفس الخطة بتتحول لطلب موافقة مبدئية من غير ما يدخل الأرقام تاني.</p>
+  </div>
+</section>
+
+<section class="blk tight">
+  <div class="wrap">
+    <div class="grid2" style="align-items:start">
+
+      <div class="card" style="padding:26px">
+        <h2 style="font-size:18px;margin-bottom:16px">أرقام الخطة</h2>
+        <div class="field">
+          <label for="c-price">سعر الوحدة (جنيه)</label>
+          <input id="c-price" type="text" inputmode="numeric" value="2,500,000">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="c-dp">المقدم %</label>
+            <input id="c-dp" type="number" min="0" max="90" value="20">
+          </div>
+          <div class="field">
+            <label for="c-years">المدة (سنين)</label>
+            <input id="c-years" type="number" min="1" max="20" value="12">
+          </div>
+        </div>
+        <div class="field">
+          <label for="c-rate">نسبة الربح السنوية %</label>
+          <input id="c-rate" type="number" min="1" max="40" value="21">
+          <div class="sub">نسبة افتراضية للنموذج. النسبة النهائية بتيجي في عرض تمويل.</div>
+        </div>
+        <div class="note" style="margin-top:6px">
+          الحساب بطريقة <b>التناقصي</b>: الفايدة بتتحسب على الرصيد المتبقي، مش على المبلغ كله من الأول.
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="padding:26px">
+          <div class="result" style="margin-top:0">
+            <div class="lab">القسط الشهري التقديري</div>
+            <div class="big"><span id="r-monthly">—</span> <small>ج.م</small></div>
+            <div class="meta"><span>على <b id="r-months">—</b> قسط</span><span>الممول <b id="r-loan">—</b></span></div>
+          </div>
+          <div class="kpis" style="margin-top:16px;grid-template-columns:1fr 1fr">
+            <div class="kpi"><b id="r-dp">—</b><span>المقدم</span></div>
+            <div class="kpi"><b id="r-interest">—</b><span>إجمالي الفايدة</span></div>
+            <div class="kpi"><b id="r-total">—</b><span>إجمالي المدفوع</span></div>
+            <div class="kpi"><b>4</b><span>خطوات للطلب</span></div>
+          </div>
+          <p class="hint" id="calc-note" style="font-size:12.5px;color:#8B93A3;margin-top:14px"></p>
+          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+            <a class="btn" id="calc-cta" href="apply.html">قدّم على موافقة مبدئية بالأرقام دي</a>
+            <button class="btn ghost" id="print-plan" type="button">اطبع / نزّل الخطة</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="blk tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>جدول السداد كامل</h2><p>كل قسط: المبلغ، الجزء اللي بيروح للمبلغ الممول، الجزء اللي بيروح للفايدة، والرصيد بعد القسط.</p></div>
+    </div>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>#</th><th class="num">القسط</th><th class="num">من المبلغ</th><th class="num">فايدة</th><th class="num">الرصيد</th></tr></thead>
+        <tbody id="sched-body"></tbody>
+      </table>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="btn ghost sm" id="sched-more" type="button">اعرض الجدول كامل</button>
+      <span class="tag prop">أرقام تجريبية</span>
+    </div>
+    <div class="note warn" style="margin-top:18px">
+      <b>شرط العرض:</b> الجدول ده بيبان للعميل قبل أي التزام، لكن الأرقام الملزِمة بتيجي من عرض تمويل مكتوب (النسبة، الرسوم، وميعاد أول قسط). الحاسبة مش وعد بموافقة.
+    </div>
+  </div>
+</section>
+
+<section class="blk tight" style="background:#F7F5F1">
+  <div class="wrap">
+    <div class="band">
+      <div><h2>الخطة جاهزة — الخطوة اللي بعدها الطلب</h2><p>الطلب بياخد الأرقام دي معاه، والتطبيق بيعرضه بعد كده بنفس الرقم ونفس الخطة.</p></div>
+      <a class="btn" href="apply.html">قدّم مستنداتك</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="index.html" aria-label="تمويل للتمويل العقاري"><img class="brandlogo" src="assets/logo-white.png" alt="تمويل للتمويل العقاري"></a>
+        <p style="margin-top:14px">نسخة مراجعة بتوضح الرحلة الكاملة من أول ما يسمع العميل عن تمويل لحد إقفال الملف واستلام الوحدة.</p>
+        <p class="lic">نسخة تجريبية غير رسمية أعدّها أحمد عاطف للعرض والنقاش. الشركة الأصلية خاضعة لإشراف الهيئة العامة للرقابة المالية بترخيص رقم 2/41.</p>
+      </div>
+      <div><h4>الموقع</h4><a href="products.html">المنتجات</a><a href="projects.html">المشاريع</a><a href="calculator.html">الحاسبة</a><a href="apply.html">قدّم طلبك</a></div>
+      <div><h4>التطبيق</h4><a href="app.html#/journey">حالة الطلب والتعاقد</a><a href="app.html#/installments">الأقساط والسداد</a><a href="app.html#/cheques">الشيكات</a><a href="app.html#/closure">الإقفال والاستلام</a></div>
+      <div><h4>ملاحظات النسخة</h4><p>كل الأرقام والمدد تجريبية. مفيش طلبات أو مستندات أو مدفوعات بتتبعت أو بتتحفظ. الدفع في التطبيق محاكاة.</p></div>
+    </div>
+    <div class="fbot"><span>© 2026 — نسخة مراجعة داخلية</span><span>بيانات تجريبية · لا تُستخدم لأي غرض رسمي</span></div>
+  </div>
+</footer>
+<script src="assets/preview.js"></script>
+</body>
+</html>
