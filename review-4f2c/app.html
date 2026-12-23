@@ -245,7 +245,8 @@ function scrLogin(){
   '</div>';
   document.getElementById("doLogin").addEventListener("click", function(){
     S.logged = true;
-    go("#/home");
+    if(!location.hash || location.hash === "#/home" || location.hash === "#/login"){ render(); }
+    else { go("#/home"); }
   });
 }
 
