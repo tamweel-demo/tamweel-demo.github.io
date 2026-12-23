@@ -120,51 +120,6 @@
     { n: "محل بشارع تجاري", loc: "التجمع الأول", area: 90, price: 7300000, type: "تجاري", specs: "واجهة 8 متر · مخزن", img: "shopstreet", more: ["mall", "corner"], pc: 4 }
   ];
 
-  var grid = document.getElementById("units-grid");
-  if (grid) {
-    var chips = document.querySelectorAll("[data-filter]");
-    var limit = parseInt(grid.getAttribute("data-limit") || "0", 10);
-    var render = function (f) {
-      var list = UNITS.filter(function (u) {
-        return f === "الكل" || u.type === f;
-      });
-      if (limit) list = list.slice(0, limit);
-      grid.innerHTML = list
-        .map(function (u) {
-          var thumbs = u.more
-            .map(function (m) {
-              return '<img src="assets/units/' + m + '.jpg" alt="" loading="lazy">';
-            })
-            .join("");
-          return (
-            '<article class="unit">' +
-            '<a class="ph" href="calculator.html?price=' + u.price + '&area=' + u.area + '">' +
-            '<img src="assets/units/' + u.img + '.jpg" alt="' + u.n + '" loading="lazy">' +
-            '<span class="pcount">' + u.pc + " صور</span></a>" +
-            '<div class="thumbs">' + thumbs + "</div>" +
-            '<div class="bd">' +
-            '<h3 title="' + u.n + '">' + u.n + "</h3>" +
-            '<p class="loc">' + u.loc + "</p>" +
-            '<ul class="meta"><li>' + u.area + " م²</li><li>" + u.type + "</li><li>" + u.specs + "</li></ul>" +
-            '<p class="price">' + fmt(u.price) + " <small>جنيه</small></p>" +
-            '<a class="btn sm block" href="calculator.html?price=' + u.price + "&area=" + u.area + '">احسب قسطها</a>' +
-            "</div></article>"
-          );
-        })
-        .join("");
-    };
-    chips.forEach(function (c) {
-      c.addEventListener("click", function () {
-        chips.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
-        c.setAttribute("aria-pressed", "true");
-        render(c.getAttribute("data-filter"));
-        if (window.__animRefresh) window.__animRefresh();
-      });
-    });
-    render("الكل");
-    if (window.__animRefresh) window.__animRefresh();
-  }
-
   /* ---------- pre-approval form ---------- */
   var form = document.getElementById("preapproval");
   if (form) {

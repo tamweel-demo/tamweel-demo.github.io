@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/premium.css">
-<link rel="stylesheet" href="assets/preview.css?v=22">
+<link rel="stylesheet" href="assets/preview.css?v=23">
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><span class="g1"></span><span class="sky-far"></span><span class="sky-near"></span><span class="g6"></span><span class="g7"></span><span class="h1"></span><span class="h2"></span><span class="h3"></span><span class="h4"></span><span class="k1"></span><span class="p1"></span></div>
@@ -56,6 +56,36 @@
       <button class="chip" data-filter="إداري" aria-pressed="false">وحدات إدارية</button>
       <button class="chip" data-filter="تجاري" aria-pressed="false">وحدات تجارية</button>
     </div>
+    <form class="uflt" id="units-filter" onsubmit="return false" aria-label="بحث في الوحدات">
+      <div class="uflt-grid">
+        <label class="uf"><span>المدينة</span><select id="f-city"></select></label>
+        <label class="uf"><span>المشروع</span><select id="f-proj"></select></label>
+        <label class="uf"><span>المطور</span><select id="f-dev"></select></label>
+        <label class="uf"><span>عدد الغرف</span>
+          <select id="f-rooms"><option value="">أي عدد</option><option value="1">غرفة</option><option value="2">غرفتين</option><option value="3">3 غرف</option><option value="4+">4 غرف وأكتر</option></select>
+        </label>
+        <label class="uf"><span>عدد الحمامات</span>
+          <select id="f-baths"><option value="">أي عدد</option><option value="1">حمام</option><option value="2">2 حمام</option><option value="3+">3 وأكتر</option></select>
+        </label>
+        <label class="uf"><span>المساحة (م²)</span>
+          <span class="uf-two"><input id="f-area-min" type="number" min="0" step="5" placeholder="من"><input id="f-area-max" type="number" min="0" step="5" placeholder="إلى"></span>
+        </label>
+        <label class="uf"><span>السعر (جنيه)</span>
+          <span class="uf-two"><input id="f-price-min" type="number" min="0" step="100000" placeholder="من"><input id="f-price-max" type="number" min="0" step="100000" placeholder="إلى"></span>
+        </label>
+        <label class="uf"><span>مدة التقسيط</span>
+          <select id="f-yrs"><option value="">أي مدة</option><option value="5">حتى 5 سنين</option><option value="7">حتى 7 سنين</option><option value="10">حتى 10 سنين</option><option value="15">حتى 15 سنة</option></select>
+        </label>
+        <label class="uf"><span>الترتيب</span>
+          <select id="f-sort"><option value="def">الترتيب الافتراضي</option><option value="cheap">الأرخص أولًا</option><option value="rich">الأغلى أولًا</option><option value="big">الأكبر مساحة</option></select>
+        </label>
+      </div>
+      <div class="uflt-foot">
+        <span class="uf-count" id="units-count" aria-live="polite"></span>
+        <button class="btn sm ghost" type="button" id="f-reset">مسح الفلاتر</button>
+      </div>
+    </form>
+    <p class="uf-empty" id="units-empty" hidden>مفيش وحدات مطابقة للفلاتر دي. جرّب توسيع نطاق السعر أو المساحة، أو اضغط «مسح الفلاتر».</p>
     <div class="grid3" id="units-grid" data-limit="0"></div>
   </div>
 </section>
@@ -128,7 +158,8 @@ var GROUPS = [{"c": "أركو", "p": ["رويال ميدوز", "ميدوز با�
 </script>
 <script src="assets/preview.js?v=7"></script>
 <script src="assets/logobar.js?v=7"></script>
-<script src="assets/app.js?v=7"></script>
+<script src="assets/units.js?v=1"></script>
+  <script src="assets/app.js?v=7"></script>
 <script>
 (function(){
   var host=document.getElementById("groups");
