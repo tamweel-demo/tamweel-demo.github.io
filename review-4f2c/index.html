@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تمويل للتمويل العقاري — تمويل شراء، تشطيب، إجارة</title>
-<meta name="description" content="شركة تمويل للتمويل العقاري: تمويل شراء الوحدات، التشطيب، الإجارة، والحافظة العقارية. احسب قسطك في ثانية وقدّم طلب تمويل.">
+<title>تمويل — رحلة العميل من A لـ Z (نسخة مراجعة)</title>
+<meta name="description" content="نسخة مراجعة من موقع تمويل وتطبيقه: الرحلة كاملة من أول ما يسمع العميل عن تمويل لحد إقفال الملف واستلام الوحدة.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#324FE3">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; form-action 'none'; base-uri 'none'">
@@ -12,9 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/motion.css">
 <link rel="stylesheet" href="assets/premium.css">
-<link rel="stylesheet" href="assets/preview.css?v=9">
+<link rel="stylesheet" href="assets/preview.css?v=11">
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><span class="g1"></span><span class="sky-far"></span><span class="sky-near"></span><span class="g6"></span><span class="g7"></span><span class="h1"></span><span class="h2"></span><span class="h3"></span><span class="h4"></span><span class="k1"></span><span class="p1"></span></div>
@@ -44,15 +43,20 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="kicker">شركة تمويل للتمويل العقاري</span>
-      <h1>بيتك اللي تستقر فيه، بخطة تقدر عليها</h1>
-      <p class="lead">تمويل عقاري للسكني والتجاري، وحاسبة فورية تعرف منها قسطك الشهري قبل ما تكلم حد. اكتب السعر والمقدم، وشوف القسط على طول.</p>
+      <span class="kicker">نسخة المراجعة · ديسمبر 2026</span>
+      <h1>رحلة العميل من أول ما يسمع عننا لحد ما يستلم مفتاحه</h1>
+      <p class="lead">موقع وتطبيق بيشتغلوا على نفس الرحلة: العميل بيبدأ على الموقع، بيكمّل على التطبيق من غير ما يدخل بياناته تاني، وفي كل محطة بيعرف هو فين، ومطلوب منه إيه، والخطوة اللي بعدها.</p>
+      <div class="steps" style="margin-top:28px">
+        <div class="step"><div class="n">1</div><h3>اعرف واحسب</h3><p>ورقة حقائق لكل منتج، وحاسبة شغالة دايماً بتطلع خطة سداد كاملة.</p></div>
+        <div class="step"><div class="n">2</div><h3>قدّم مستنداتك</h3><p>قايمة مستندات على مقاسه، ورفع من الموبايل، ومتابعة حالة كل مستند.</p></div>
+        <div class="step"><div class="n">3</div><h3>تابع موافقتك</h3><p>خط زمني للطلب والتعاقد والصرف، وبعده الأقساط والشيكات لحد الإقفال والاستلام.</p></div>
+      </div>
       <div class="hero-cta">
         <a class="btn" href="calculator.html">احسب قسطك</a>
-        <a class="btn ghost" href="apply.html">قدّم طلب تمويل</a>
+        <a class="btn ghost" href="app.html">شوف التطبيق</a>
       </div>
       <div class="trust">
-        <span><i class="dot"></i> مرخصة من الرقابة المالية</span>
+        <span><i class="dot"></i> ترخيص الرقابة المالية 2/41</span>
         <span><i class="dot"></i> في السوق من 2007</span>
         <span><i class="dot"></i> فرعان: جاردن سيتي والشيخ زايد</span>
         <span><i class="dot"></i> 15279</span>
@@ -60,11 +64,11 @@
     </div>
 
     <div class="card calc-card" data-calc>
-      <h2>احسب قسطك في ثانية</h2>
-      <p class="hint">اكتب سعر الوحدة والمقدم، والقسط يظهر على طول.</p>
+      <h2>احسب قسطك دلوقتي</h2>
+      <p class="hint">الحاسبة شغالة على طول، والنتيجة بتتحوّل لخطة سداد وطلب.</p>
       <div class="field">
         <label for="m-price">سعر الوحدة (جنيه)</label>
-        <input id="m-price" data-price type="text" inputmode="numeric" value="3,000,000">
+        <input id="m-price" data-price type="text" inputmode="numeric" value="2,500,000">
       </div>
       <div class="row2">
         <div class="field">
@@ -73,46 +77,120 @@
         </div>
         <div class="field">
           <label for="m-years">المدة (سنين)</label>
-          <input id="m-years" data-years type="number" min="1" max="20" value="15">
+          <input id="m-years" data-years type="number" min="1" max="20" value="12">
         </div>
       </div>
       <div class="result">
-        <div class="lab">القسط الشهري</div>
-        <div class="big"><span data-out-monthly>18,000</span> <small>ج.م</small></div>
-        <div class="meta"><span>المبلغ الممول <b data-out-loan>—</b></span><span>على <b>15</b> سنة</span></div>
+        <div class="lab">القسط الشهري التقديري</div>
+        <div class="big"><span data-out-monthly>—</span> <small>ج.م</small></div>
+        <div class="meta"><span>المبلغ الممول <b data-out-loan>—</b></span><span>إجمالي المدفوع <b data-out-total>—</b></span></div>
       </div>
-      <a class="btn block" href="calculator.html" style="margin-top:14px">احسب بالتفصيل</a>
+      <p class="hint" style="margin-top:12px">أرقام تجريبية بنسبة 21% تناقصي. النسبة النهائية بتتحدد في عرض تمويل.</p>
+      <a class="btn block" href="calculator.html" style="margin-top:14px">افتح الحاسبة الكاملة</a>
     </div>
   </div>
 </section>
-
 
 <section class="blk">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <h2>أربع طرق نمولك بيها</h2>
-        <p>كل منتج له شروطه وخطواته ومستنداته، وكل واحد له صفحة تشرحه من الأول للآخر.</p>
+        <h2>ست محطات في الرحلة</h2>
+        <p>كل محطة ليها صفحة أو شاشة في النسخة دي. جنب كل محطة: الوضع الحالي على الموقع العلني، واللي بقى متاح بعد التحسين.</p>
       </div>
-      <a class="btn ghost sm" href="products.html">كل المنتجات</a>
+      <span class="tag prop">اللي مش ظاهر علنًا اتكتب «مش ظاهر علنًا»، مش «مش موجود»</span>
     </div>
-    <div class="grid4">
-      <article class="hprod"><a class="himg" href="products.html#buy"><img src="assets/products/buy.jpg" alt="تمويل الشراء" loading="lazy"></a><div class="hb"><h3>تمويل الشراء</h3><p class="hdesc">قرض لشراء وحدة سكنية أو تجارية أو إدارية.</p><p class="hwho"><span class="wl">بيخدم مين:</span> لو عندك وحدة جاهزة أو تحت الإنشاء وعايز تقسط.</p><a class="more" href="products.html#buy">اعرف أكتر ←</a></div></article>
-      <article class="hprod"><a class="himg" href="products.html#ijara"><img src="assets/products/ijara.jpg" alt="الإجارة" loading="lazy"></a><div class="hb"><h3>الإجارة</h3><p class="hdesc">بتبيع الأصل وبتأجره لفترة، والعقد بينتهي بالتملك.</p><p class="hwho"><span class="wl">بيخدم مين:</span> لو عندك أصل وعايز سيولة من غير ما تسيبه.</p><a class="more" href="products.html#ijara">اعرف أكتر ←</a></div></article>
-      <article class="hprod"><a class="himg" href="products.html#finish"><img src="assets/products/finish.jpg" alt="تمويل التشطيب والفرش" loading="lazy"></a><div class="hb"><h3>تمويل التشطيب والفرش</h3><p class="hdesc">قرض لإنهاء الوحدة وتأثيثها.</p><p class="hwho"><span class="wl">بيخدم مين:</span> لو استلمت على الطوب أو عايز تجدد.</p><a class="more" href="products.html#finish">اعرف أكتر ←</a></div></article>
-      <article class="hprod"><a class="himg" href="products.html#portfolio"><img src="assets/products/portfolio.jpg" alt="الحافظة العقارية" loading="lazy"></a><div class="hb"><h3>الحافظة العقارية</h3><p class="hdesc">استحواذ على محافظ عقارية وإدارتها وتحصيلها.</p><p class="hwho"><span class="wl">بيخدم مين:</span> لو عندك محفظة أقساط وعايز تخرج منها.</p><a class="more" href="products.html#portfolio">اعرف أكتر ←</a></div></article>
+    <div class="stations">
+      <article class="station">
+        <div class="top"><div class="no">01</div><h3>يسمع ويدور</h3></div>
+        <div class="ba">
+          <div class="b"><b>قبل:</b> صفحة رئيسية بوعد عام وزرار واحد، ونصوص مترجمة فيها أخطاء ظاهرة.</div>
+          <div class="a"><b>بعد:</b> صفحة أولى بثلاث خطوات، وإثبات ثقة، وكتالوج مشاريع بفلترة مربوط بالحاسبة.</div>
+        </div>
+        <a class="go" href="projects.html">المشاريع المعتمدة ←</a>
+      </article>
+      <article class="station">
+        <div class="top"><div class="no">02</div><h3>يفهم ويحسب</h3></div>
+        <div class="ba">
+          <div class="b"><b>قبل:</b> وصف سطرين لكل منتج، والحاسبة مش ظاهرة دايماً.</div>
+          <div class="a"><b>بعد:</b> ورقة حقائق لكل منتج، وحاسبة شغالة على طول بخطة سداد كاملة.</div>
+        </div>
+        <a class="go" href="products.html">أوراق الحقائق ←</a>
+      </article>
+      <article class="station">
+        <div class="top"><div class="no">03</div><h3>يقدّم</h3></div>
+        <div class="ba">
+          <div class="b"><b>قبل:</b> مستندات مذكورة، والمتابعة مش ظاهرة علنًا.</div>
+          <div class="a"><b>بعد:</b> قايمة مستندات على مقاسه، رفع من الموبايل، ومتابعة حالة كل مستند.</div>
+        </div>
+        <a class="go" href="apply.html">قدّم طلبك ←</a>
+      </article>
+      <article class="station">
+        <div class="top"><div class="no">04</div><h3>يتعاقد ويستلم</h3></div>
+        <div class="ba">
+          <div class="b"><b>قبل:</b> الخط الزمني مش ظاهر علنًا.</div>
+          <div class="a"><b>بعد:</b> خط زمني للتعاقد والتقييم والصرف، وكل رسم مكتوب قبل التوقيع.</div>
+        </div>
+        <a class="go" href="app.html#/journey">خط التعاقد والصرف ←</a>
+      </article>
+      <article class="station">
+        <div class="top"><div class="no">05</div><h3>الأقساط</h3></div>
+        <div class="ba">
+          <div class="b"><b>قبل:</b> سجل السداد مش ظاهر علنًا.</div>
+          <div class="a"><b>بعد:</b> سجل سداد لكل قسط بطريقة السداد ورقم الشيك، وحالة الشيك، وتذكيرات وكشف حساب.</div>
+        </div>
+        <a class="go" href="app.html#/installments">سجل السداد ←</a>
+      </article>
+      <article class="station">
+        <div class="top"><div class="no">06</div><h3>يخلّص ويستلم</h3></div>
+        <div class="ba">
+          <div class="b"><b>قبل:</b> خطوات الإقفال والاستلام مش موضّحة علنًا.</div>
+          <div class="a"><b>بعد:</b> إقفال مالي بمخالصة وشهادة سداد، واستلام وتسجيل كمرحلة منفصلة بميعادها.</div>
+        </div>
+        <a class="go" href="app.html#/closure">الإقفال والاستلام ←</a>
+      </article>
     </div>
   </div>
 </section>
 
 <section class="blk tight" style="background:#F7F5F1">
   <div class="wrap">
-    <div class="sec-head"><div><h2>إزاي بتمشي معانا</h2><p>أربع خطوات من أول رقم لحد العقد.</p></div></div>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><h3>احسب قسطك</h3><p>حاسبة فورية على الموقع، من غير ما تسجل بياناتك.</p></div>
-      <div class="step"><div class="n">2</div><h3>اختار مشروعك</h3><p>مشاريع مطورين معتمدين، أو هات وحدتك إنت.</p></div>
-      <div class="step"><div class="n">3</div><h3>قدّم طلب</h3><p>فورم قصير ومستنداتك حسب صفتك، وبيروح لفرع تمويل المختار.</p></div>
-      <div class="step"><div class="n">4</div><h3>موافقة وعقد</h3><p>مراجعة المستندات، موافقة مبدئية، وبعدها العقد والصرف.</p></div>
+    <div class="sec-head">
+      <div><h2>من الموقع للتطبيق من غير إعادة إدخال</h2><p>الطلب اللي بيتعمل على الموقع بيظهر في التطبيق بنفس رقمه ونفس أرقام خطته.</p></div>
+      <a class="btn ghost sm" href="apply.html">جرّب الطلب</a>
+    </div>
+    <div class="mock">
+      <div class="ph"><div class="scr">
+        <div class="hd2"><span>تمويل</span><span>موقع</span></div>
+        <div class="bd2">
+          <div class="row"><span class="k">سعر الوحدة</span><b>2,500,000</b></div>
+          <div class="row"><span class="k">المقدم</span><b>20%</b></div>
+          <div class="row"><span class="k">المدة</span><b>12 سنة</b></div>
+          <div class="row"><span class="k">القسط</span><b>38,136</b></div>
+          <div style="margin-top:10px;background:#1F4FD8;color:#fff;border-radius:8px;padding:8px;text-align:center;font-weight:700">قدّم على موافقة مبدئية</div>
+          <div style="margin-top:8px;font-size:10.5px;color:#8B93A3">بنفس الأرقام اللي في الخطة</div>
+        </div>
+      </div></div>
+      <div class="ph"><div class="scr">
+        <div class="hd2"><span>طلبك</span><span>TW-482913</span></div>
+        <div class="bd2">
+          <div class="row"><span class="k">مستندات</span><b style="color:#1D6B45">3 من 5</b></div>
+          <div class="row"><span class="k">الحالة</span><b>مراجعة المستندات</b></div>
+          <div class="row"><span class="k">المدة المتوقعة</span><b>2 يوم عمل</b></div>
+          <div class="row"><span class="k">الخطوة الجاية</span><b>إفادة مفردات مرتب</b></div>
+          <div style="margin-top:8px;font-size:10.5px;color:#8B93A3">المدد تجريبية وتتأكد من تمويل</div>
+        </div>
+      </div></div>
+      <div class="ph"><div class="scr">
+        <div class="hd2"><span>أقساطي</span><span>2027</span></div>
+        <div class="bd2">
+          <div class="row"><span class="k">يناير 2027</span><b style="color:#1D6B45">مدفوع · شيك</b></div>
+          <div class="row"><span class="k">فبراير 2027</span><b style="color:#1D6B45">مدفوع · تحويل</b></div>
+          <div class="row"><span class="k">مارس 2027</span><b>مستحق · 5 مارس</b></div>
+          <div class="row"><span class="k">الشيك القادم</span><b>مودع</b></div>
+          <div style="margin-top:8px;background:#F1F8F4;color:#1D6B45;border-radius:8px;padding:8px;text-align:center;font-weight:700">ادفع القسط</div>
+        </div>
+      </div></div>
     </div>
   </div>
 </section>
@@ -125,6 +203,52 @@
     </div>
     <div class="logokick"><span class="sbkick"><i></i>مطورون معتمدون</span></div>
     <div class="logobar" data-logobar role="region" aria-label="مطورون معتمدون"><div class="logotrack"></div></div>
+    <p class="tiny" style="margin-top:12px">لوجوهات مطورين معتمدين. مرّر على اللوجو تشوفه بلونه، وباقي المشاريع في صفحة المشاريع.</p>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>الـ12 فكرة المعتمدة، وفين كل واحدة في النسخة دي</h2><p>كل فكرة ليها مكان ظاهر تقدر تفتحه وتشوفه. اللي محتاج تأكيد من تمويل متكتوب عليه «مقترح/شرطي».</p></div>
+    </div>
+    <div class="scroll" style="max-height:none">
+      <table class="cov">
+        <thead><tr><th>#</th><th>الفكرة</th><th>فين تشوفها</th><th>الحالة</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>صفحة أولى بثلاث خطوات وإثبات ثقة</td><td>الرئيسية (أول شاشة)</td><td><span class="tag live">ظاهر</span></td></tr>
+          <tr><td>2</td><td>كتالوج المشاريع المعتمدة بفلترة وربط بالحاسبة</td><td><a href="projects.html">المشاريع</a></td><td><span class="tag live">ظاهر</span></td></tr>
+          <tr><td>3</td><td>ورقة حقائق لكل منتج</td><td><a href="products.html">المنتجات</a></td><td><span class="tag prop">أرقام تجريبية</span></td></tr>
+          <tr><td>4</td><td>حاسبة دائمة ونتيجتها خطة سداد وطلب</td><td><a href="calculator.html">الحاسبة</a></td><td><span class="tag live">ظاهر</span></td></tr>
+          <tr><td>5</td><td>قايمة مستندات ذكية ورفع من الموبايل</td><td><a href="apply.html">قدّم طلبك</a></td><td><span class="tag sim">رفع محاكاة</span></td></tr>
+          <tr><td>6</td><td>متابعة حالة الطلب بخط زمني</td><td><a href="app.html#/journey">التطبيق · رحلتي</a></td><td><span class="tag live">ظاهر</span></td></tr>
+          <tr><td>7</td><td>خط زمني للتعاقد والصرف والرسوم قبل التوقيع</td><td><a href="app.html#/journey">التطبيق · رحلتي</a></td><td><span class="tag prop">مدد ورسوم تجريبية</span></td></tr>
+          <tr><td>8</td><td>سجل سداد تفصيلي لكل قسط</td><td><a href="app.html#/installments">التطبيق · أقساطي</a></td><td><span class="tag live">ظاهر</span></td></tr>
+          <tr><td>9</td><td>حالة الشيك وإشعاراتها</td><td><a href="app.html#/cheques">التطبيق · الشيكات</a></td><td><span class="tag live">ظاهر</span></td></tr>
+          <tr><td>10</td><td>الدفع من التطبيق</td><td><a href="app.html#/pay">التطبيق · ادفع</a></td><td><span class="tag conf">شرطي + محاكاة</span></td></tr>
+          <tr><td>11</td><td>تذكيرات وكشف حساب وجدول سداد فوري</td><td><a href="app.html#/installments">التطبيق · أقساطي</a></td><td><span class="tag live">ظاهر</span></td></tr>
+          <tr><td>12</td><td>إقفال الملف واستلام الوحدة كمرحلتين</td><td><a href="app.html#/closure">التطبيق · الإقفال</a></td><td><span class="tag prop">ترتيب يحتاج تأكيد</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:18px">
+      <b>اللي مش بنقوله:</b> أي رقم أو مدة في النسخة دي تجريبي وبيتغير من تمويل. واللي مش ظاهر على الموقع العلني مش معناها إنه مش موجود عند تمويل، معناه إننا مش شايفينه من بره.
+    </div>
+  </div>
+</section>
+
+<section class="blk tight">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2>جرّب الرحلة من أولها</h2>
+        <p>احسب، قدّم، وتابع — على الموقع وعلى التطبيق. كل حاجة تجريبية ومفيش أي بيانات بتتبعت.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="calculator.html">ابدأ بالحاسبة</a>
+        <a class="btn" href="app.html">افتح التطبيق</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -138,22 +262,6 @@
     </div>
   </div>
 </section>
-
-<section class="blk tight">
-  <div class="wrap">
-    <div class="band">
-      <div>
-        <h2>جاهز تعرف قسطك؟</h2>
-        <p>الحاسبة بتاخد أقل من دقيقة، والموافقة المبدئية بتاخد يومين عمل.</p>
-      </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn" href="calculator.html">احسب قسطك</a>
-        <a class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)" href="apply.html">قدّم طلب</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 </main>
 <footer class="site">
   <div class="wrap">
