@@ -690,3 +690,6 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
 .pdot{width:8px;height:8px;background:#CBD3E4;transition:background .2s}
 .pdot.on{background:#324EDE;transform:none}
 @media(max-width:900px){.pslides .prod .pimg{margin:12px;aspect-ratio:3/2;height:auto}}
+/* build 52: developers bar - no kicker, no caption, clear button */
+.sec-head .btn.ghost{min-height:52px;padding:14px 30px;border-radius:14px;font-size:15px;font-weight:800;border-width:1.5px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(11,20,36,.05)}
+.logobar{margin-top:18px}
