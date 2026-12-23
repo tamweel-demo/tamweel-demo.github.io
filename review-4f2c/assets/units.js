@@ -119,7 +119,7 @@
     el.addEventListener(ev || "change", function () { F[key] = el.value; render(); });
     if (ev === "input") el.addEventListener("change", function () { F[key] = el.value; render(); });
   };
-  bind("f-city", "city"); bind("f-proj", "proj"); bind("f-dev", "dev");
+  bind("f-type", "type"); bind("f-city", "city"); bind("f-proj", "proj"); bind("f-dev", "dev");
   bind("f-rooms", "rooms"); bind("f-baths", "baths"); bind("f-yrs", "yrs");
   bind("f-sort", "sort");
   bind("f-area-min", "areaMin", "input"); bind("f-area-max", "areaMax", "input");
@@ -128,7 +128,7 @@
   var reset = document.getElementById("f-reset");
   if (reset) reset.addEventListener("click", function () {
     Object.keys(F).forEach(function (k) { F[k] = k === "type" ? "الكل" : (k === "sort" ? "def" : ""); });
-    ["f-city", "f-proj", "f-dev", "f-rooms", "f-baths", "f-yrs"].forEach(function (id) {
+    ["f-type", "f-city", "f-proj", "f-dev", "f-rooms", "f-baths", "f-yrs"].forEach(function (id) {
       var el = document.getElementById(id); if (el) el.value = "";
     });
     ["f-area-min", "f-area-max", "f-price-min", "f-price-max"].forEach(function (id) {
@@ -145,6 +145,8 @@
     var map = { sakan: "سكني", edari: "إداري", tegari: "تجاري" };
     if (map[h]) {
       F.type = map[h];
+      var sel = document.getElementById("f-type");
+      if (sel) sel.value = map[h];
       chips.forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-filter") === map[h] ? "true" : "false"); });
       render();
     }

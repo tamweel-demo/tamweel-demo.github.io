@@ -1,3 +1,4 @@
+(function(){document.documentElement.classList.add("js");})();
 /* Tamweel journey preview — shared site logic (no network calls at all) */
 (function () {
   "use strict";
@@ -316,7 +317,7 @@
 
 /* bust the 10-minute GitHub Pages HTML cache: version internal page links */
 (function () {
-  var V = "33";
+  var V = "34";
   Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
     var h = a.getAttribute("href");
     if (!h || /^(https?:|mailto:|tel:|#)/.test(h)) return;
