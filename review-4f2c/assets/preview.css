@@ -702,3 +702,20 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
 .pslides .prod .pimg{aspect-ratio:auto;height:auto;align-self:stretch;margin:14px;padding:8px;background:#fff;border:1px solid #324EDE;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .pslides .prod .pimg img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
 @media(max-width:900px){.pslides .prod .pimg{margin:12px;aspect-ratio:16/10;height:auto;align-self:auto}}
+/* build 55: careers cards - one size, expandable details, clear apply action */
+.jobsgrid{align-items:stretch}
+.jcard{height:100%}
+.jmore{margin-top:12px}
+.jmore summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:#324EDE;padding:2px 0}
+.jmore summary::-webkit-details-marker{display:none}
+.jmore summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-inline-start:2px;transition:transform .2s}
+.jmore[open] summary::after{transform:rotate(-135deg)}
+.jmore .when-open{display:none}
+.jmore[open] .when-closed{display:none}
+.jmore[open] .when-open{display:inline}
+.jbody{margin-top:8px}
+.jbody .plab{display:block;font-size:12px;font-weight:800;color:#8B93A3;letter-spacing:.02em;margin:10px 0 2px}
+.jbody ul{list-style:none;margin:0;padding:0}
+.jbody ul li{position:relative;padding-inline-start:15px;font-size:13px;line-height:1.8;color:#3A4453}
+.jbody ul li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:5px;height:5px;border-radius:50%;background:#324EDE}
+.jcard .btn{margin-top:auto}
