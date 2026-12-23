@@ -673,3 +673,9 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
 .pslides .prod .pbody .pdocs{margin:8px 0 0;padding-inline-start:16px;list-style:disc}
 .pslides .prod .pbody .pdocs li{font-size:13.5px}
 @media(max-width:900px){.pslider{padding-inline:38px}.parrow{width:34px;height:34px}.parrow svg{width:17px;height:17px}.pslides .prod .pbody h2{font-size:20px}}
+/* build 49: note without the blue edge line, image panel white with a brand-blue frame */
+.pslides .prod .pbody .pex{border:0;padding:0;background:none;color:#5C667A}
+.pslides .prod .pbody .pex b{color:#324EDE}
+.pslides .prod .pimg{background:#fff;border:1px solid #324EDE;border-radius:14px;margin:14px;padding:10px;overflow:hidden}
+.pslides .prod .pimg img{width:100%;height:100%;object-fit:contain}
+@media(max-width:900px){.pslides .prod .pimg{margin:12px;padding:8px;aspect-ratio:16/10;height:auto}}
