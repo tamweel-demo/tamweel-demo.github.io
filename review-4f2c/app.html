@@ -172,9 +172,9 @@ var HISTORY = [
   {k:0, status:"paid", method:"نقدي", paidOn:"5 سبتمبر 2026", ref:"إيصال 1042", note:"تم السداد في فرع جاردن سيتي", receipt:true},
   {k:1, status:"paid", method:"تحويل بنكي", paidOn:"3 أكتوبر 2026", ref:"تحويل 88712045", note:"تحويل من بنك مصر — الفرع الرئيسي", receipt:true},
   {k:2, status:"paid", method:"شيك", paidOn:"4 نوفمبر 2026", ref:"شيك 001245", note:"اتحصل في 6 نوفمبر", receipt:true},
-  {k:3, status:"due", method:"شيك", due:"5 يناير 2027", ref:"شيك 001246", note:"مودع — بيتم التحصيل في تاريخ الاستحقاق"},
-  {k:4, status:"bounced", method:"شيك", due:"5 فبراير 2027", ref:"شيك 001247", note:"مرتجع — رصيد غير كافي"},
-  {k:5, status:"upcoming", method:"—", due:"5 مارس 2027", ref:"—", note:"لم يتم إيداع شيك لسه"}
+  {k:3, status:"due", method:"شيك", due:"5 ديسمبر 2026", ref:"شيك 001246", note:"مودع — بيتم التحصيل في تاريخ الاستحقاق"},
+  {k:4, status:"bounced", method:"شيك", due:"5 يناير 2027", ref:"شيك 001247", note:"مرتجع — رصيد غير كافي"},
+  {k:5, status:"upcoming", method:"—", due:"5 فبراير 2027", ref:"—", note:"لم يتم إيداع شيك لسه"}
 ];
 </script>
 <script>
@@ -279,7 +279,7 @@ function scrHome(){
     '</div>'+
     '<div class="card stack">'+
       '<h3>محتاج تعمل إيه؟</h3>'+
-      '<div class="row"><span class="muted">قسط '+monthLabel(5)+'</span><span class="pill warn">مستحق 5 مارس</span></div>'+
+      '<div class="row"><span class="muted">قسط '+monthLabel(5)+'</span><span class="pill warn">مستحق 5 فبراير 2027</span></div>'+
       '<div class="row"><span class="muted">شيك '+HISTORY[4].ref+'</span><span class="pill bad">مرتجع</span></div>'+
       '<div class="split"><a class="btn sm" href="#/pay">ادفع القسط</a><a class="btn ghost sm" href="#/cheques">الشيكات</a></div>'+
     '</div>'+
