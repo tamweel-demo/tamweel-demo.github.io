@@ -92,6 +92,19 @@ button{font-family:inherit}
 .inst .d{font-size:11px;color:var(--ink3)}
 .inst .amt{font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums}
 
+/* accordion cards (journey) */
+.card.acc{padding:0;overflow:hidden}
+.acch{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:13px 16px;text-align:start;cursor:pointer;font:inherit;color:inherit}
+.acch .accT{display:grid;gap:3px;min-width:0}
+.acch h3{font-size:14.5px}
+.acch .accS{font-size:11.5px;color:var(--ink2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acch .chev{margin-inline-start:auto;flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-size:11px;transition:transform .18s ease}
+.acc.open .acch .chev{transform:rotate(180deg)}
+.accsum{padding:0 16px 14px}
+.accfull{display:none;padding:0 16px 14px}
+.acc.open .accsum{display:none}
+.acc.open .accfull{display:block}
+
 /* tables */
 table.t{width:100%;border-collapse:collapse;font-size:12px}
 table.t th,table.t td{padding:7px 6px;text-align:start;border-bottom:1px solid #F0EDE7}
@@ -228,6 +241,15 @@ function render(){
 backBtn.addEventListener("click", function(){ history.back(); });
 window.addEventListener("hashchange", render);
 
+/* accordion cards: collapsed by default, one tap opens the full timeline */
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".acch") : null;
+  if(!b) return;
+  var card = b.parentNode;
+  var open = card.classList.toggle("open");
+  b.setAttribute("aria-expanded", open ? "true" : "false");
+});
+
 /* ============ login ============ */
 function scrLogin(){
   view.innerHTML = '<div class="login">'+
@@ -302,8 +324,15 @@ function scrJourney(){
       '<p class="muted" style="margin-top:4px">'+fmt(stored.price)+' ج.م · مقدم '+stored.dp+'% · '+stored.years+' سنة · قسط '+fmt(stored.monthly)+' ج.م</p>'+
       '<p class="tiny" style="margin-top:4px">نفس الأرقام، من غير إعادة إدخال.</p></div>' : '')+
 
-    '<div class="card stack">'+
-      '<h3>طلبك وصل فين</h3>'+
+    '<div class="card acc">'+
+      '<button class="acch" aria-expanded="false">'+
+        '<span class="accT"><h3>طلبك وصل فين</h3><span class="accS">المرحلة الحالية: مرحلة الأقساط</span></span>'+
+        '<span class="chev" aria-hidden="true">▾</span>'+
+      '</button>'+
+      '<div class="accsum">'+
+        '<div class="tl"><div class="it now"><h4>مرحلة الأقساط</h4><p>بدأت من سبتمبر 2026</p></div></div>'+
+      '</div>'+
+      '<div class="accfull">'+
       '<div class="tl">'+
         '<div class="it done"><h4>المستندات اتقبلت</h4><p>5 من 5 · آخر تحديث 12 سبتمبر</p></div>'+
         '<div class="it done"><h4>موافقة مبدئية</h4><p>'+fmt(D.plan.loan)+' ج.م على '+D.years+' سنة</p></div>'+
@@ -313,17 +342,27 @@ function scrJourney(){
         '<div class="it now"><h4>مرحلة الأقساط</h4><p>بدأت من سبتمبر 2026</p></div>'+
       '</div>'+
       '<p class="tiny">التواريخ دي تجريبية. المدد الحقيقية لكل خطوة محتاجة تأكيد من تمويل.</p>'+
+      '</div>'+
     '</div>'+
 
-    '<div class="card stack">'+
-      '<div class="row"><h3>خط التعاقد والصرف</h3><span class="pill">قبل التوقيع</span></div>'+
+    '<div class="card acc">'+
+      '<button class="acch" aria-expanded="false">'+
+        '<span class="accT"><h3>خط التعاقد والصرف</h3><span class="accS">المرحلة الحالية: التعاقد والتوقيع · قبل التوقيع</span></span>'+
+        '<span class="chev" aria-hidden="true">▾</span>'+
+      '</button>'+
+      '<div class="accsum">'+
+        '<div class="tl"><div class="it now"><h4>التعاقد والتوقيع</h4><p>كل الرسوم مكتوبة قبل التوقيع</p></div></div>'+
+      '</div>'+
+      '<div class="accfull">'+
       '<div class="tl">'+
         '<div class="it done"><h4>عرض السعر من المطور</h4><p>بيتأكد السعر والمساحة وميعاد التسليم</p></div>'+
         '<div class="it done"><h4>تقييم الوحدة</h4><p>تقييم عقاري مستقل — 3,000 ج.م</p></div>'+
         '<div class="it done"><h4>الموافقة النهائية</h4><p>بعد التقييم والمستندات</p></div>'+
-        '<div class="it done"><h4>التعاقد والتوقيع</h4><p>كل الرسوم مكتوبة قبل التوقيع</p></div>'+
-        '<div class="it done"><h4>إصدار الشيكات</h4><p>شيكات بقيمة الأقساط</p></div>'+
-        '<div class="it done"><h4>الصرف للمطور</h4><p>تحويل مباشر للمطور</p></div>'+
+        '<div class="it now"><h4>التعاقد والتوقيع</h4><p>كل الرسوم مكتوبة قبل التوقيع</p></div>'+
+        '<div class="it"><h4>إصدار الشيكات</h4><p>شيكات بقيمة الأقساط</p></div>'+
+        '<div class="it"><h4>الصرف للمطور</h4><p>تحويل مباشر للمطور</p></div>'+
+      '</div>'+
+      '<p class="tiny">المراحل دي تجريبية، والترتيب والمدد محتاجين تأكيد من تمويل.</p>'+
       '</div>'+
     '</div>'+
 
