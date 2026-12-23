@@ -591,3 +591,13 @@ nav.main a{font-size:14px}
 .jcard ul:not(.jmeta){margin:6px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.8;color:#3A4453}
 .jcard .btn{margin-top:16px}
 @media(max-width:1000px){.newsgrid{grid-template-columns:1fr}.jobsgrid{grid-template-columns:1fr}}
+
+/* product cards: new data inside the baseline rectangle design */
+.pgrid .prod .pspec{list-style:none;margin:10px 0 0;padding:0;border-top:1px dashed #E6EAF4}
+.pgrid .prod .pspec li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;padding:6px 0;border-bottom:1px dashed #EEF1F8;color:#5C667A}
+.pgrid .prod .pspec li b{color:#0B1424;font-weight:800;text-align:left}
+.pgrid .prod .pex{margin:10px 0 0;font-size:12.5px;line-height:1.8;color:#3A4453;background:#F7F8FE;border:1px solid #E4E9F5;border-radius:10px;padding:9px 11px}
+.pgrid .prod .pex b{color:#324EDE}
+.pgrid .prod .psol{list-style:none;margin:6px 0 0;padding:0}
+.pgrid .prod .psol li{font-size:12.5px;line-height:1.8;color:#3A4453}
+.pgrid .prod .psol .lbl{color:#8B93A3;font-weight:700}

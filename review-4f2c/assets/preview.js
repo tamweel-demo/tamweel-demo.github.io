@@ -316,7 +316,7 @@
 
 /* bust the 10-minute GitHub Pages HTML cache: version internal page links */
 (function () {
-  var V = "31";
+  var V = "32";
   Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
     var h = a.getAttribute("href");
     if (!h || /^(https?:|mailto:|tel:|#)/.test(h)) return;
