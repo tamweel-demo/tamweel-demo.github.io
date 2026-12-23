@@ -534,3 +534,12 @@ nav.main a{font-size:14px}
 /* illustration column must fill the card height, not a fixed 150px band */
 .facts .fact .ph{height:auto;min-height:0;align-self:stretch}
 .facts .fact .ph img{height:100%;min-height:100%;max-height:none;object-fit:cover}
+
+/* products: icons instead of stacked rectangles */
+.fi{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-inline-end:9px;color:#324EDE;flex:0 0 auto;vertical-align:-3px}
+.fi svg{width:16px;height:16px}
+.pcommon li{display:flex;align-items:center;gap:2px}
+.pcommon-note{margin:10px 2px 0;font-size:13px;color:#6B7690}
+.facts .fact .frow{border-bottom:1px dashed #E6EAF4;padding:12px 0}
+.facts .fact .frow span{display:inline-flex;align-items:center;color:#5C667A}
+.facts .fact .frow b{color:#0B1424}
