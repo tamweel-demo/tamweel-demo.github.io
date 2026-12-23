@@ -543,3 +543,7 @@ nav.main a{font-size:14px}
 .facts .fact .frow{border-bottom:1px dashed #E6EAF4;padding:12px 0}
 .facts .fact .frow span{display:inline-flex;align-items:center;color:#5C667A}
 .facts .fact .frow b{color:#0B1424}
+
+/* both columns must sit in the same grid row, or the illustration lands above the text */
+.facts .fact .fbody{grid-row:1}
+.facts .fact .ph{grid-row:1;height:100%}
