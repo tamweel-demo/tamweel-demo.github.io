@@ -323,3 +323,40 @@
     a.setAttribute("href", base + "?v=" + V + hash);
   });
 })();
+
+/* products carousel */
+(function () {
+  var track = document.getElementById("pslides");
+  if (!track) return;
+  var slides = [].slice.call(track.querySelectorAll(".prod"));
+  var dots = document.getElementById("p-dots");
+  var prev = document.getElementById("p-prev"), next = document.getElementById("p-next");
+  if (dots) {
+    dots.innerHTML = slides.map(function (s, i) {
+      return '<button class="pdot' + (i === 0 ? " on" : "") + '" type="button" aria-label="المنتج ' + (i + 1) + '"></button>';
+    }).join("");
+  }
+  var dotEls = dots ? [].slice.call(dots.children) : [];
+  function go(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    var rtl = getComputedStyle(track).direction === "rtl";
+    var left = slides[i].offsetLeft - track.offsetLeft;
+    track.scrollTo({ left: rtl ? -left : left, behavior: "smooth" });
+    dotEls.forEach(function (d, k) { d.classList.toggle("on", k === i); });
+  }
+  function current() {
+    var best = 0, bestD = Infinity;
+    slides.forEach(function (s, i) {
+      var d = Math.abs(Math.abs(s.offsetLeft - track.offsetLeft) - Math.abs(track.scrollLeft));
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    return best;
+  }
+  if (next) next.addEventListener("click", function () { go(current() + 1); });
+  if (prev) prev.addEventListener("click", function () { go(current() - 1); });
+  dotEls.forEach(function (d, i) { d.addEventListener("click", function () { go(i); }); });
+  track.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") go(current() + 1);
+    if (e.key === "ArrowRight") go(current() - 1);
+  });
+})();
