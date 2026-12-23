@@ -293,4 +293,23 @@
     bands.forEach(function (b) { io.observe(b); });
   })();
 
+
+
+  /* reveal on scroll for [data-rv] */
+  (function () {
+    var els = document.querySelectorAll("[data-rv]");
+    if (!els.length) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
+      Array.prototype.forEach.call(els, function (e) { e.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15 });
+    Array.prototype.forEach.call(els, function (e) { io.observe(e); });
+  })();
+
 })();
