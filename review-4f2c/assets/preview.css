@@ -137,3 +137,19 @@
 .hero .step h3{font-size:14px;margin:0 0 2px}
 .hero .step p{font-size:12.5px;line-height:1.6;margin:0}
 @media(max-width:980px){.hero .steps{grid-template-columns:1fr}}
+
+/* developer groups */
+.dgroup{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.dhead{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.dlogo{width:78px;height:52px;border:1px dashed #C9D2E6;border-radius:10px;display:grid;place-items:center;background:#FBFAF7;position:relative;flex:0 0 78px}
+.dlogo span{font-weight:800;color:#324FE3;font-size:17px;letter-spacing:.5px}
+.dlogo i{position:absolute;bottom:2px;font-size:8px;color:#A9B2C6;font-style:normal}
+.dmeta h3{font-size:16.5px;margin:0}
+.pchips{display:flex;flex-wrap:wrap;gap:8px}
+.pchips.tall{max-height:118px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.pchip{font-size:12.5px;border:1px solid var(--line);background:#FBFAF7;border-radius:99px;padding:6px 12px;color:#0B1424;font-weight:600}
+.pchip:hover{border-color:#324FE3;color:#324FE3;text-decoration:none}
+.more2{margin-top:10px;background:none;border:0;color:#324FE3;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;padding:0}
+nav.main{gap:15px}
+nav.main a{font-size:14px}
+@media(max-width:1180px){nav.main{gap:11px}nav.main a{font-size:13px}}

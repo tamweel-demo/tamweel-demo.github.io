@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>المشاريع المعتمدة — كتالوج بفلترة | تمويل (نسخة مراجعة)</title>
-<meta name="description" content="كتالوج المشاريع المعتمدة بفلترة بالمطور والمنطقة ونوع الوحدة، وكل مشروع مربوط بالحاسبة والطلب.">
+<title>المشاريع المعتمدة — تمويل (نسخة مراجعة)</title>
+<meta name="description" content="المشاريع المعتمدة عند تمويل، مجمّعة بالمطور، مع فلترة وبحث.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#324FE3">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -28,10 +28,12 @@
       <a href="projects.html" aria-current="page">المشاريع</a>
       <a href="calculator.html">الحاسبة</a>
       <a href="apply.html">قدّم طلبك</a>
-      <a href="app.html">تطبيق العميل</a><a href="about.html">من نحن</a>
+      <a href="app.html">التطبيق</a>
+      <a href="about.html">من نحن</a>
+      <a href="news.html">أخبار</a>
+      <a href="careers.html">وظائف</a>
     </nav>
     <div class="hd-cta">
-      <a class="btn ghost sm hide-sm" href="app.html">جرّب التطبيق</a>
       <a class="btn sm" href="calculator.html">احسب قسطك</a>
     </div>
   </div>
@@ -41,186 +43,36 @@
 <section class="blk" style="padding-top:46px">
   <div class="wrap">
     <span class="kicker">المحطة 01 · يسمع ويدور</span>
-    <h1 style="font-size:clamp(28px,3.4vw,40px)">المشاريع المعتمدة بقت أداة اختيار</h1>
-    <p class="lead">قبل كده كان جدول بأسماء المشاريع والمطورين، من غير فلترة ولا سعر ولا زرار. دلوقتي كل مشروع ليه سعر ومساحة، وزرار «احسب قسطها» بيروح للحاسبة بالأرقام دي، وزرار «قدّم» بيبدأ الطلب.</p>
+    <h1 style="font-size:clamp(28px,3.4vw,40px)">المشاريع المعتمدة، مجمّعة بالمطور</h1>
+    <p class="lead">نفس المشاريع اللي على موقع تمويل، بنفس ترتيبها تحت كل شركة — بس بلوجو الشركة كعنوان للمجموعة، وبحث وفلترة توصل للمشروع في ثانية، ومن كل مشروع تقدر تحسب قسطه أو تبدأ طلب.</p>
+    <div class="note" style="margin-top:20px">
+      <b>عن اللوجوهات:</b> مكان اللوجو محجوز لكل شركة في النسخة دي، والملفات الرسمية بتتضاف من تمويل (أو من المطور نفسه بموافقته). الأسماء والمشاريع منقولة زي ما هي من صفحة «المشاريع المعتمدة».
+    </div>
   </div>
 </section>
 
 <section class="blk tight">
   <div class="wrap">
-    <div class="selrow">
-      <div class="field">
-        <label for="f-dev">المطور</label>
-        <select id="f-dev">
-          <option value="">كل المطورين</option>
-          <option value="طلعت مصطفى">طلعت مصطفى</option>
-          <option value="بالم هيلز">بالم هيلز</option>
-          <option value="عامر جروب">عامر جروب</option>
-        </select>
+    <div class="selrow" style="margin-bottom:16px">
+      <div class="field" style="flex:2">
+        <label for="q">دوّر على مشروع أو شركة</label>
+        <input id="q" type="search" placeholder="مثال: بورتو، بالم هيلز، مدينتى">
       </div>
       <div class="field">
-        <label for="f-area">المنطقة</label>
-        <select id="f-area">
-          <option value="">كل المناطق</option>
-          <option value="القاهرة الجديدة">القاهرة الجديدة</option>
-          <option value="الشيخ زايد">الشيخ زايد</option>
-          <option value="6 أكتوبر">6 أكتوبر</option>
-          <option value="العاصمة الإدارية">العاصمة الإدارية</option>
-          <option value="المعادي">المعادي</option>
-          <option value="الإسكندرية">الإسكندرية</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="f-type">نوع الوحدة</label>
-        <select id="f-type">
-          <option value="">كل الأنواع</option>
-          <option value="سكني">سكني</option>
-          <option value="إداري">إداري</option>
-          <option value="تجاري">تجاري</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="f-sort">الترتيب</label>
-        <select id="f-sort">
-          <option value="desc">الأعلى سعرًا</option>
-          <option value="asc">الأقل سعرًا</option>
+        <label for="sort">الترتيب</label>
+        <select id="sort">
+          <option value="site">ترتيب الموقع</option>
+          <option value="az">أبجديًا</option>
+          <option value="count">الأكتر مشاريع</option>
         </select>
       </div>
     </div>
-    <p style="font-size:13.5px;color:#5C667A;margin-bottom:18px">النتايج: <b id="proj-count">9</b> مشروع · القسط التقديري محسوب على مقدم 20% و12 سنة و21% تناقصي.</p>
+    <p style="font-size:13.5px;color:#5C667A;margin-bottom:18px"><b id="count-dev">0</b> شركة · <b id="count-proj">0</b> مشروع معتمد</p>
 
-    <div class="grid3" id="proj-grid">
+    <div id="groups" style="display:grid;gap:16px"></div>
 
-      <article class="proj" data-dev="طلعت مصطفى" data-area="القاهرة الجديدة" data-type="سكني" data-price="4200000">
-        <div class="ph"><span class="dev">طلعت مصطفى</span><img src="assets/units/villa.jpg" alt=""></div>
-        <div class="bd">
-          <h3>سكني 180 م — القاهرة الجديدة</h3>
-          <div class="meta"><span>سكني</span><span>3 غرف</span><span>تسليم 2027</span></div>
-          <div class="price">4,200,000 <small>ج.م</small></div>
-          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
-          <div class="acts">
-            <a class="btn ghost" href="calculator.html?price=4200000&amp;dp=20&amp;years=12">احسب قسطها</a>
-            <a class="btn" href="apply.html?price=4200000&amp;dp=20&amp;years=12">قدّم</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj" data-dev="بالم هيلز" data-area="الشيخ زايد" data-type="سكني" data-price="3600000">
-        <div class="ph"><span class="dev">بالم هيلز</span><img src="assets/units/living.jpg" alt=""></div>
-        <div class="bd">
-          <h3>سكني 145 م — الشيخ زايد</h3>
-          <div class="meta"><span>سكني</span><span>3 غرف</span><span>تسليم 2026</span></div>
-          <div class="price">3,600,000 <small>ج.م</small></div>
-          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
-          <div class="acts">
-            <a class="btn ghost" href="calculator.html?price=3600000&amp;dp=20&amp;years=12">احسب قسطها</a>
-            <a class="btn" href="apply.html?price=3600000&amp;dp=20&amp;years=12">قدّم</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj" data-dev="عامر جروب" data-area="العاصمة الإدارية" data-type="إداري" data-price="2400000">
-        <div class="ph"><span class="dev">عامر جروب</span><img src="assets/units/office.jpg" alt=""></div>
-        <div class="bd">
-          <h3>إداري 90 م — العاصمة الإدارية</h3>
-          <div class="meta"><span>إداري</span><span>مكتب</span><span>تسليم 2027</span></div>
-          <div class="price">2,400,000 <small>ج.م</small></div>
-          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
-          <div class="acts">
-            <a class="btn ghost" href="calculator.html?price=2400000&amp;dp=20&amp;years=12">احسب قسطها</a>
-            <a class="btn" href="apply.html?price=2400000&amp;dp=20&amp;years=12">قدّم</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj" data-dev="بالم هيلز" data-area="6 أكتوبر" data-type="سكني" data-price="4900000">
-        <div class="ph"><span class="dev">بالم هيلز</span><img src="assets/units/october.jpg" alt=""></div>
-        <div class="bd">
-          <h3>سكني 220 م — 6 أكتوبر</h3>
-          <div class="meta"><span>سكني</span><span>4 غرف</span><span>تسليم 2028</span></div>
-          <div class="price">4,900,000 <small>ج.م</small></div>
-          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
-          <div class="acts">
-            <a class="btn ghost" href="calculator.html?price=4900000&amp;dp=20&amp;years=12">احسب قسطها</a>
-            <a class="btn" href="apply.html?price=4900000&amp;dp=20&amp;years=12">قدّم</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj" data-dev="عامر جروب" data-area="المعادي" data-type="تجاري" data-price="3100000">
-        <div class="ph"><span class="dev">عامر جروب</span><img src="assets/units/mall.jpg" alt=""></div>
-        <div class="bd">
-          <h3>تجاري 65 م — المعادي</h3>
-          <div class="meta"><span>تجاري</span><span>محل</span><span>تسليم فوري</span></div>
-          <div class="price">3,100,000 <small>ج.م</small></div>
-          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
-          <div class="acts">
-            <a class="btn ghost" href="calculator.html?price=3100000&amp;dp=20&amp;years=12">احسب قسطها</a>
-            <a class="btn" href="apply.html?price=3100000&amp;dp=20&amp;years=12">قدّم</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj" data-dev="طلعت مصطفى" data-area="القاهرة الجديدة" data-type="سكني" data-price="2850000">
-        <div class="ph"><span class="dev">طلعت مصطفى</span><img src="assets/units/compound2.jpg" alt=""></div>
-        <div class="bd">
-          <h3>سكني 120 م — القاهرة الجديدة</h3>
-          <div class="meta"><span>سكني</span><span>2 غرفة</span><span>تسليم 2027</span></div>
-          <div class="price">2,850,000 <small>ج.م</small></div>
-          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
-          <div class="acts">
-            <a class="btn ghost" href="calculator.html?price=2850000&amp;dp=20&amp;years=12">احسب قسطها</a>
-            <a class="btn" href="apply.html?price=2850000&amp;dp=20&amp;years=12">قدّم</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj" data-dev="طلعت مصطفى" data-area="الشيخ زايد" data-type="سكني" data-price="7400000">
-        <div class="ph"><span class="dev">طلعت مصطفى</span><img src="assets/units/bedroom.jpg" alt=""></div>
-        <div class="bd">
-          <h3>سكني 260 م — الشيخ زايد</h3>
-          <div class="meta"><span>سكني</span><span>4 غرف</span><span>تسليم 2028</span></div>
-          <div class="price">7,400,000 <small>ج.م</small></div>
-          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
-          <div class="acts">
-            <a class="btn ghost" href="calculator.html?price=7400000&amp;dp=20&amp;years=12">احسب قسطها</a>
-            <a class="btn" href="apply.html?price=7400000&amp;dp=20&amp;years=12">قدّم</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj" data-dev="بالم هيلز" data-area="القاهرة الجديدة" data-type="إداري" data-price="3300000">
-        <div class="ph"><span class="dev">بالم هيلز</span><img src="assets/units/cowork.jpg" alt=""></div>
-        <div class="bd">
-          <h3>إداري 110 م — القاهرة الجديدة</h3>
-          <div class="meta"><span>إداري</span><span>مكتب</span><span>تسليم 2027</span></div>
-          <div class="price">3,300,000 <small>ج.م</small></div>
-          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
-          <div class="acts">
-            <a class="btn ghost" href="calculator.html?price=3300000&amp;dp=20&amp;years=12">احسب قسطها</a>
-            <a class="btn" href="apply.html?price=3300000&amp;dp=20&amp;years=12">قدّم</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="proj" data-dev="عامر جروب" data-area="الإسكندرية" data-type="سكني" data-price="1950000">
-        <div class="ph"><span class="dev">عامر جروب</span><img src="assets/units/alex.jpg" alt=""></div>
-        <div class="bd">
-          <h3>سكني 95 م — الإسكندرية</h3>
-          <div class="meta"><span>سكني</span><span>2 غرفة</span><span>تسليم 2026</span></div>
-          <div class="price">1,950,000 <small>ج.م</small></div>
-          <div style="font-size:12.5px;color:#5C667A">قسط تقديري <b data-m>—</b> ج.م/شهر</div>
-          <div class="acts">
-            <a class="btn ghost" href="calculator.html?price=1950000&amp;dp=20&amp;years=12">احسب قسطها</a>
-            <a class="btn" href="apply.html?price=1950000&amp;dp=20&amp;years=12">قدّم</a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="note" style="margin-top:24px">
-      <b>عن البيانات:</b> أسماء المطورين من قايمة المشاريع المعتمدة على موقع تمويل. أسماء الوحدات والأسعار والمساحات <b>أمثلة للعرض</b>، ومحتاجة بيانات الوحدات من تمويل والمطورين قبل أي نشر.
+    <div class="note warn" style="margin-top:22px">
+      <b>ملاحظة:</b> الصفحة دي بتعرض قايمة المشاريع المعتمدة بس. أسعار الوحدات ومساحاتها ومواعيد التسليم مش منشورة على الموقع العلني، فمش بنخترعها — بتتضاف من تمويل والمطور.
     </div>
   </div>
 </section>
@@ -228,8 +80,8 @@
 <section class="blk tight" style="background:#F7F5F1">
   <div class="wrap">
     <div class="band">
-      <div><h2>مش لاقي اللي بتدور عليه؟</h2><p>قول المنطقة والميزانية، والكتالوج يفلترلك الأنسب — أو ابدأ بالحاسبة على أي رقم.</p></div>
-      <a class="btn" href="calculator.html">احسب على أي سعر</a>
+      <div><h2>اختار مشروعك، وبعدها احسب قسطك</h2><p>الحاسبة شغالة على طول، والخطة بتتحول لطلب مستندات.</p></div>
+      <a class="btn" href="calculator.html">احسب قسطك</a>
     </div>
   </div>
 </section>
@@ -244,22 +96,66 @@
         <p class="lic">نسخة تجريبية غير رسمية أعدّها أحمد عاطف للعرض والنقاش. الشركة الأصلية خاضعة لإشراف الهيئة العامة للرقابة المالية بترخيص رقم 2/41.</p>
       </div>
       <div><h4>الموقع</h4><a href="products.html">المنتجات</a><a href="projects.html">المشاريع</a><a href="calculator.html">الحاسبة</a><a href="apply.html">قدّم طلبك</a><a href="about.html">من نحن</a></div>
-      <div><h4>التطبيق</h4><a href="app.html#/journey">حالة الطلب والتعاقد</a><a href="app.html#/installments">الأقساط والسداد</a><a href="app.html#/cheques">الشيكات</a><a href="app.html#/closure">الإقفال والاستلام</a></div>
+      <div><h4>الشركة</h4><a href="about.html">من نحن</a><a href="news.html">أخبار</a><a href="careers.html">وظائف</a></div>
       <div><h4>ملاحظات النسخة</h4><p>كل الأرقام والمدد تجريبية. مفيش طلبات أو مستندات أو مدفوعات بتتبعت أو بتتحفظ. الدفع في التطبيق محاكاة.</p></div>
     </div>
     <div class="fbot"><span>© 2026 — نسخة مراجعة داخلية</span><span>بيانات تجريبية · لا تُستخدم لأي غرض رسمي</span></div>
   </div>
 </footer>
+<script>
+var GROUPS = [{"c": "أركو", "p": ["رويال ميدوز", "ميدوز بارك", "كمبوند لوريف"]}, {"c": "طلعت مصطفى", "p": ["الرحاب", "مدينتى", "سيليا", "الماي فير", "الربوة"]}, {"c": "الجزيرة", "p": ["الجزيرة جرين بارك", "جزيرة بلازا"]}, {"c": "الشروق", "p": ["لاجونا باي"]}, {"c": "عامر جروب", "p": ["بورتو أكتوبر", "بورتو بيراميدز", "بورتو ريزيدينس", "بورتو سعيد", "بورتو كايرو ميديكال سنتر", "بورتو مارينا", "بورتو نيو كايرو", "بورتو السخنة", "بورتو مطروح", "جولف بورتو السخنة", "جولف بورتو مارينا", "بورتو ثاوث بيتش", "توب ناينتي", "مشروع ( مييتنج بوينت )"]}, {"c": "أرك", "p": ["أماروس"]}, {"c": "أسوار", "p": ["اسوارريزيدينسيز"]}, {"c": "أزاد", "p": ["أزاد"]}, {"c": "بنا للاستثمار", "p": ["كريك"]}, {"c": "كليوباترا جروب", "p": ["كليوباترا بلازا"]}, {"c": "دجلة للاستثمار", "p": ["دجلة فيو"]}, {"c": "دره", "p": ["كورت يارد", "كابيتال بيزنس بارك"]}, {"c": "دريم لاند", "p": ["دريم لاند"]}, {"c": "اعمار", "p": ["أب تاون كايرو", "مراسي", "ميفيدا"]}, {"c": "الباتيو", "p": ["الباتيو", "الباتيو 3"]}, {"c": "الصفا", "p": ["الصفوة 1", "الصفوة 2"]}, {"c": "جاردن سيتي للاستثمار", "p": ["بيل اير"]}, {"c": "أي جي أي", "p": ["جاردنيا بارك", "حي الأشجار"]}, {"c": "جبال", "p": ["جبال", "ماربل 1", "عود", "رويال", "السرايا 1", "السرايا 2"]}, {"c": "الكرمة", "p": ["الكرمة", "الكرمة 4"]}, {"c": "مباني ادريس", "p": ["جرين 5"]}, {"c": "مرسيليا", "p": ["مرسيليا بيتش 4"]}, {"c": "ميراد", "p": ["مودرن", "فيلاريا"]}, {"c": "ميكساتا", "p": ["كمبوند الحي الأسباني"]}, {"c": "مطاوع جروب", "p": ["بلو بلو"]}, {"c": "ماونتن فيو", "p": ["ماونتن فيو- أكتوبر بارك"]}, {"c": "نيو جيزه", "p": ["نيو جيزة-ايفوري هيلز", "سيشل"]}, {"c": "أفق", "p": ["زايد ديونز كومبلكس"]}, {"c": "وان واي", "p": ["واتر واي"]}, {"c": "أوراسكوم", "p": ["الجونة", "مارينا أبو تيج"]}, {"c": "بالم هيلز", "p": ["بالم باركس", "بالم هيلز- قطامية اكستنشن", "بالم هيلز- قطامية", "جولف اكستنشن", "جولف بالم هيلز", "فيليدج جاردنز قطامية", "هاسيندا باي"]}, {"c": "رامكو", "p": ["ستيلا دي ماري"]}, {"c": "رامو", "p": ["كمبوند وادي الربيع"]}, {"c": "رويال جاردنز", "p": ["كازا"]}, {"c": "صبور", "p": ["داره جاردنز"]}, {"c": "سوديك", "p": ["بيفرلي هيلز", "فورتي ويست", "أكتوبر بلازا", "اليجريا", "ويست تاون", "بوليجون", "ايست تاون", "فيليت"]}, {"c": "صن ويست هيلز", "p": ["سيتي فيو", "سولايه"]}, {"c": "سوان ليك", "p": ["سوان ليك- أكتوبر", "سوان ليك – الجونة"]}, {"c": "ترافكو", "p": ["الماظة باي ريزورت"]}, {"c": "بنك الإسكان و التعمير", "p": ["منتجع بالما"]}, {"c": "شركة الإسكان و التعمير", "p": ["لو رواه", "الباتيو الزهراء", "لاسيرينا", "ليك فيو", "لافيردي", "ماكسيم كونتري كلوب", "هايد بارك", "رويال سيتي", "كمبوند تيامو سيتي", "سما زايد", "ديفينا جاردنز", "سيلفر بالم", "سوق المعز المركزي", "لا تيرا", "ريم ريزيدينس", "تلال السخنة", "بيرل بيراميدز", "قطامية ديونز", "البارون", "قطامية هايتس", "وان قطامية", "جولف سيتي", "اوركيديا ريزورت", "منتجع أريج السخنة", "هيفين هيلز", "بالميرا", "بارادايز قطامية", "واتر واي 5a", "مارينا سيتي", "وايت باي", "جاليريا", "تطوير مصر", "رويال لاجون", "حياة ريزيدنس", "بلومار هيلز", "ستون بارك", "بيراميدز هايتس", "أمواج", "قطامية جاردنز", "سيزار", "لينه سبرينجز", "تافيرا- راس سدر", "برومينيد ريزيدنس", "تاج سلطان", "زهراء المعادي (الجوهرة)", "أشجار دارنا", "سيزر باي ريزورت", "الروضة ريزورت", "ميد تاون", "أزهى – السخنة", "الفردوس", "كونكورد جاردنز", "ناينتي أفنيو", "كاريبيان ريزورت", "تقسيم ستيلا مصر الجديدة", "ذا قيو", "كوباوند المنصورية جاردن", "ليان ريزيدنس", "معادى جراند سيتى", "منتجع موسى كوست", "Auto Ville/ The Strip", "المركز العالمى ( دانا مول )", "اميجو", "بارك فيو", "كمبوند كايرو فيستفال", "كمبوند ميراج ريزيدنس", "مشروع linx", "مشروع ابراج امون", "مشروع مدينه عباد الرحمن", "منتجع مارينا فلاورز", "مودرن تاورز", "رويال مكسيم", "قرية سى فيو السياحية", "كمبوند الما", "كمبوند هاسيندا وايت", "معادى جيت"]}];
+</script>
 <script src="assets/preview.js"></script>
 <script>
-/* fill estimated monthly per project card */
 (function(){
-  document.querySelectorAll("#proj-grid [data-price]").forEach(function(c){
-    var p = parseFloat(c.getAttribute("data-price"));
-    var r = TW.pay(p, 20, 12, TW.RATE).m;
-    var el = c.querySelector("[data-m]");
-    if (el) el.textContent = TW.fmt(r);
-  });
+  var host=document.getElementById("groups");
+  var q=document.getElementById("q"), sort=document.getElementById("sort");
+  var list=GROUPS.slice();
+
+  function initials(name){
+    var w=name.replace(/[()،,]/g," ").split(/\s+/).filter(Boolean);
+    return (w[0]||"").slice(0,1)+(w[1]?w[1].slice(0,1):"");
+  }
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+  function render(){
+    var term=(q.value||"").trim();
+    var items=list.filter(function(g){
+      if(!term) return true;
+      if(g.c.indexOf(term)>-1) return true;
+      return g.p.some(function(p){ return p.indexOf(term)>-1; });
+    });
+    if(sort.value==="az") items.sort(function(a,b){ return a.c.localeCompare(b.c,"ar"); });
+    else if(sort.value==="count") items.sort(function(a,b){ return b.p.length-a.p.length; });
+
+    document.getElementById("count-dev").textContent=items.length;
+    document.getElementById("count-proj").textContent=items.reduce(function(s,g){ return s+g.p.length; },0);
+
+    host.innerHTML=items.map(function(g,i){
+      var many=g.p.length>12;
+      var chips=g.p.map(function(p){
+        return '<a class="pchip" href="calculator.html">'+esc(p)+'</a>';
+      }).join("");
+      return '<section class="dgroup">'+
+        '<div class="dhead">'+
+          '<div class="dlogo" aria-hidden="true"><span>'+esc(initials(g.c))+'</span><i>لوجو</i></div>'+
+          '<div class="dmeta"><h3>'+esc(g.c)+'</h3><span class="tiny">'+g.p.length+' مشروع معتمد</span></div>'+
+        '</div>'+
+        '<div class="pchips'+(many?' tall':'')+'">'+chips+'</div>'+
+        (many?'<button class="more2" type="button">اعرض كل المشاريع ('+g.p.length+')</button>':'')+
+      '</section>';
+    }).join("");
+
+    host.querySelectorAll(".more2").forEach(function(b){
+      b.addEventListener("click",function(){
+        var box=b.previousElementSibling;
+        box.classList.toggle("tall");
+        b.textContent = box.classList.contains("tall") ? b.textContent : "اعرض أقل";
+      });
+    });
+  }
+  q.addEventListener("input",render); sort.addEventListener("change",render);
+  render();
 })();
 </script>
 </body>
