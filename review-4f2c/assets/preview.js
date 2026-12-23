@@ -313,3 +313,17 @@
   })();
 
 })();
+
+/* bust the 10-minute GitHub Pages HTML cache: version internal page links */
+(function () {
+  var V = "30";
+  Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+    var h = a.getAttribute("href");
+    if (!h || /^(https?:|mailto:|tel:|#)/.test(h)) return;
+    if (!/\.html(\?|#|$)/.test(h)) return;
+    if (/[?&]v=/.test(h)) return;
+    var parts = h.split("#");
+    var base = parts[0], hash = parts[1] ? "#" + parts[1] : "";
+    a.setAttribute("href", base + "?v=" + V + hash);
+  });
+})();

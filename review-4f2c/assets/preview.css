@@ -570,3 +570,24 @@ nav.main a{font-size:14px}
 .pcommon-note{margin:10px 2px 0;font-size:13px;color:#6B7690}
 @media(max-width:1100px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.pgrid{grid-template-columns:1fr}}
+
+/* ---------- real news & jobs ---------- */
+.newsgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,22px)}
+.ncard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.2vw,26px);display:flex;flex-direction:column;gap:10px;transition:box-shadow .3s ease,transform .3s ease}
+.ncard:hover{box-shadow:0 18px 40px rgba(11,20,36,.08);transform:translateY(-2px)}
+.ndate{font-size:12.5px;font-weight:800;color:#324EDE;background:#F2F5FD;border-radius:99px;padding:4px 12px;align-self:flex-start}
+.ncard h3{font-size:var(--h3);line-height:1.45;margin:0}
+.ncard p{font-size:var(--body);line-height:1.85;color:#5C667A;margin:0;flex:1}
+.nlink{font-size:13.5px;font-weight:800;color:#324EDE;text-decoration:none}
+.nlink:hover{text-decoration:underline}
+.jobsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,22px);align-items:start}
+.jcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.2vw,26px);display:flex;flex-direction:column;gap:8px}
+.jhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.jhead h2{font-size:var(--h3);margin:0}
+.jtag{font-size:12px;font-weight:800;color:#324EDE;background:#F2F5FD;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.jmeta{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px;padding:0}
+.jmeta li{font-size:12px;color:#5C667A;background:#F7F8FC;border:1px solid #E9EDF6;border-radius:99px;padding:3px 10px}
+.jcard .plab{display:block;font-size:12px;font-weight:800;color:#8B93A3;margin-top:10px;letter-spacing:.02em}
+.jcard ul:not(.jmeta){margin:6px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.8;color:#3A4453}
+.jcard .btn{margin-top:16px}
+@media(max-width:1000px){.newsgrid{grid-template-columns:1fr}.jobsgrid{grid-template-columns:1fr}}
