@@ -693,3 +693,7 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
 /* build 52: developers bar - no kicker, no caption, clear button */
 .sec-head .btn.ghost{min-height:52px;padding:14px 30px;border-radius:14px;font-size:15px;font-weight:800;border-width:1.5px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(11,20,36,.05)}
 .logobar{margin-top:18px}
+/* build 53: larger illustration frame, clearer projects button */
+.pslides .prod{grid-template-columns:minmax(0,540px) minmax(0,1fr)}
+.sec-head .btn.ghost{min-height:56px;padding:16px 34px;font-size:16px;border:2px solid #324EDE;color:#324EDE;background:#fff;border-radius:14px}
+.sec-head .btn.ghost:hover{background:#324EDE;color:#fff}
