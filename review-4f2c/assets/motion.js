@@ -183,7 +183,7 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
       });
-    }, { threshold: 0.2 });
+    }, { threshold: 0.05 });
     Array.prototype.forEach.call(bands, function (b) { io.observe(b); });
   })();
 
