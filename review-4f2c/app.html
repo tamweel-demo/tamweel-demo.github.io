@@ -218,6 +218,29 @@ dialog::backdrop{background:#1a2147a6}
 .chips button{width:100%;border:0;background:none;border-radius:11px;padding:10px 12px;font:inherit;font-size:13.5px;font-weight:800;color:#5C667A;cursor:pointer;transition:background .18s,color .18s}
 .chips button[aria-pressed=true]{background:#fff;color:#0B1424;box-shadow:0 1px 4px rgba(11,20,36,.10)}
 </style>
+<style>
+.planh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px;font-size:13.5px;font-weight:800;color:#0B1424}
+.pygrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.py{border:1px solid var(--line);border-radius:14px;background:#F7F8FC;padding:10px 4px;text-align:center;font:inherit;cursor:pointer}
+.py b{display:block;font-size:13.5px;font-weight:800;color:#0B1424}
+.py span{display:block;margin-top:3px;font-size:10px;color:#8B93A3}
+.py.done{background:#324EDE;border-color:#324EDE}
+.py.done b,.py.done span{color:#fff}
+.py.on{border:2px solid #324EDE;background:#EEF2FE}
+.py.done.on{border:2px solid #0B1424}
+.pmgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pm{border:1px solid var(--line);border-radius:14px;background:#F7F8FC;padding:11px 4px;text-align:center;font:inherit;cursor:pointer}
+.pm b{display:block;font-size:12.5px;font-weight:800;color:#0B1424}
+.pm span{display:block;margin-top:2px;font-size:10.5px;color:#8B93A3}
+.pm .pmv{margin-top:4px;font-size:11px;font-weight:800;color:#0B1424}
+.pm.paid{opacity:.5}
+.pm.late{border-color:#E9B4B4;background:#FDF3F3}
+.pm.late b{color:#B3261E}
+.pm.now{border:2px solid #324EDE}
+.pm.now b,.pm.now span,.pm.now .pmv{color:#324EDE}
+.pm.pick{background:#324EDE;border-color:#324EDE}
+.pm.pick b,.pm.pick span,.pm.pick .pmv{color:#fff}
+</style>
 </head>
 <body>
 <div class="proto" id="proto"></div>
@@ -261,7 +284,7 @@ contactT:"Contact us and complaints",contactS:"Customer service on the unified n
 certT:"Settlement certificate or letter",certS:"Ask for a statement of the paid and remaining amounts, or a letter addressed to a bank or an employer.",certBtn:"Request a sample letter",certDone:"Request registered in this prototype. It is ready within 2 working days.",
 faqT:"Frequently asked questions",faq1:"When is the installment due?",faq1a:"On the 28th of every month. Paying earlier is fine and goes to the oldest installment.",faq2:"What happens if a cheque is returned?",faq2a:"The installment stays unpaid and the late fee applies until it is settled. You can pay it from the app.",faq3:"Can I pay several installments at once?",faq3a:"Yes. Select them on the Installments screen and pay in one Visa payment.",faq4:"Can I settle early?",faq4a:"Early settlement is available on request; the figure is issued by Tamweel and shown in the app.",
 dataT:"Update my details",dataS:"To change your mobile number, address or employer, contact customer service so the change is verified against your contract.",dataBtn:"Request an update",dataDone:"Request registered in this prototype. Customer service calls you to verify.",
-protoNote:"Sample screen in the prototype. No real request is sent.",contractNo:"Contract no.",},
+protoNote:"Sample screen in the prototype. No real request is sent.",contractNo:"Contract no.",planPaid:"{p} of {t} paid",planTerm:"{y} years · {n} installments",paidInYear:"{p} of {n}",done:"Done",},
 ar:{proto:"نموذج تجريبي. لا تدخل بيانات بطاقة أو هوية حقيقية.",lang:"English",
 say:"كل شهر في تمويل بيتك، في مكان واحد.",
 login:"تسجيل الدخول",loginSub:"اعرف المستحق عليك وادفع أقساطك.",mobile:"رقم الموبايل",pass:"كلمة المرور",show:"إظهار",hide:"إخفاء",forgot:"نسيت كلمة المرور؟",
@@ -293,7 +316,7 @@ contactT:"تواصل معنا والشكاوى",contactS:"خدمة العملا�
 certT:"شهادة سداد أو خطاب",certS:"اطلب بيانًا بالمبالغ المسددة والمتبقية، أو خطابًا موجهًا لبنك أو جهة عمل.",certBtn:"اطلب خطابًا تجريبيًا",certDone:"تم تسجيل الطلب في النموذج التجريبي، ويكون جاهزًا خلال يومي عمل.",
 faqT:"الأسئلة الشائعة",faq1:"متى يستحق القسط؟",faq1a:"يوم 28 من كل شهر، ويجوز السداد قبل ذلك ويُحسب على الأقدم أولًا.",faq2:"ماذا يحدث لو ارتد الشيك؟",faq2a:"يبقى القسط غير مدفوع وتُطبق غرامة التأخير حتى السداد، ويمكنك دفعه من التطبيق.",faq3:"هل أستطيع دفع أكثر من قسط مرة واحدة؟",faq3a:"نعم، اختر الأقساط من شاشة الأقساط وادفعها ببطاقة فيزا واحدة.",faq4:"هل يمكن السداد المعجل؟",faq4a:"السداد المعجل متاح بطلب، ويصدر تمويل قيمة السداد ويظهر في التطبيق.",
 dataT:"تحديث بياناتي",dataS:"لتغيير رقم الموبايل أو العنوان أو جهة العمل، تواصل مع خدمة العملاء لمراجعة التغيير مقابل بيانات العقد.",dataBtn:"اطلب التحديث",dataDone:"تم تسجيل الطلب في النموذج التجريبي، وستتصل بك خدمة العملاء للتحقق.",
-protoNote:"شاشة تجريبية في النموذج، ولا يُرسل طلب حقيقي.",contractNo:"عقد رقم",}};
+protoNote:"شاشة تجريبية في النموذج، ولا يُرسل طلب حقيقي.",contractNo:"عقد رقم",planPaid:"اتسدد {p} من {t}",planTerm:"{y} سنة · {n} قسط",paidInYear:"{p} من {n}",done:"مكتمل",}};
 
 /* ============================ API =============================
    Everything the screens need goes through `api`. The bodies below are
@@ -344,7 +367,7 @@ const api=(()=>{
 
 /* ============================ HELPERS ============================ */
 const $=(s,r=document)=>r.querySelector(s),app=$("#app"),dlg=$("#dlg");
-const S={lang:"en",view:"login",user:null,sel:1,filter:"toPay",more:6,year:"",draft:{},fresh:[],ct:[]};
+const S={lang:"en",view:"login",user:null,sel:1,filter:"toPay",more:6,year:"",draft:{},fresh:[],ct:[],pick:[],py:null};
 const t=(k,v={})=>{let s=TXT[S.lang][k];for(const x in v)s=s.replaceAll(`{${x}}`,v[x]);return s};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const loc=()=>S.lang=="ar"?"ar-EG-u-nu-latn":"en-GB";
@@ -403,20 +426,25 @@ home(){
   const due=!f?`<section class="due"><div><h2>${t("allPaid")}</h2><p>${t("allPaidS")}</p></div></section>`:
   `<section class="due"><div>${late.length?`<span class="tagl">${late.length==1?t("overdueT"):t("overdueN",{n:late.length})}</span>`:""}<p>${late.length?t("amtDue"):t("nextDue")}</p><p class="big num">${S.lang=="en"?`<small>EGP</small> ${num(owed(show))}`:`<bdi>${num(owed(show))}</bdi> <small>${t("egp")}</small>`}</p></div>
   <dl>${show.length==1?`<div><dt>${t("installment")}</dt><dd>${mon(f.due)}</dd></div>`:""}<div><dt>${t("dueOn")}</dt><dd>${date(f.due)}</dd></div>${fee?`<div><dt>${t("lateFee")}</dt><dd>${money(fee)}</dd></div>`:""}${late.length&&u[late.length]?`<div><dt>${t("nextDue")}</dt><dd>${date(u[late.length].due)}</dd></div>`:""}</dl>
-  <button class="btn sky" data-pay="${show.length}">${t("payNow")}</button></section>`;
+  <button class="btn sky" data-paynos="${show.map(s=>s.no).join(",")}">${t("payNow")}</button></section>`;
   return`<div class="titl"><h1 tabindex="-1">${t("hello")}${esc(S.user.name.split(" ")[0])}</h1><p class="mute">${t("contract")} <bdi>${esc(api.contract().contract)}</bdi> · ${t(api.contract().typeKey)}</p></div>${switcher()}
   <div class="home">${due}<section class="sec"><div><div class="sech"><h2>${t("planT")}</h2><button class="link" data-pdet="${api.active()}">${t("detailsContact")}</button></div><p class="stat mute" style="margin-top:4px">${t("planS",{p:all.length-u.length,t:all.length})}. ${t("remaining")}: ${money(owed(u))}</p></div>${map(all)}
   <div class="legend">${[["paid","paid"],["late","overdue"],["now","dueNow"],["rest","upcoming"]].filter(([k])=>k!="late"||late.length).map(([k,l])=>`<span class="${k}"><i class="bar"></i>${t(l)}</span>`).join("")}</div></section></div>
   <section class="sec" style="gap:0"><div class="sech"><h2>${t("recent")}</h2><button class="link" data-go="hist">${t("seeAll")}</button></div>${payRows(api.payments().slice(0,3))}</section>`},
-inst(){
-  const u=unpaid();S.sel=Math.min(S.sel,u.length);
-  const list=S.filter=="toPay"?u.slice(0,S.more):api.schedule();
+inst(){const all=api.schedule(),u=all.filter(s=>!s.paid),c=api.contract();
+  const years=[...new Set(all.map(s=>s.due.getFullYear()))].sort((a,b)=>a-b);
+  const cur=years.find(y=>all.some(s=>s.due.getFullYear()==y&&!s.paid))??years[0];
+  const y=S.py==null?cur:S.py;
+  const inY=all.filter(s=>s.due.getFullYear()==y);
+  const paidY=inY.filter(s=>s.paid).length;
+  const MN=S.lang=="ar"?["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const picked=all.filter(s=>S.pick.includes(s.no));
   return`<div class="titl"><h1 tabindex="-1">${t("inst")}</h1><p class="mute">${t("instS")}</p></div>
-  <div class="chips">${["toPay","all"].map(f=>`<button data-filter="${f}" aria-pressed="${S.filter==f}">${t(f)}</button>`).join("")}</div>
-  ${list.length?`<ul class="rows">${list.map(s=>{const i=u.indexOf(s),body=`<span class="g"><b>${mon(s.due)}</b><span class="st ${stc(s)}">${when(s)}</span></span><span class="e"><b>${money(s.amount+s.fee)}</b><span class="small mute">${s.fee&&!s.paid?`${t("lateFee")} ${money(s.fee)}`:date(s.due,{day:"numeric",month:"short"})}</span></span>`;
-    return S.filter=="toPay"?`<li><label class="row pick ${kind(s)}"><input type="checkbox" data-i="${i}" ${i<S.sel?"checked":""}>${body}</label></li>`:`<li><button class="row ${kind(s)}" data-inst="${s.no}"><i class="bar"></i>${body}</button></li>`}).join("")}</ul>`:`<p class="empty">${t("allPaid")}</p>`}
-  ${S.filter=="toPay"&&u.length>S.more?`<button class="btn line" data-a="more">${t("showMore")}</button>`:""}
-  ${S.filter=="toPay"&&S.sel?`<div class="paybar"><div><span class="small mute">${nSel(S.sel)}</span><b>${money(owed(u.slice(0,S.sel)))}</b></div><button class="btn w" data-pay="${S.sel}">${t("payNow")}</button></div>`:""}`},
+  <section class="sec"><div class="planh"><span>${t("planTerm",{y:Math.round(c.term/12),n:c.term})}</span><span class="mute">${t("planPaid",{p:all.length-u.length,t:all.length})}</span></div>
+  <div class="pygrid">${years.map(yy=>{const a=all.filter(s=>s.due.getFullYear()==yy),p=a.filter(s=>s.paid).length,dn=p==a.length;return `<button class="py${dn?" done":""}${yy==y?" on":""}" data-yr="${yy}"><b>${yy}</b><span>${dn?t("done"):t("paidInYear",{p,t:a.length})}</span></button>`}).join("")}</div>
+  <div class="planh"><span>${y}</span><span class="mute">${t("paidInYear",{p:paidY,n:inY.length})}</span></div>
+  <div class="pmgrid">${inY.map(s=>{const st=kind(s),pk=S.pick.includes(s.no);return `<button class="pm ${st}${pk?" pick":""}" data-mon="${s.no}" aria-pressed="${pk}"><b>${MN[s.due.getMonth()]}</b><span>${t("no")} ${s.no}</span><span class="pmv">${money(s.amount)}</span></button>`}).join("")}</div></section>
+  ${picked.length?`<div class="paybar"><div><span class="small mute">${nSel(picked.length)}</span><b>${money(owed(picked))}</b></div><button class="btn w" data-paynos="${S.pick.join(",")}">${t("payNow")}</button></div>`:""}`},
 hist(){
   const p=api.payments(),ys=[...new Set(p.map(x=>x.date.getFullYear()))],l=p.filter(x=>!S.year||x.date.getFullYear()==S.year);
   return`<div class="titl"><h1 tabindex="-1">${t("hist")}</h1><p class="mute">${t("histS")}</p></div>
@@ -439,7 +467,7 @@ const payRows=l=>l.length?`<ul class="rows">${l.map(p=>`<li><button class="row $
 function render(focus){
   document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=="ar"?"rtl":"ltr";$("#proto").textContent=t("proto");
   if(!S.user)app.innerHTML=`<div class="auth">${poster()}<main class="panel">${V[S.view]()}</main></div>`;
-  else app.innerHTML=`<div class="shell"><header class="head">${logo}<button class="link" data-a="lang">${t("lang")}</button></header><nav class="tabs" aria-label="Tamweel">${logo}${["home","inst","hist","acct"].map(v=>`<button data-go="${v}" ${S.view==v?'aria-current="page"':""}>${IC[v]}${t(v)}</button>`).join("")}</nav><main class="${S.view=="inst"&&S.filter=="toPay"&&S.sel?"hasbar":""}">${V[S.view]()}</main></div>`;
+  else app.innerHTML=`<div class="shell"><header class="head">${logo}<button class="link" data-a="lang">${t("lang")}</button></header><nav class="tabs" aria-label="Tamweel">${logo}${["home","inst","hist","acct"].map(v=>`<button data-go="${v}" ${S.view==v?'aria-current="page"':""}>${IC[v]}${t(v)}</button>`).join("")}</nav><main class="${S.view=="inst"&&S.pick.length?"hasbar":""}">${V[S.view]()}</main></div>`;
   if(focus){scrollTo(0,0);$("h1",app)?.focus({preventScroll:true})}
   S.fresh=[];
 }
@@ -453,7 +481,7 @@ function openInst(no){const s=api.schedule()[no-1],i=unpaid().indexOf(s);
 function openRec(id){const p=api.payments().find(p=>p.id==id),s=api.schedule();
   const it=p.items.map(n=>s[n-1]);
   sheet(t("receipt"),`${logo}<dl class="kv"><div><dt>${t("ref")}</dt><dd><bdi>${p.ref}</bdi></dd></div><div><dt>${t("date")}</dt><dd>${date(p.date)}</dd></div><div><dt>${t("method")}</dt><dd>${meth(p)}</dd></div><div><dt>${t("status")}</dt><dd class="st ${p.status=="ok"?"o":"l"}">${t(p.status=="ok"?"okS":"bounced")}</dd></div><div><dt>${t("covers")}</dt><dd>${it.length>2?`${mon(it[0].due)} – ${mon(it.at(-1).due)}`:it.map(x=>mon(x.due)).join("<br>")}</dd></div><div class="tot"><dt>${t("total")}</dt><dd>${money(p.amount)}</dd></div></dl>${p.status=="ok"?`<button class="btn line" data-a="print">${t("print")}</button>`:`<p class="alert">${t("bouncedS")}</p>`}<p class="sample">${t("sampleR")}</p>`)}
-function openPay(n){payN=n;const it=unpaid().slice(0,n),fee=it.reduce((a,s)=>a+s.fee,0);
+function openPay(nos){payN=nos;const it=api.schedule().filter(s=>nos.includes(s.no)),fee=it.reduce((a,s)=>a+s.fee,0);
   sheet(t("payT"),`<dl class="kv"><div><dt>${nSel(n)}</dt><dd>${money(owed(it)-fee)}</dd></div>${fee?`<div><dt>${t("lateFee")}</dt><dd>${money(fee)}</dd></div>`:""}<div class="tot"><dt>${t("total")}</dt><dd>${money(owed(it))}</dd></div></dl>
   <form data-form="card" novalidate>${alertBox}${field("card",t("cardNo"),{num:1,max:19})}<div class="two">${field("exp",t("exp"),{num:1,max:5})}${field("cvv",t("cvv"),{num:1,max:3,hint:t("cvvH")})}</div>${field("cname",t("cname"))}
   <button class="btn" type="submit">${t("pay")} ${money(owed(it))}</button></form><div class="note">${t("testCard")}<br><button class="link" data-a="fillCard">${t("fillCard")}</button></div>`)}
@@ -468,7 +496,7 @@ function openContact(){sheet(t("contactT"),`<p class="mute">${t("contactS")}</p>
 function openCert(){sheet(t("certT"),`<p>${t("certS")}</p><button class="btn" data-a="certReq">${t("certBtn")}</button><p class="sample">${t("protoNote")}</p>`)}
 function openFaq(){sheet(t("faqT"),`<dl class="kv"><div><dt>${t("faq1")}</dt><dd>${t("faq1a")}</dd></div><div><dt>${t("faq2")}</dt><dd>${t("faq2a")}</dd></div><div><dt>${t("faq3")}</dt><dd>${t("faq3a")}</dd></div><div><dt>${t("faq4")}</dt><dd>${t("faq4a")}</dd></div></dl>`)}
 function openData(){sheet(t("dataT"),`<p>${t("dataS")}</p><button class="btn" data-a="dataReq">${t("dataBtn")}</button><p class="sample">${t("protoNote")}</p>`)}
-function openBank(){sheet(t("bankT"),`<p>${t("bankS",{a:`<b>${money(owed(unpaid().slice(0,payN)))}</b>`})}</p><form data-form="bank" novalidate>${field("code",t("code"),{num:1,max:6,hint:t("demoCode"),ac:"one-time-code"})}<button class="btn" type="submit">${t("confirm")}</button></form>`)}
+function openBank(){sheet(t("bankT"),`<p>${t("bankS",{a:`<b>${money(owed(api.schedule().filter(s=>payN.includes(s.no))))}</b>`})}</p><form data-form="bank" novalidate>${field("code",t("code"),{num:1,max:6,hint:t("demoCode"),ac:"one-time-code"})}<button class="btn" type="submit">${t("confirm")}</button></form>`)}
 function openDone(p){sheet(t("doneT"),`<div class="done paid"><div class="bars fresh" aria-hidden="true">${p.items.slice(0,8).map(()=>`<i class="bar"></i>`).join("")}</div><p style="font-size:17px">${t("doneS",{a:`<b>${money(p.amount)}</b>`,c:`<bdi>${p.last}</bdi>`})}</p><p class="mute small">${t("ref")} <bdi>${p.ref}</bdi></p></div><button class="btn" data-rec="${p.id}">${t("viewR")}</button><button class="btn line" data-a="close">${t("close")}</button><p class="sample">${t("sampleR")}</p>`)}
 const openReset=()=>sheet(t("resetT"),`<p>${t("resetS")}</p><form data-form="reset1" novalidate>${field("mobile",t("mobile"),{num:1,max:11})}<button class="btn" type="submit">${t("sendCode")}</button></form>`);
 
@@ -487,7 +515,7 @@ async reset2(f,d){if(!okPass(d.pass))return setErr(f,{pass:t("ePass")});try{awai
 async card(f,d){const e={},n=digits(d.card),x=digits(d.exp),mm=+x.slice(0,2),end=new Date(2000+ +x.slice(2),mm,1);
   if(n&&n[0]!="4")e.card=t("eVisa");else if(n.length!=16||!luhn(n))e.card=t("eCard");else if(!["4242424242424242","4000000000000002"].includes(n))e.card=t("eTest");
   if(x.length!=4||mm<1||mm>12||end<=TODAY)e.exp=t("eExp");if(digits(d.cvv).length!=3)e.cvv=t("eCvv");if(!d.cname.trim())e.cname=t("eReq",{f:S.lang=="en"?"name as shown on the card":t("cname")});
-  if(!setErr(f,e))return;try{await busy(f,()=>api.startPayment(unpaid().slice(0,payN).map(s=>s.no),n));if(f.isConnected&&dlg.open)openBank()}catch(x){if(!TXT.en[x])throw x;setErr(f,{_:t(x)});$(".alert",f).scrollIntoView({block:"center"})}},
+  if(!setErr(f,e))return;try{await busy(f,()=>api.startPayment(payN,n));if(f.isConnected&&dlg.open)openBank()}catch(x){if(!TXT.en[x])throw x;setErr(f,{_:t(x)});$(".alert",f).scrollIntoView({block:"center"})}},
 async bank(f,d){try{lastPay=await busy(f,()=>api.confirmPayment(digits(d.code)));S.sel=1;S.fresh=lastPay.items;render();openDone(lastPay);S.fresh=lastPay.items}catch(x){if(!TXT.en[x])throw x;setErr(f,{code:t(x)})}}
 };
 document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;if($("button[type=submit]",f).disabled)return;F[f.dataset.form](f,Object.fromEntries(new FormData(f)))});
@@ -502,15 +530,17 @@ eye(b){const i=$("input",b.parentNode),on=i.type=="password";i.type=on?"text":"p
 fillDemo(){set({mobile:"01000000000",pass:"Demo1234"},app)},
 fillCard(){set({card:"4242424242424242",exp:"12"+String(TODAY.getFullYear()+3).slice(2),cvv:"123",cname:"Test Card"},dlg)},
 reset:openReset,resend(){toast(t("resent"))},more(){S.more+=12;const y=scrollY;render();scrollTo(0,y)},
-logout(){S.user=null;S.sel=1;S.more=6;S.filter="toPay";S.year="";go("login")},
+logout(){S.user=null;S.sel=1;S.pick=[];S.py=null;S.more=6;S.filter="toPay";S.year="";go("login")},
 close(){dlg.close()},print(){window.print()},
 newProd:openNewProd,productsInfo:openProductsInfo,contact:openContact,cert:openCert,faq:openFaq,myData:openData,
 complaint(){toast(t("complaintDone"))},certReq(){toast(t("certDone"))},dataReq(){toast(t("dataDone"))}};
 document.addEventListener("click",e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)dlg.close();return}
   const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-  if(d.a)A[d.a](b);else if(d.go)go(d.go);else if(d.pay)openPay(+d.pay);else if(d.inst)openInst(+d.inst);else if(d.rec)openRec(+d.rec);
+  if(d.a)A[d.a](b);else if(d.go)go(d.go);else if(d.paynos)openPay(d.paynos.split(",").map(Number));else if(d.inst)openInst(+d.inst);else if(d.rec)openRec(+d.rec);
   else if(d.filter){S.filter=d.filter;render()}else if("year"in d){S.year=d.year;render()}
-  else if(d.prod!==undefined){api.setActive(+d.prod);S.sel=1;S.more=6;S.year="";go("home")}
+  else if(d.yr!==undefined){S.py=+d.yr;const y=scrollY;render();scrollTo(0,y)}
+  else if(d.mon!==undefined){const no=+d.mon;const s0=api.schedule()[no-1];if(!s0.paid){S.pick=S.pick.includes(no)?S.pick.filter(x=>x!==no):S.pick.concat([no]);const y=scrollY;render();scrollTo(0,y)}}
+  else if(d.prod!==undefined){api.setActive(+d.prod);S.sel=1;S.pick=[];S.py=null;S.more=6;S.year="";go("home")}
   else if(d.pdet!==undefined){openProductDet(+d.pdet)}
   else if(d.ctr!==undefined){const ci=+d.ctr;S.ct=S.ct.includes(ci)?S.ct.filter(x=>x!==ci):S.ct.concat([ci]);const y=scrollY;render();scrollTo(0,y)}});
 dlg.addEventListener("close",()=>{dlg.innerHTML="";if(S.fresh.length&&S.view=="home")render()});
