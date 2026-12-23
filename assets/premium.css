@@ -487,3 +487,10 @@ body{background:#FDFCFA}
 .pgrid{align-items:start}
 .pgrid > .prod{align-self:start}
 .grid4 > .hprod,.grid3 > .hprod{align-self:start}
+
+/* equal-height product cards with evenly distributed content */
+.pgrid{align-items:stretch}
+.pgrid > .prod{align-self:stretch;height:100%}
+.prod .pbody{justify-content:space-between}
+.prod .btn{margin-top:16px}
+.prod .pdesc{margin-bottom:2px}
