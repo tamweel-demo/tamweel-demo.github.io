@@ -214,7 +214,7 @@ var HISTORY = [
 function payState(k){
   var h = HISTORY[+k] || {};
   if(h.status === "paid") return {state:"paid", label:"مدفوع", msg:"القسط ده متسدد بالفعل، ومش متاح دفعه تاني."};
-  if(h.method === "شيك" && h.status === "due") return {state:"cheque", label:"الشيك في التحصيل", msg:"شيك "+h.ref+" مودع، والتحصيل في "+h.due+". مسار الدفع بيتفتح بس لو الشيك رجع أو اتلغى."};
+  if(h.method === "شيك" && h.status === "due") return {state:"cheque", label:"الشيك في التحصيل", msg:h.ref+" مودع، والتحصيل في "+h.due+". مسار الدفع بيتفتح بس لو الشيك رجع أو اتلغى."};
   if(h.status === "bounced") return {state:"eligible", label:"متاح الدفع", msg:"الشيك رجع، وتقدر تسدد بتحويل أو نقدي."};
   if(h.status === "upcoming") return {state:"notdue", label:"لسه مش مستحق", msg:"القسط ده لسه مش مستحق، ومفيش شيك مودع ليه."};
   return {state:"eligible", label:"متاح الدفع", msg:""};
