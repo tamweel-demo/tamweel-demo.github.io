@@ -129,3 +129,11 @@
 .proj .ph .dev{z-index:2}
 .fact .ph{height:150px;border-radius:14px;overflow:hidden;margin:-6px 0 14px}
 .fact .ph img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* hero steps: stack them, they sit in a narrow column */
+.hero .steps{grid-template-columns:1fr;gap:10px;margin-top:24px}
+.hero .step{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border-radius:14px}
+.hero .step .n{margin:0;flex:0 0 28px;width:28px;height:28px;font-size:12.5px}
+.hero .step h3{font-size:14px;margin:0 0 2px}
+.hero .step p{font-size:12.5px;line-height:1.6;margin:0}
+@media(max-width:980px){.hero .steps{grid-template-columns:1fr}}
