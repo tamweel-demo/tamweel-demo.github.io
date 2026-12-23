@@ -444,3 +444,5 @@ nav.main a{font-size:14px}
 @media(max-width:860px){.fact{grid-template-columns:1fr}}
 
 .pgrid-one{grid-template-columns:1fr !important;gap:clamp(18px,2.4vw,28px)}
+
+.facts{grid-template-columns:1fr !important;gap:clamp(18px,2.4vw,28px)}
