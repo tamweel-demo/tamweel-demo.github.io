@@ -152,7 +152,20 @@ p.sub{color:var(--ink2);font-size:13.5px;margin:0 0 4px}
 .chip{font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:#EFF2FA;color:#6B7A9E;white-space:nowrap}
 .chip.full{background:var(--blue-soft);color:var(--blue)}
 .chip.part{background:#fff;border:1px solid rgba(50,79,227,.4);color:var(--blue)}
-.mons{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:2px 0 12px}
+.ygrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:6px 0 2px}
+.yt{border:1px solid var(--line);border-radius:11px;background:#F7F9FE;padding:0;aspect-ratio:1/1;display:grid;place-content:center;gap:1px;font-family:inherit;cursor:pointer}
+.yt b{font-size:13.5px;font-weight:800;color:var(--ink2);line-height:1.15}
+.yt i{font-style:normal;font-size:8.5px;font-weight:700;color:var(--ink3)}
+.yt.full{background:var(--blue);border-color:var(--blue)}
+.yt.full b{color:#fff}
+.yt.full i{color:rgba(255,255,255,.88)}
+.yt.part{background:#fff;border:1.5px solid rgba(50,79,227,.55)}
+.yt.part b{color:var(--blue)}
+.yt.part i{color:var(--blue)}
+.yt.sel{box-shadow:0 0 0 2px rgba(50,79,227,.3)}
+.yopen{border-top:1px solid var(--line);margin-top:11px;padding-top:10px}
+.yopen-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.mons{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:0 0 2px}
 .mon{border:1px solid var(--line);border-radius:10px;background:#F7F9FE;padding:8px 2px;text-align:center;font-family:inherit;font-size:11px;font-weight:800;color:var(--ink2);cursor:pointer;display:grid;gap:2px;place-items:center}
 .mon i{font-style:normal;font-size:9.5px;font-weight:700;color:var(--ink3)}
 .mon.paid{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -348,8 +361,9 @@ p.sub{color:var(--ink2);font-size:13.5px;margin:0 0 4px}
       <h2 style="margin-top:6px">خطة السداد</h2>
       <div class="card" style="padding:12px">
         <div class="plan-sum" id="plan-sum"></div>
-        <div id="year-list"></div>
-        <p class="sub" style="margin-top:10px;font-size:11.5px">دوس على أي سنة تفتح الـ12 شهر. الأزرق المتسدد، والإطار الأزرق القسط الجاي.</p>
+        <div class="ygrid" id="year-grid"></div>
+        <div class="yopen" id="year-open"></div>
+        <p class="sub" style="margin-top:10px;font-size:11.5px">دوس على سنة تفتح الـ12 شهر بتاعها. الأزرق المتسدد، والإطار الأزرق القسط الجاي.</p>
       </div>
     </div>
   </section>
@@ -642,27 +656,28 @@ function renderPlan(){
   if (OPEN_Y === null) OPEN_Y = yearOf(Math.min(paidNow + 1, TOTAL_N));
   $("#plan-sum").innerHTML = '<span>' + d.years.length + ' سنة · ' + TOTAL_N + ' قسط</span>' +
     '<b>اتسدد ' + paidNow + ' من ' + TOTAL_N + '</b>';
-  $("#year-list").innerHTML = d.years.map(function(v){
-    var chip = v.done ? '<span class="chip full">مكتمل</span>'
-      : '<span class="chip ' + (v.paid > 0 ? 'part' : '') + '">اتسدد ' + v.paid + ' من ' + v.count + '</span>';
-    var mons = '';
-    if (v.y === OPEN_Y) {
-      mons = '<div class="mons">';
-      for (var m = 0; m < v.count; m++) {
-        var n = v.firstN + m;
-        var cls = n <= paidNow ? 'paid' : (n === paidNow + 1 ? 'now' : '');
-        mons += '<button class="mon ' + cls + '" onclick="tapMon(' + n + ')"><span>' + MONTHS[m] + '</span><i>قسط ' + n + '</i></button>';
-      }
-      mons += '</div>';
-    }
-    return '<div class="py ' + (v.y === OPEN_Y ? 'open' : '') + '">' +
-      '<button class="py-head" onclick="toggleYear(' + v.y + ')">' +
-        '<span class="yy">' + v.y + '</span>' + chip +
-        '<i class="cv"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i>' +
-      '</button>' + mons + '</div>';
+  $("#year-grid").innerHTML = d.years.map(function(v){
+    var cls = v.done ? 'full' : (v.paid > 0 ? 'part' : '');
+    var sub = v.done ? 'مكتمل' : v.paid + ' من ' + v.count;
+    return '<button class="yt ' + cls + (v.y === OPEN_Y ? ' sel' : '') + '" onclick="pickYear(' + v.y + ')">' +
+      '<b>' + v.y + '</b><i>' + sub + '</i></button>';
   }).join("");
+  var sel = d.years.filter(function(v){ return v.y === OPEN_Y; })[0];
+  var box = $("#year-open");
+  if (!sel) { box.innerHTML = ''; box.style.borderTop = "0"; box.style.marginTop = "0"; box.style.paddingTop = "0"; return; }
+  box.style.borderTop = ""; box.style.marginTop = ""; box.style.paddingTop = "";
+  var mons = "";
+  for (var m = 0; m < sel.count; m++) {
+    var n = sel.firstN + m;
+    var cls = n <= paidNow ? 'paid' : (n === paidNow + 1 ? 'now' : '');
+    mons += '<button class="mon ' + cls + '" onclick="tapMon(' + n + ')"><span>' + MONTHS[m] + '</span><i>قسط ' + n + '</i></button>';
+  }
+  box.innerHTML = '<div class="yopen-head"><span>سنة ' + sel.y + '</span>' +
+    '<span class="chip ' + (sel.done ? 'full' : (sel.paid > 0 ? 'part' : '')) + '">' +
+    (sel.done ? 'مكتمل' : 'اتسدد ' + sel.paid + ' من ' + sel.count) + '</span></div>' +
+    '<div class="mons">' + mons + '</div>';
 }
-function toggleYear(y){ OPEN_Y = (OPEN_Y === y ? 0 : y); renderPlan(); }
+function pickYear(y){ OPEN_Y = (OPEN_Y === y ? 0 : y); renderPlan(); }
 function tapMon(n){
   var paidNow = paidCount();
   if (n <= paidNow) { toast('إيصال قسط ' + n + ' متاح في كشف الحساب'); return; }
