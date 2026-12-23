@@ -697,3 +697,8 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
 .pslides .prod{grid-template-columns:minmax(0,540px) minmax(0,1fr)}
 .sec-head .btn.ghost{min-height:56px;padding:16px 34px;font-size:16px;border:2px solid #324EDE;color:#324EDE;background:#fff;border-radius:14px}
 .sec-head .btn.ghost:hover{background:#324EDE;color:#fff}
+/* build 54: frame back to the full rectangle, bottom border completed */
+.pslides .prod{align-items:stretch}
+.pslides .prod .pimg{aspect-ratio:auto;height:auto;align-self:stretch;margin:14px;padding:8px;background:#fff;border:1px solid #324EDE;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pslides .prod .pimg img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+@media(max-width:900px){.pslides .prod .pimg{margin:12px;aspect-ratio:16/10;height:auto;align-self:auto}}
