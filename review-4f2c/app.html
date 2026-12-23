@@ -205,6 +205,27 @@ var HISTORY = [
   {k:4, status:"bounced", method:"شيك", due:"5 يناير 2027", ref:"شيك 001247", note:"مرتجع — رصيد غير كافي"},
   {k:5, status:"upcoming", method:"—", due:"5 فبراير 2027", ref:"—", note:"لم يتم إيداع شيك لسه"}
 ];
+
+/* payment eligibility rule:
+   - a paid installment can never be paid again
+   - an installment whose cheque is deposited (active collection) has no payment route
+   - a returned cheque re-opens the payment route
+   - an installment that is not due yet has no payment route */
+function payState(k){
+  var h = HISTORY[+k] || {};
+  if(h.status === "paid") return {state:"paid", label:"مدفوع", msg:"القسط ده متسدد بالفعل، ومش متاح دفعه تاني."};
+  if(h.method === "شيك" && h.status === "due") return {state:"cheque", label:"الشيك في التحصيل", msg:"شيك "+h.ref+" مودع، والتحصيل في "+h.due+". مسار الدفع بيتفتح بس لو الشيك رجع أو اتلغى."};
+  if(h.status === "bounced") return {state:"eligible", label:"متاح الدفع", msg:"الشيك رجع، وتقدر تسدد بتحويل أو نقدي."};
+  if(h.status === "upcoming") return {state:"notdue", label:"لسه مش مستحق", msg:"القسط ده لسه مش مستحق، ومفيش شيك مودع ليه."};
+  return {state:"eligible", label:"متاح الدفع", msg:""};
+}
+function payBlock(k){
+  var ps = payState(k);
+  if(ps.state === "eligible") return '<a class="btn sm" href="#/pay/'+k+'">ادفع القسط</a>';
+  if(ps.state === "cheque") return '<span class="pill warn">'+ps.label+'</span>';
+  if(ps.state === "paid") return '<span class="pill ok">مدفوع</span>';
+  return '<span class="pill">'+ps.label+'</span>';
+}
 </script>
 <script>
 /* ============ router ============ */
@@ -248,7 +269,7 @@ function render(){
   document.getElementById("tabs").style.display = route === "login" ? "none" : "";
 
   var fn = {login:scrLogin, home:scrHome, journey:scrJourney, installments:scrInst, inst:function(){scrInstDetail(arg);},
-            cheques:scrCheques, pay:scrPay, statement:scrStatement, closure:scrClosure, account:scrAccount}[route] || scrHome;
+            cheques:scrCheques, pay:function(){scrPay(arg);}, statement:scrStatement, closure:scrClosure, account:scrAccount}[route] || scrHome;
   view.innerHTML = "";
   fn();
   window.scrollTo(0,0);
@@ -319,7 +340,8 @@ function scrHome(){
       '<h3>محتاج تعمل إيه؟</h3>'+
       '<div class="row"><span class="muted">قسط '+monthLabel(3)+'</span><span class="pill warn">مستحق 5 ديسمبر 2026</span></div>'+
       '<div class="row"><span class="muted">شيك '+HISTORY[4].ref+'</span><span class="pill bad">مرتجع</span></div>'+
-      '<div class="split"><a class="btn sm" href="#/pay">ادفع القسط</a><a class="btn ghost sm" href="#/cheques">الشيكات</a></div>'+
+      '<div class="note" style="margin-top:4px"><b>'+payState(3).label+':</b> '+payState(3).msg+'</div>'+
+      '<div class="split"><a class="btn ghost sm" href="#/cheques">الشيكات</a><a class="btn ghost sm" href="#/installments">كل الأقساط</a></div>'+
     '</div>'+
     '<div class="card stack">'+
       '<h3>تذكيراتك</h3>'+
@@ -428,7 +450,7 @@ function scrInst(){
       '<div style="height:7px;background:#EFECE6;border-radius:99px;overflow:hidden;margin:8px 0"><div style="height:100%;width:'+paidPct+'%;background:#0E8F8A"></div></div>'+
       '<div class="split" style="margin-top:6px"><div><div class="tiny">إجمالي المدفوع</div><b>'+fmt(D.plan.m*paid)+' ج.م</b></div><div style="text-align:end"><div class="tiny">الباقي</div><b>'+fmt(D.plan.m*(D.plan.n-paid))+' ج.م</b></div></div>'+
     '</div>'+
-    '<div class="split"><a class="btn sm" href="#/pay">ادفع القسط القادم</a><a class="btn ghost sm" href="#/statement">كشف حساب</a></div>'+
+    '<div class="split">'+payBlock(3)+'<a class="btn ghost sm" href="#/statement">كشف حساب</a></div>'+
     '<div class="card"><h3 style="margin-bottom:6px">سجل السداد</h3>'+rows+
       '<p class="tiny" style="margin-top:8px">اضغط على أي قسط تشوف طريقة السداد ورقم الشيك أو التحويل والإيصال.</p>'+
     '</div>'+
@@ -468,9 +490,10 @@ function scrInstDetail(k){
         '<div class="it now"><h4>مستحق</h4><p>لسه محتاج سداد</p></div>')+
     '</div></div>'+
     '<div class="split">'+
-      (!paid ? '<a class="btn sm" href="#/pay">ادفع القسط ده</a>' : '')+
+      (payState(h.k).state === "eligible" ? '<a class="btn sm" href="#/pay/'+h.k+'">ادفع القسط ده</a>' : '')+
       '<a class="btn ghost sm" href="#/installments">رجوع للسجل</a>'+
     '</div>'+
+    (payState(h.k).state==="cheque" ? '<div class="note warn"><b>الشيك في التحصيل:</b> '+payState(h.k).msg+'</div>' : '')+
     (h.status==="bounced" ? '<div class="note bad"><b>الشيك رجع:</b> تقدر تطلب استبدال أو تدفع تحويل/نقدي. الاستبدال في النسخة دي <b>مقترح</b> ومحتاج ضوابط مع تمويل.</div>' : '');
 }
 
@@ -498,7 +521,7 @@ function scrCheques(){
     '</div></div>'+
     '<div class="card stack"><h3>محتاج تعمل إيه؟</h3>'+
       '<p class="muted">شيك 001247 رجع. تختار: استبدال بشيك جديد، أو سداد تحويل بنكي مع إرفاق الإثبات.</p>'+
-      '<div class="split"><button class="btn sm" id="reqSwap">اطلب استبدال</button><a class="btn ghost sm" href="#/pay">ادفع تحويل</a></div>'+
+      '<div class="split"><button class="btn sm" id="reqSwap">اطلب استبدال</button><a class="btn ghost sm" href="#/pay/4">ادفع تحويل</a></div>'+
       '<p class="tiny">طلب الاستبدال <b>مقترح</b>: الشكل موجود، لكن الضوابط (إيقاف الشيك، مين بيستلم، وإمتى بيتلغي) محتاجة اتفاق مع تمويل.</p>'+
     '</div>'+
     '<div class="note warn">حالة الشيك الحقيقية محتاجة مصدر بيانات من البنك أو فريق التحصيل. من غير الربط ده، الحالة بتتحدث يدوي.</div>';
@@ -511,11 +534,25 @@ function scrCheques(){
 }
 
 /* ============ pay ============ */
-function scrPay(){
+function scrPay(kk){
+  var k = (kk === undefined || kk === null || kk === "") ? 3 : +kk;
+  var ps = payState(k);
   var amount = D.plan.m;
+  if(ps.state !== "eligible"){
+    var h = HISTORY[k] || {};
+    view.innerHTML =
+      '<div class="card stack"><div class="row"><h3>'+ps.label+'</h3>'+statusPill(h.status)+'</div>'+
+        '<p class="muted">'+ps.msg+'</p>'+
+        '<div class="row"><span class="muted">القسط</span><b>'+monthLabel(k)+' · '+fmt(amount)+' ج.م</b></div>'+
+        (h.ref && h.ref !== "—" ? '<div class="row"><span class="muted">الشيك</span><b>'+h.ref+'</b></div>' : '')+
+        '<p class="tiny">مفيش دفع حقيقي في النسخة دي. القاعدة: الشيك المودع بيقفل مسار الدفع لحد ما حالته تتوضح، والقسط المدفوع مش بيتدفع تاني.</p>'+
+      '</div>'+
+      '<div class="split"><a class="btn sm" href="#/cheques">الشيكات</a><a class="btn ghost sm" href="#/installments">الأقساط</a></div>';
+    return;
+  }
   view.innerHTML =
     '<div class="hero-card"><div class="lab">القسط المطلوب</div><div class="big">'+fmt(amount)+' <small>ج.م</small></div>'+
-      '<div class="meta"><span>'+monthLabel(3)+'</span><span>5 ديسمبر 2026</span></div></div>'+
+      '<div class="meta"><span>'+monthLabel(k)+'</span><span>'+(HISTORY[k].due||"")+'</span></div></div>'+
     '<div class="card stack"><h3>اختار طريقة الدفع</h3>'+
       '<div class="seg" id="mseg"><button data-m="insta" aria-pressed="true">إنستاباي / تحويل</button><button data-m="card" aria-pressed="false">بطاقة</button><button data-m="link" aria-pressed="false">لينك دفع</button></div>'+
       '<div id="mbody"></div>'+
@@ -556,8 +593,9 @@ function scrPay(){
 
   document.getElementById("doPay").addEventListener("click", function(){
     var ref = "PAY-" + Math.floor(100000 + Math.random()*899999);
+    HISTORY[k].status = "paid"; HISTORY[k].paidOn = "اليوم (محاكاة)"; HISTORY[k].note = "اتسدد من التطبيق — محاكاة";
     view.innerHTML = '<div class="okbox"><h3>تم تسجيل الدفعة (محاكاة)</h3><p>رقم الإيصال <b>'+ref+'</b></p>'+
-      '<p style="margin-top:6px">'+fmt(amount)+' ج.م · '+monthLabel(3)+'</p></div>'+
+      '<p style="margin-top:6px">'+fmt(amount)+' ج.م · '+monthLabel(k)+'</p></div>'+
       '<div class="card stack"><h3>الخطوة اللي بعدها في النسخة الحقيقية</h3>'+
         '<div class="tl"><div class="it done"><h4>الدفعة وصلت</h4><p>إشعار فوري</p></div>'+
         '<div class="it now"><h4>تسوية مع الشيك</h4><p>إيقاف تحصيل الشيك المودع أو استبداله</p></div>'+
