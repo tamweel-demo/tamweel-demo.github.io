@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>الحاسبة وخطة السداد — تمويل (نسخة مراجعة)</title>
-<meta name="description" content="حاسبة شغالة على طول: القسط، جدول السداد الكامل، وتحويل الخطة لطلب موافقة مبدئية.">
+<meta name="description" content="حاسبة شغالة على طول: القسط الشهري وإجماليات الخطة، وتحويل الخطة لطلب موافقة مبدئية.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#324FE3">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; form-action 'none'; base-uri 'none'">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=43">
-<link rel="stylesheet" href="assets/premium.css?v=43">
-<link rel="stylesheet" href="assets/preview.css?v=43">
+<link rel="stylesheet" href="assets/style.css?v=44">
+<link rel="stylesheet" href="assets/premium.css?v=44">
+<link rel="stylesheet" href="assets/preview.css?v=44">
 </head>
 <body id="calc-page">
 <div class="bgfx" aria-hidden="true"><span class="g1"></span><span class="sky-far"></span><span class="sky-near"></span><span class="g6"></span><span class="g7"></span><span class="h1"></span><span class="h2"></span><span class="h3"></span><span class="h4"></span><span class="k1"></span><span class="p1"></span></div>
@@ -43,7 +43,7 @@
   <div class="wrap">
     <span class="kicker">الحاسبة</span>
     <h1 style="font-size:clamp(28px,3.4vw,40px)">حاسبة التمويل</h1>
-    <p class="lead">اكتب سعر الوحدة والمقدم والمدة، وتشوف القسط الشهري وإجمالي المدفوع وإجمالي الفايدة وجدول السداد كامل. وبعدها تقدر تحوّل نفس الخطة لطلب تمويل من غير ما تدخل الأرقام تاني.</p>
+    <p class="lead">اكتب سعر الوحدة والمقدم والمدة، وتشوف القسط الشهري وإجمالي المدفوع وإجمالي الفايدة وملخص الخطة. وبعدها تقدر تحوّل نفس الخطة لطلب تمويل من غير ما تدخل الأرقام تاني.</p>
   </div>
 </section>
 
@@ -105,19 +105,16 @@
 <section class="blk tight">
   <div class="wrap">
     <div class="sec-head">
-      <div><h2>جدول السداد كامل</h2><p>كل قسط: المبلغ، الجزء اللي بيروح للمبلغ الممول، الجزء اللي بيروح للفايدة، والرصيد بعد القسط.</p></div>
+      <div><h2>ملخص الخطة</h2><p>أرقام عامة عن الخطة بعد إدخال السعر والمقدم والمدة. التفاصيل الكاملة بتيجي في العرض الرسمي من تمويل.</p></div>
     </div>
-    <div class="scroll">
-      <table class="tbl">
-        <thead><tr><th>#</th><th class="num">القسط</th><th class="num">من المبلغ</th><th class="num">فايدة</th><th class="num">الرصيد</th></tr></thead>
-        <tbody id="sched-body"></tbody>
-      </table>
+    <div class="kpis sum4">
+      <div class="kpi"><b id="s-count">—</b><span>عدد الأقساط</span></div>
+      <div class="kpi"><b id="s-monthly">—</b><span>القسط الشهري</span></div>
+      <div class="kpi"><b id="s-yearly">—</b><span>الإجمالي السنوي</span></div>
+      <div class="kpi"><b id="s-term">—</b><span>مدة التمويل</span></div>
     </div>
-    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-      <button class="btn ghost sm" id="sched-more" type="button">اعرض الجدول كامل</button>
-      <span class="tag prop">أرقام تجريبية</span>
-    </div>
-      </div>
+    <div style="margin-top:12px"><span class="tag prop">أرقام تجريبية</span></div>
+  </div>
 </section>
 
 <section class="blk tight" style="background:#F7F5F1">
@@ -152,8 +149,8 @@
     <div class="fbot"><span>© 2026 — نسخة مراجعة داخلية</span><span>بيانات تجريبية · لا تُستخدم لأي غرض رسمي</span></div>
   </div>
 </footer>
-<script src="assets/preview.js?v=43"></script>
-<script src="assets/logobar.js?v=43"></script>
-<script src="assets/nav.js?v=43"></script>
+<script src="assets/preview.js?v=44"></script>
+<script src="assets/logobar.js?v=44"></script>
+<script src="assets/nav.js?v=44"></script>
 </body>
 </html>

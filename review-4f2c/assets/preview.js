@@ -117,9 +117,10 @@
       cDp = document.getElementById("c-dp"),
       cYears = document.getElementById("c-years"),
       cRate = document.getElementById("c-rate"),
-      tbody = document.getElementById("sched-body"),
-      moreBtn = document.getElementById("sched-more"),
-      full = false;
+      sCount = document.getElementById("s-count"),
+      sMonthly = document.getElementById("s-monthly"),
+      sYearly = document.getElementById("s-yearly"),
+      sTerm = document.getElementById("s-term");
 
     var qs = new URLSearchParams(location.search);
     if (qs.get("price")) cPrice.value = fmt(parseFloat(qs.get("price")));
@@ -138,20 +139,14 @@
       document.getElementById("r-total").textContent = fmt(res.total) + " ج.م";
       document.getElementById("r-interest").textContent = fmt(res.interest) + " ج.م";
       document.getElementById("r-months").textContent = res.n;
-      var rows = schedule(res.loan, res.n, rt);
-      var show = full ? rows.length : Math.min(12, rows.length);
-      var html = "";
-      for (var i = 0; i < show; i++) {
-        var r = rows[i];
-        html += "<tr><td>" + r.i + "</td><td class='num'>" + fmt(r.m) + "</td><td class='num'>" + fmt(r.pr) + "</td><td class='num'>" + fmt(r.int) + "</td><td class='num'>" + fmt(r.bal) + "</td></tr>";
-      }
-      tbody.innerHTML = html;
-      moreBtn.textContent = full ? "اعرض أول 12 قسط" : "اعرض الجدول كامل (" + rows.length + " قسط)";
+      if (sCount) sCount.textContent = res.n + " قسط";
+      if (sMonthly) sMonthly.textContent = fmt(res.m) + " ج.م";
+      if (sYearly) sYearly.textContent = fmt(res.m * 12) + " ج.م";
+      if (sTerm) sTerm.textContent = y + " سنة";
       var link = document.getElementById("calc-cta");
       link.setAttribute("href", "apply.html?price=" + Math.round(p) + "&dp=" + d + "&years=" + y + "&monthly=" + Math.round(res.m) + "&loan=" + Math.round(res.loan));
       document.getElementById("calc-note").textContent = "الخطة دي محفوظة في الطلب اللي هتقدمه: نفس السعر ونفس المقدم ونفس المدة.";
     }
-    moreBtn.addEventListener("click", function () { full = !full; render(); });
     [cPrice, cDp, cYears, cRate].forEach(function (i) {
       i.addEventListener("input", render);
       i.addEventListener("change", render);
