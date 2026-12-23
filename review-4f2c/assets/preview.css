@@ -153,3 +153,5 @@
 nav.main{gap:15px}
 nav.main a{font-size:14px}
 @media(max-width:1180px){nav.main{gap:11px}nav.main a{font-size:13px}}
+
+.pcard>.tag{align-self:flex-start}
