@@ -471,3 +471,8 @@ nav.main a{font-size:14px}
 .ab-team [data-rv]:nth-child(4){transition-delay:.24s}
 @media(max-width:900px){.ab-herogrid{grid-template-columns:1fr}.ab-illowrap{order:-1;max-width:320px}}
 @media(prefers-reduced-motion:reduce){[data-rv]{opacity:1;transform:none;transition:none}.ab-illo{animation:none}}
+
+/* product illustrations: never collapse */
+.fact .ph{align-self:stretch}
+.fact .ph img{width:100%;height:auto;max-height:340px;object-fit:contain;display:block}
+@media(max-width:860px){.fact .ph img{max-height:230px}}
