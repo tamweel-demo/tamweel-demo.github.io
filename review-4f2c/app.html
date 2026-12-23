@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تمويل — تطبيقي (نسخة مراجعة)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#324FE3">
+<!-- Prototype lock: no network request can leave this page. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'">
+<style>
+:root{
+  --ink:#0F1B33; --ink2:#5C667A; --ink3:#8B93A3;
+  --brand:#324FE3; --brand-dk:#2740C4; --soft:#EDF1FD;
+  --teal:#0E8F8A; --sand:#F7F5F1; --line:#E6E2DB; --white:#fff;
+  --ok:#1D6B45; --okbg:#F1F8F4; --warn:#8A5A00; --warnbg:#FFF7E0;
+  --bad:#9C3A26; --badbg:#FDF1EE;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#0F1B33;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;
+  font-size:15px;line-height:1.7;
+  display:flex;justify-content:center;min-height:100vh;
+}
+.phone{width:100%;max-width:430px;background:#F2F4F8;min-height:100vh;display:flex;flex-direction:column;position:relative}
+@media(min-width:520px){ .phone{margin:18px 0;min-height:auto;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -30px #000} }
+a{color:var(--brand);text-decoration:none}
+h1,h2,h3,h4{margin:0;line-height:1.4;font-weight:800;letter-spacing:-.2px}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+button{font-family:inherit}
+
+/* top */
+.topbar{background:var(--brand);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.topbar .t{font-weight:800;font-size:15.5px}
+.topbar .s{font-size:11px;opacity:.85}
+.topbar .back{background:rgba(255,255,255,.16);border:0;color:#fff;width:30px;height:30px;border-radius:9px;font-size:15px;cursor:pointer}
+.protostrip{background:#1B1400;color:#FFE9A8;font-size:10.5px;text-align:center;padding:5px 10px;line-height:1.5}
+
+/* layout */
+.view{padding:14px 14px 84px;display:grid;gap:12px;flex:1}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.card h3{font-size:14.5px}
+.muted{color:var(--ink2);font-size:12.5px}
+.tiny{font-size:11px;color:var(--ink3)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.stack{display:grid;gap:10px}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;border-radius:99px;padding:2px 9px;border:1px solid var(--line);background:#fff;color:var(--ink2)}
+.pill.ok{background:var(--okbg);border-color:#CBE4D6;color:var(--ok)}
+.pill.warn{background:var(--warnbg);border-color:#F2E3B0;color:var(--warn)}
+.pill.bad{background:var(--badbg);border-color:#F2D4CC;color:var(--bad)}
+.pill.info{background:var(--soft);border-color:#D5DEFB;color:var(--brand-dk)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--brand);color:#fff;border:1px solid var(--brand);padding:11px 16px;border-radius:12px;font-weight:700;font-size:13.5px;cursor:pointer;width:100%}
+.btn:active{background:var(--brand-dk)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:8px 12px;font-size:12.5px;width:auto}
+.btn.dark{background:var(--ink);border-color:var(--ink)}
+.split{display:flex;gap:8px}
+.split>*{flex:1}
+
+/* bottom nav */
+.tabs{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px 8px;z-index:10}
+.tabs a{display:grid;justify-items:center;gap:2px;font-size:10.5px;color:var(--ink3);font-weight:700;padding:4px 0;border-radius:10px}
+.tabs a .ic{font-size:17px;line-height:1}
+.tabs a[aria-current="page"]{color:var(--brand);background:var(--soft)}
+
+/* hero card */
+.hero-card{background:linear-gradient(160deg,#324FE3,#2740C4);color:#fff;border-radius:18px;padding:16px;display:grid;gap:6px}
+.hero-card .lab{font-size:11.5px;opacity:.85}
+.hero-card .big{font-size:29px;font-weight:800;line-height:1.2}
+.hero-card .big small{font-size:13px;font-weight:600;opacity:.85}
+.hero-card .meta{display:flex;justify-content:space-between;font-size:11.5px;opacity:.9;border-top:1px solid rgba(255,255,255,.2);padding-top:8px;margin-top:4px}
+
+/* timeline */
+.tl{position:relative;padding-inline-start:24px}
+.tl:before{content:"";position:absolute;inset-block:8px;inset-inline-start:6px;width:2px;background:#E3E7F2}
+.tl .it{position:relative;padding-bottom:14px}
+.tl .it:last-child{padding-bottom:0}
+.tl .it:before{content:"";position:absolute;inset-inline-start:-23px;top:5px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #C9D5F7}
+.tl .it.done:before{background:var(--teal);border-color:var(--teal)}
+.tl .it.now:before{background:var(--brand);border-color:var(--brand);box-shadow:0 0 0 4px var(--soft)}
+.tl h4{font-size:13.5px;margin-bottom:1px}
+.tl p{font-size:12px;color:var(--ink2)}
+
+/* installment rows */
+.inst{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #F0EDE7;width:100%;background:none;border-inline:0;border-top:0;text-align:start;cursor:pointer}
+.inst:last-child{border-bottom:0}
+.inst .l{display:grid;gap:2px}
+.inst .m{font-weight:800;font-size:13.5px}
+.inst .d{font-size:11px;color:var(--ink3)}
+.inst .amt{font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums}
+
+/* tables */
+table.t{width:100%;border-collapse:collapse;font-size:12px}
+table.t th,table.t td{padding:7px 6px;text-align:start;border-bottom:1px solid #F0EDE7}
+table.t th{background:var(--sand);font-size:10.5px;color:var(--ink2)}
+table.t td.n,table.t th.n{text-align:end;font-variant-numeric:tabular-nums}
+
+/* forms */
+label.f{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin:0 0 5px}
+input.f,select.f{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:11px;font-family:inherit;font-size:14px;background:#fff;color:var(--ink)}
+input.f:focus,select.f:focus{outline:2px solid #C7D4FB;border-color:var(--brand)}
+.seg{display:flex;background:var(--sand);border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;padding:8px 6px;border-radius:9px;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px -4px rgba(15,27,51,.4)}
+.note{background:var(--sand);border:1px solid var(--line);border-inline-start:3px solid var(--brand);border-radius:0 10px 10px 0;padding:10px 12px;font-size:11.5px;color:var(--ink2);line-height:1.75}
+.note.warn{background:var(--warnbg);border-color:#F2E3B0;border-inline-start-color:#C79A16}
+.note.bad{background:var(--badbg);border-color:#F2D4CC;border-inline-start-color:#B4492F}
+.rec{display:flex;gap:10px;align-items:center;background:var(--sand);border:1px dashed #D9D4CB;border-radius:10px;padding:10px;font-size:11.5px;color:var(--ink2)}
+.rec .thumb{width:38px;height:48px;background:#fff;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;font-size:16px}
+.okbox{background:var(--okbg);border:1px solid #CBE4D6;border-radius:14px;padding:14px;text-align:center}
+.okbox h3{color:var(--ok);font-size:15px}
+.okbox p{font-size:12px;color:#3C5C4B;margin-top:4px}
+.hide{display:none!important}
+.login{display:grid;gap:12px;padding:26px 18px}
+.login .brandmark{font-size:26px;font-weight:800;color:var(--brand);text-align:center}
+.login .tag2{text-align:center;font-size:12.5px;color:var(--ink2);margin-top:-6px}
+@media print{ .tabs,.topbar,.protostrip,.btn{display:none!important} .view{padding:0} body{background:#fff} .phone{max-width:none} }
+</style>
+</head>
+<body>
+<div class="phone" id="app">
+  <div class="protostrip">نسخة تجريبية · بيانات وهمية · الدفع محاكاة · مفيش أي بيانات بتطلع من الصفحة</div>
+  <div class="topbar">
+    <button class="back hide" id="back" aria-label="رجوع">‹</button>
+    <div>
+      <div class="t" id="title">تمويل</div>
+      <div class="s" id="sub">تطبيق العميل — نسخة مراجعة</div>
+    </div>
+  </div>
+  <main class="view" id="view"></main>
+  <nav class="tabs" id="tabs">
+    <a href="#/home" data-tab="home"><span class="ic">⌂</span>الرئيسية</a>
+    <a href="#/journey" data-tab="journey"><span class="ic">☰</span>رحلتي</a>
+    <a href="#/installments" data-tab="installments"><span class="ic">▤</span>أقساطي</a>
+    <a href="#/account" data-tab="account"><span class="ic">☺</span>حسابي</a>
+  </nav>
+</div>
+<script>
+/* ============ sample data (all fake) ============ */
+var D = {
+  customer: "أحمد سامي",
+  contract: "TW-2026-0912",
+  unit: "شقة 145 م — الشيخ زايد",
+  developer: "بالم هيلز",
+  price: 3600000,
+  dpPct: 20,
+  years: 12,
+  rate: 21,
+  startMonth: 9, // أول قسط سبتمبر 2026
+  requestRef: null
+};
+
+function pay(price, dpPct, years, ratePct){
+  var loan = price*(1-dpPct/100), n = Math.round(years*12), r = ratePct/100/12;
+  var m = r===0? loan/n : (loan*r)/(1-Math.pow(1+r,-n));
+  return {loan:loan, n:n, m:m, total:m*n, interest:m*n-loan, dp:price*dpPct/100};
+}
+D.plan = pay(D.price, D.dpPct, D.years, D.rate);
+
+function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+function monthName(i){ var mn=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]; return mn[i%12]; }
+function monthLabel(k){ // k = 0 is first installment
+  var m = (D.startMonth - 1 + k) % 12, y = 2026 + Math.floor((D.startMonth - 1 + k)/12);
+  return monthName(m) + " " + y;
+}
+
+/* installment history: methods, dates, cheque/transfer numbers, receipts */
+var HISTORY = [
+  {k:0, status:"paid", method:"نقدي", paidOn:"5 سبتمبر 2026", ref:"إيصال 1042", note:"تم السداد في فرع جاردن سيتي", receipt:true},
+  {k:1, status:"paid", method:"تحويل بنكي", paidOn:"3 أكتوبر 2026", ref:"تحويل 88712045", note:"تحويل من بنك مصر — الفرع الرئيسي", receipt:true},
+  {k:2, status:"paid", method:"شيك", paidOn:"4 نوفمبر 2026", ref:"شيك 001245", note:"اتحصل في 6 نوفمبر", receipt:true},
+  {k:3, status:"due", method:"شيك", due:"5 ديسمبر 2026", ref:"شيك 001246", note:"مودع — بيتم التحصيل في تاريخ الاستحقاق"},
+  {k:4, status:"bounced", method:"شيك", due:"5 يناير 2027", ref:"شيك 001247", note:"مرتجع — رصيد غير كافي"},
+  {k:5, status:"upcoming", method:"—", due:"5 فبراير 2027", ref:"—", note:"لم يتم إيداع شيك لسه"}
+];
+</script>
+<script>
+/* ============ router ============ */
+var view = document.getElementById("view");
+var titleEl = document.getElementById("title");
+var subEl = document.getElementById("sub");
+var backBtn = document.getElementById("back");
+
+var S = { logged: false };
+
+function go(hash){ location.hash = hash; }
+
+function render(){
+  var h = (location.hash || "#/home").replace(/^#/, "");
+  var parts = h.split("?")[0].split("/").filter(Boolean);
+  var route = parts[0] || "home";
+  var arg = parts[1];
+
+  if(!S.logged && route !== "login"){ route = "login"; }
+
+  var map = {
+    login: {t:"تمويل", s:"تطبيق العميل — نسخة مراجعة", tab:""},
+    home: {t:"أهلاً " + D.customer.split(" ")[0], s:"عقد " + D.contract, tab:"home"},
+    journey: {t:"رحلتي", s:"الطلب والتعاقد والصرف", tab:"journey"},
+    installments: {t:"أقساطي", s:"سجل السداد وخطة الدفع", tab:"installments"},
+    inst: {t:"تفاصيل القسط", s:"طريقة السداد والإيصال", tab:"installments"},
+    cheques: {t:"الشيكات", s:"حالة كل شيك وإشعاراته", tab:"installments"},
+    pay: {t:"ادفع قسطك", s:"محاكاة — مفيش دفع حقيقي", tab:"installments"},
+    statement: {t:"كشف الحساب", s:"جاهز للطباعة أو التحميل", tab:"installments"},
+    closure: {t:"الإقفال والاستلام", s:"مرحلتين منفصلتين", tab:"journey"},
+    account: {t:"حسابي", s:"بيانات تجريبية", tab:"account"}
+  };
+  var m = map[route] || map.home;
+  titleEl.textContent = m.t;
+  subEl.textContent = m.s;
+  var rootScreens = ["home","journey","installments","account","login"];
+  backBtn.classList.toggle("hide", rootScreens.indexOf(route) > -1);
+  document.querySelectorAll("#tabs a").forEach(function(a){
+    if(a.getAttribute("data-tab") === m.tab) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+  });
+  document.getElementById("tabs").style.display = route === "login" ? "none" : "";
+
+  var fn = {login:scrLogin, home:scrHome, journey:scrJourney, installments:scrInst, inst:function(){scrInstDetail(arg);},
+            cheques:scrCheques, pay:scrPay, statement:scrStatement, closure:scrClosure, account:scrAccount}[route] || scrHome;
+  view.innerHTML = "";
+  fn();
+  window.scrollTo(0,0);
+}
+
+backBtn.addEventListener("click", function(){ history.back(); });
+window.addEventListener("hashchange", render);
+
+/* ============ login ============ */
+function scrLogin(){
+  view.innerHTML = '<div class="login">'+
+    '<div class="brandmark">تمويل</div>'+
+    '<div class="tag2">تطبيق العميل — نسخة مراجعة</div>'+
+    '<div class="card stack" style="margin-top:6px">'+
+      '<div><label class="f" for="ph">رقم الموبايل</label><input class="f" id="ph" inputmode="tel" value="01000000000"></div>'+
+      '<div><label class="f" for="code">كود الدخول</label><input class="f" id="code" inputmode="numeric" value="123456"></div>'+
+      '<button class="btn" id="doLogin">دخول</button>'+
+      '<p class="tiny" style="text-align:center">كود تجريبي: 123456 · أي رقم موبايل يصلح</p>'+
+    '</div>'+
+    '<div class="note">الشاشة دي بتوضح الشكل بس. في النسخة الحقيقية الدخول برقم الموبايل وكود لمرة واحدة، وبيانات العميل بتيجي من نظام تمويل.</div>'+
+    '<div class="note warn">الدفع في التطبيق <b>محاكاة</b>، ومفيش أي بيانات أو مدفوعات بتتبعت من الصفحة دي.</div>'+
+    '<a href="index.html" class="tiny" style="text-align:center;display:block;margin-top:6px">رجوع لموقع المراجعة</a>'+
+  '</div>';
+  document.getElementById("doLogin").addEventListener("click", function(){
+    S.logged = true;
+    if(!location.hash || location.hash === "#/home" || location.hash === "#/login"){ render(); }
+    else { go("#/home"); }
+  });
+}
+
+/* ============ home ============ */
+function scrHome(){
+  var next = HISTORY[3];
+  var bounced = HISTORY.filter(function(x){ return x.status==="bounced"; }).length;
+  var stored = null;
+  try{ stored = JSON.parse(localStorage.getItem("tw-preview-v1")||"null"); }catch(e){}
+  var fromSite = stored ? '<div class="card" style="border-color:#CBE4D6;background:var(--okbg)">'+
+      '<div class="row"><h3 style="color:var(--ok)">وصل من الموقع</h3><span class="pill ok">بدون إعادة إدخال</span></div>'+
+      '<p class="muted" style="color:#3C5C4B;margin-top:4px">طلبك <b>'+stored.ref+'</b> وصل بنفس أرقام الخطة: '+fmt(stored.price)+' ج.م، مقدم '+stored.dp+'%، '+stored.years+' سنة.</p>'+
+      '<div class="split" style="margin-top:10px"><a class="btn sm" href="#/journey">تابع الطلب</a><a class="btn ghost sm" href="index.html">رجوع للموقع</a></div>'+
+    '</div>' : '';
+
+  view.innerHTML = fromSite +
+    '<div class="hero-card">'+
+      '<div class="lab">القسط القادم</div>'+
+      '<div class="big">'+fmt(D.plan.m)+' <small>ج.م</small></div>'+
+      '<div class="meta"><span>'+next.due+'</span><span>شيك مودع</span></div>'+
+    '</div>'+
+    (bounced ? '<div class="note bad"><b>شيك مرتجع:</b> قسط '+monthLabel(4)+' رجع من البنك. فيه إشعار في «الشيكات»، وتقدر تطلب استبدال.</div>' : '')+
+    '<div class="card stack">'+
+      '<div class="row"><h3>حالتك دلوقتي</h3><a class="pill info" href="#/journey">التفاصيل</a></div>'+
+      '<div class="tl">'+
+        '<div class="it done"><h4>الطلب اتقبل والتعاقد خلص</h4><p>عقد '+D.contract+'</p></div>'+
+        '<div class="it done"><h4>الصرف تم</h4><p>تحويل للمطور '+D.developer+'</p></div>'+
+        '<div class="it now"><h4>مرحلة الأقساط</h4><p>3 أقساط مدفوعة من '+D.plan.n+'</p></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="card stack">'+
+      '<h3>محتاج تعمل إيه؟</h3>'+
+      '<div class="row"><span class="muted">قسط '+monthLabel(3)+'</span><span class="pill warn">مستحق 5 ديسمبر 2026</span></div>'+
+      '<div class="row"><span class="muted">شيك '+HISTORY[4].ref+'</span><span class="pill bad">مرتجع</span></div>'+
+      '<div class="split"><a class="btn sm" href="#/pay">ادفع القسط</a><a class="btn ghost sm" href="#/cheques">الشيكات</a></div>'+
+    '</div>'+
+    '<div class="card stack">'+
+      '<h3>تذكيراتك</h3>'+
+      '<div class="row"><span class="muted">قبل القسط بأسبوع</span><span class="pill ok">مفعّل</span></div>'+
+      '<div class="row"><span class="muted">قبل إيداع الشيك بيومين</span><span class="pill ok">مفعّل</span></div>'+
+      '<div class="row"><span class="muted">بعد التحصيل أو الارتداد</span><span class="pill ok">مفعّل</span></div>'+
+      '<p class="tiny">قنوات التذكير بتتظبط من «حسابي». القنوات والمواعيد محتاجة موافقة تمويل على الصياغة.</p>'+
+    '</div>'+
+    '<div class="note warn"><b>ملاحظة النسخة:</b> كل الأرقام والتواريخ تجريبية، والمدد والرسوم بتحتاج تأكيد من تمويل قبل أي وعد للعميل.</div>';
+}
+
+/* ============ journey ============ */
+function scrJourney(){
+  var stored = null;
+  try{ stored = JSON.parse(localStorage.getItem("tw-preview-v1")||"null"); }catch(e){}
+  view.innerHTML =
+    (stored ? '<div class="card"><div class="row"><h3>طلبك من الموقع</h3><span class="pill ok">'+stored.ref+'</span></div>'+
+      '<p class="muted" style="margin-top:4px">'+fmt(stored.price)+' ج.م · مقدم '+stored.dp+'% · '+stored.years+' سنة · قسط '+fmt(stored.monthly)+' ج.م</p>'+
+      '<p class="tiny" style="margin-top:4px">نفس الأرقام، من غير إعادة إدخال.</p></div>' : '')+
+
+    '<div class="card stack">'+
+      '<h3>طلبك وصل فين</h3>'+
+      '<div class="tl">'+
+        '<div class="it done"><h4>المستندات اتقبلت</h4><p>5 من 5 · آخر تحديث 12 سبتمبر</p></div>'+
+        '<div class="it done"><h4>موافقة مبدئية</h4><p>'+fmt(D.plan.loan)+' ج.م على '+D.years+' سنة</p></div>'+
+        '<div class="it done"><h4>تقييم عقاري</h4><p>اتم في 18 سبتمبر</p></div>'+
+        '<div class="it done"><h4>التعاقد</h4><p>عقد '+D.contract+'</p></div>'+
+        '<div class="it done"><h4>الصرف</h4><p>تحويل للمطور في 25 سبتمبر</p></div>'+
+        '<div class="it now"><h4>مرحلة الأقساط</h4><p>بدأت من سبتمبر 2026</p></div>'+
+      '</div>'+
+      '<p class="tiny">التواريخ دي تجريبية. المدد الحقيقية لكل خطوة محتاجة تأكيد من تمويل.</p>'+
+    '</div>'+
+
+    '<div class="card stack">'+
+      '<div class="row"><h3>خط التعاقد والصرف</h3><span class="pill">قبل التوقيع</span></div>'+
+      '<div class="tl">'+
+        '<div class="it done"><h4>عرض السعر من المطور</h4><p>بيتأكد السعر والمساحة وميعاد التسليم</p></div>'+
+        '<div class="it done"><h4>تقييم الوحدة</h4><p>تقييم عقاري مستقل — 3,000 ج.م</p></div>'+
+        '<div class="it done"><h4>الموافقة النهائية</h4><p>بعد التقييم والمستندات</p></div>'+
+        '<div class="it done"><h4>التعاقد والتوقيع</h4><p>كل الرسوم مكتوبة قبل التوقيع</p></div>'+
+        '<div class="it done"><h4>إصدار الشيكات</h4><p>شيكات بقيمة الأقساط</p></div>'+
+        '<div class="it done"><h4>الصرف للمطور</h4><p>تحويل مباشر للمطور</p></div>'+
+      '</div>'+
+    '</div>'+
+
+    '<div class="card stack">'+
+      '<h3>الرسوم قبل التوقيع</h3>'+
+      '<table class="t"><thead><tr><th>البند</th><th class="n">المبلغ</th></tr></thead><tbody>'+
+        '<tr><td>رسوم إدارية (1%)</td><td class="n">'+fmt(D.plan.loan*0.01)+' ج.م</td></tr>'+
+        '<tr><td>تقييم عقاري</td><td class="n">3,000 ج.م</td></tr>'+
+        '<tr><td>تسجيل وشهر عقاري</td><td class="n">حسب قيمة الوحدة</td></tr>'+
+        '<tr><td>الدفعة المقدمة</td><td class="n">'+fmt(D.plan.dp)+' ج.م</td></tr>'+
+      '</tbody></table>'+
+      '<p class="tiny">الرسوم دي أمثلة للعرض. جدول الرسوم الرسمي بيتأكد من تمويل.</p>'+
+    '</div>'+
+
+    '<div class="card stack">'+
+      '<div class="row"><h3>الإقفال والاستلام</h3><span class="pill info">مرحلتين</span></div>'+
+      '<p class="muted">الإقفال المالي واستلام الوحدة مش بالضرورة ورا بعض. كل واحدة ليها خطواتها وميعادها.</p>'+
+      '<a class="btn ghost sm" href="#/closure">افتح تفاصيل الإقفال والاستلام</a>'+
+    '</div>';
+}
+</script>
+<script>
+/* ============ installments ============ */
+var PAID_EXTRA = {}; // simulated payments in this session
+
+function statusPill(st){
+  if(st==="paid") return '<span class="pill ok">مدفوع</span>';
+  if(st==="due") return '<span class="pill warn">مستحق</span>';
+  if(st==="bounced") return '<span class="pill bad">مرتجع</span>';
+  return '<span class="pill">قادم</span>';
+}
+
+function scrInst(){
+  var paid = HISTORY.filter(function(x){return x.status==="paid";}).length;
+  var paidPct = Math.round(paid / D.plan.n * 100);
+  var rows = HISTORY.map(function(h){
+    return '<button class="inst" data-k="'+h.k+'">'+
+      '<span class="l"><span class="m">'+monthLabel(h.k)+'</span><span class="d">'+(h.status==="paid"? h.method+" · "+h.paidOn : (h.due||""))+'</span></span>'+
+      '<span style="display:grid;justify-items:end;gap:3px"><span class="amt">'+fmt(D.plan.m)+'</span>'+statusPill(h.status)+'</span>'+
+    '</button>';
+  }).join("");
+
+  view.innerHTML =
+    '<div class="card">'+
+      '<div class="row"><h3>خطة السداد</h3><span class="pill info">'+D.years+' سنة</span></div>'+
+      '<div class="row" style="margin-top:8px"><span class="muted">مدفوع</span><b>'+paid+' من '+D.plan.n+' قسط</b></div>'+
+      '<div style="height:7px;background:#EFECE6;border-radius:99px;overflow:hidden;margin:8px 0"><div style="height:100%;width:'+paidPct+'%;background:#0E8F8A"></div></div>'+
+      '<div class="split" style="margin-top:6px"><div><div class="tiny">إجمالي المدفوع</div><b>'+fmt(D.plan.m*paid)+' ج.م</b></div><div style="text-align:end"><div class="tiny">الباقي</div><b>'+fmt(D.plan.m*(D.plan.n-paid))+' ج.م</b></div></div>'+
+    '</div>'+
+    '<div class="split"><a class="btn sm" href="#/pay">ادفع القسط القادم</a><a class="btn ghost sm" href="#/statement">كشف حساب</a></div>'+
+    '<div class="card"><h3 style="margin-bottom:6px">سجل السداد</h3>'+rows+
+      '<p class="tiny" style="margin-top:8px">اضغط على أي قسط تشوف طريقة السداد ورقم الشيك أو التحويل والإيصال.</p>'+
+    '</div>'+
+    '<div class="card stack"><h3>التذكيرات</h3>'+
+      '<div class="row"><span class="muted">قبل الاستحقاق</span><b>7 و3 ويوم</b></div>'+
+      '<div class="row"><span class="muted">قبل إيداع الشيك</span><b>يومين</b></div>'+
+      '<div class="row"><span class="muted">بعد السداد أو الارتداد</span><b>فورًا</b></div>'+
+      '<p class="tiny">المواعيد والقنوات أمثلة، ومحتاجة موافقة تمويل على الصياغة.</p>'+
+    '</div>'+
+    '<div class="note warn">الأرقام والتواريخ تجريبية. ربط التطبيق بنظام التحصيل هو اللي بيخلي حالة الشيك والسداد حقيقية.</div>';
+
+  view.querySelectorAll(".inst").forEach(function(b){
+    b.addEventListener("click", function(){ go("#/inst/"+b.getAttribute("data-k")); });
+  });
+}
+
+function scrInstDetail(k){
+  var h = HISTORY[+k] || HISTORY[0];
+  var paid = h.status === "paid";
+  view.innerHTML =
+    '<div class="card stack">'+
+      '<div class="row"><div><div class="tiny">القسط</div><h3>'+monthLabel(h.k)+'</h3></div>'+statusPill(h.status)+'</div>'+
+      '<div class="row"><span class="muted">المبلغ</span><b>'+fmt(D.plan.m)+' ج.م</b></div>'+
+      '<div class="row"><span class="muted">تاريخ الاستحقاق</span><b>'+(h.due||("5 "+monthLabel(h.k)))+'</b></div>'+
+      (paid?'<div class="row"><span class="muted">تاريخ السداد</span><b>'+h.paidOn+'</b></div>':'')+
+      '<div class="row"><span class="muted">طريقة السداد</span><b>'+h.method+'</b></div>'+
+      '<div class="row"><span class="muted">'+(h.method==="شيك"?"رقم الشيك":"المرجع")+'</span><b>'+h.ref+'</b></div>'+
+      '<p class="tiny">'+h.note+'</p>'+
+    '</div>'+
+    (paid ? '<div class="card stack"><h3>الإيصال</h3><div class="rec"><div class="thumb">🧾</div><div><b>إيصال '+h.ref+'</b><br><span class="tiny">موقّع ومختوم · '+h.paidOn+'</span></div></div>'+
+      '<p class="tiny">في النسخة الحقيقية الإيصال بيتولّد من نظام التحصيل وبيتحفظ في التطبيق. ده نموذج للشكل بس.</p></div>' : '')+
+    '<div class="card stack"><h3>سجل القسط</h3><div class="tl">'+
+      '<div class="it done"><h4>إشعار قبل الاستحقاق</h4><p>اترسل SMS وواتساب</p></div>'+
+      (h.method==="شيك" ? '<div class="it done"><h4>إيداع الشيك '+h.ref+'</h4><p>إشعار قبل الإيداع بيومين</p></div>' : '')+
+      (paid ? '<div class="it done"><h4>تم السداد</h4><p>'+h.paidOn+' · '+h.method+'</p></div>' :
+        h.status==="bounced" ? '<div class="it"><h4>الشيك رجع</h4><p>إشعار فوري + خطوات الاستبدال</p></div>' :
+        '<div class="it now"><h4>مستحق</h4><p>لسه محتاج سداد</p></div>')+
+    '</div></div>'+
+    '<div class="split">'+
+      (!paid ? '<a class="btn sm" href="#/pay">ادفع القسط ده</a>' : '')+
+      '<a class="btn ghost sm" href="#/installments">رجوع للسجل</a>'+
+    '</div>'+
+    (h.status==="bounced" ? '<div class="note bad"><b>الشيك رجع:</b> تقدر تطلب استبدال أو تدفع تحويل/نقدي. الاستبدال في النسخة دي <b>مقترح</b> ومحتاج ضوابط مع تمويل.</div>' : '');
+}
+
+/* ============ cheques ============ */
+function scrCheques(){
+  var CH = [
+    {ref:"001245", month:2, st:"محصل", cls:"ok", note:"اتحصل في 6 نوفمبر 2026"},
+    {ref:"001246", month:3, st:"مودع", cls:"info", note:"بيتم التحصيل 5 ديسمبر 2026"},
+    {ref:"001247", month:4, st:"مرتجع", cls:"bad", note:"رجع من البنك — رصيد غير كافي"},
+    {ref:"001248", month:5, st:"مع تمويل", cls:"", note:"لسه محتفظ بيه — مش مودع"}
+  ];
+  view.innerHTML =
+    '<div class="card stack"><h3>حالة الشيكات</h3>'+
+      CH.map(function(c){
+        return '<div class="row" style="padding:9px 0;border-bottom:1px solid #F0EDE7">'+
+          '<div><b>شيك '+c.ref+'</b><div class="tiny">'+monthLabel(c.month)+' · '+c.note+'</div></div>'+
+          '<span class="pill '+c.cls+'">'+c.st+'</span></div>';
+      }).join("")+
+      '<p class="tiny">الحالات: مع تمويل → مودع → محصل / مرتجع.</p>'+
+    '</div>'+
+    '<div class="card stack"><h3>الإشعارات</h3><div class="tl">'+
+      '<div class="it done"><h4>إشعار قبل الإيداع</h4><p>شيك 001246 · قبل الإيداع بيومين</p></div>'+
+      '<div class="it done"><h4>تم التحصيل</h4><p>شيك 001245 · 6 نوفمبر 2026</p></div>'+
+      '<div class="it"><h4>الشيك رجع</h4><p>شيك 001247 · إشعار فوري + خطوات الاستبدال</p></div>'+
+    '</div></div>'+
+    '<div class="card stack"><h3>محتاج تعمل إيه؟</h3>'+
+      '<p class="muted">شيك 001247 رجع. تختار: استبدال بشيك جديد، أو سداد تحويل بنكي مع إرفاق الإثبات.</p>'+
+      '<div class="split"><button class="btn sm" id="reqSwap">اطلب استبدال</button><a class="btn ghost sm" href="#/pay">ادفع تحويل</a></div>'+
+      '<p class="tiny">طلب الاستبدال <b>مقترح</b>: الشكل موجود، لكن الضوابط (إيقاف الشيك، مين بيستلم، وإمتى بيتلغي) محتاجة اتفاق مع تمويل.</p>'+
+    '</div>'+
+    '<div class="note warn">حالة الشيك الحقيقية محتاجة مصدر بيانات من البنك أو فريق التحصيل. من غير الربط ده، الحالة بتتحدث يدوي.</div>';
+
+  var btn = document.getElementById("reqSwap");
+  if(btn) btn.addEventListener("click", function(){
+    btn.textContent = "الطلب اتسجل (تجريبي)";
+    btn.disabled = true;
+  });
+}
+
+/* ============ pay ============ */
+function scrPay(){
+  var amount = D.plan.m;
+  view.innerHTML =
+    '<div class="hero-card"><div class="lab">القسط المطلوب</div><div class="big">'+fmt(amount)+' <small>ج.م</small></div>'+
+      '<div class="meta"><span>'+monthLabel(3)+'</span><span>5 ديسمبر 2026</span></div></div>'+
+    '<div class="card stack"><h3>اختار طريقة الدفع</h3>'+
+      '<div class="seg" id="mseg"><button data-m="insta" aria-pressed="true">إنستاباي / تحويل</button><button data-m="card" aria-pressed="false">بطاقة</button><button data-m="link" aria-pressed="false">لينك دفع</button></div>'+
+      '<div id="mbody"></div>'+
+      '<button class="btn" id="doPay">ادفع '+fmt(amount)+' ج.م</button>'+
+      '<div class="note warn"><b>محاكاة:</b> مفيش دفع حقيقي ومفيش بيانات بطاقة بتتبعت. أرقام الاختبار بس: 4242 4242 4242 4242.</div>'+
+    '</div>'+
+    '<div class="card stack"><h3>قبل ما تدفع</h3>'+
+      '<p class="muted">في النسخة الحقيقية لازم نتفق مع تمويل على: إزاي بيتوقف تحصيل الشيك لو دفعت أونلاين، وإزاي بتتسوّى الدفعة مع الشيك المودع (حماية من الدفع المزدوج)، وإمتى بتتأكد الدفعة.</p>'+
+      '<p class="tiny">عشان كده الفكرة دي معروضة كـ«مسار مقترح بضوابط»، مش كوعد.</p>'+
+    '</div>';
+
+  var body = document.getElementById("mbody");
+  function paint(mode){
+    if(mode==="insta"){
+      body.innerHTML = '<div class="stack" style="margin:10px 0">'+
+        '<div><label class="f">رقم المحفظة أو الحساب اللي هتحوّل منه</label><input class="f" placeholder="01000000000"></div>'+
+        '<div><label class="f">إرفاق إثبات التحويل</label><div class="rec"><div class="thumb">📎</div><div><b>إثبات-تحويل.jpg</b><br><span class="tiny">محاكاة — مفيش ملف بيترفع</span></div></div></div>'+
+      '</div>';
+    } else if(mode==="card"){
+      body.innerHTML = '<div class="stack" style="margin:10px 0">'+
+        '<div><label class="f">رقم البطاقة (اختبار)</label><input class="f" value="4242 4242 4242 4242"></div>'+
+        '<div class="split"><div><label class="f">تاريخ الانتهاء</label><input class="f" value="12/29"></div><div><label class="f">CVV</label><input class="f" value="123"></div></div>'+
+      '</div>';
+    } else {
+      body.innerHTML = '<div style="margin:10px 0;text-align:center">'+
+        '<div style="width:120px;height:120px;margin:0 auto;background:repeating-conic-gradient(#0F1B33 0 25%,#fff 0 50%) 0 0/12px 12px;border:6px solid #fff;box-shadow:0 0 0 1px #E6E2DB"></div>'+
+        '<p class="tiny" style="margin-top:8px">QR تجريبي · لينك الدفع بيتولد لكل قسط</p></div>';
+    }
+  }
+  paint("insta");
+  document.querySelectorAll("#mseg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll("#mseg button").forEach(function(x){x.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true");
+      paint(b.getAttribute("data-m"));
+    });
+  });
+
+  document.getElementById("doPay").addEventListener("click", function(){
+    var ref = "PAY-" + Math.floor(100000 + Math.random()*899999);
+    view.innerHTML = '<div class="okbox"><h3>تم تسجيل الدفعة (محاكاة)</h3><p>رقم الإيصال <b>'+ref+'</b></p>'+
+      '<p style="margin-top:6px">'+fmt(amount)+' ج.م · '+monthLabel(3)+'</p></div>'+
+      '<div class="card stack"><h3>الخطوة اللي بعدها في النسخة الحقيقية</h3>'+
+        '<div class="tl"><div class="it done"><h4>الدفعة وصلت</h4><p>إشعار فوري</p></div>'+
+        '<div class="it now"><h4>تسوية مع الشيك</h4><p>إيقاف تحصيل الشيك المودع أو استبداله</p></div>'+
+        '<div class="it"><h4>تأكيد في كشف الحساب</h4><p>القسط بيتحول لمدفوع</p></div></div>'+
+        '<p class="tiny">الخطوات دي محتاجة اتفاق مع تمويل على التحصيل والتسوية.</p></div>'+
+      '<div class="split"><a class="btn sm" href="#/installments">رجوع للأقساط</a><a class="btn ghost sm" href="#/cheques">الشيكات</a></div>';
+  });
+}
+
+/* ============ statement ============ */
+function scrStatement(){
+  var rows = HISTORY.map(function(h){
+    return '<tr><td>'+monthLabel(h.k)+'</td><td>'+h.method+'</td><td>'+(h.paidOn||h.due||"")+'</td><td class="n">'+fmt(D.plan.m)+'</td><td>'+(h.status==="paid"?"مدفوع":h.status==="bounced"?"مرتجع":h.status==="due"?"مستحق":"قادم")+'</td></tr>';
+  }).join("");
+  view.innerHTML =
+    '<div class="card stack">'+
+      '<div class="row"><h3>كشف حساب</h3><span class="pill">'+D.contract+'</span></div>'+
+      '<p class="muted">'+D.customer+' · '+D.unit+'</p>'+
+      '<table class="t"><thead><tr><th>الشهر</th><th>الطريقة</th><th>التاريخ</th><th class="n">المبلغ</th><th>الحالة</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+      '<div class="row" style="margin-top:8px"><span class="muted">إجمالي المدفوع</span><b>'+fmt(D.plan.m*3)+' ج.م</b></div>'+
+      '<div class="row"><span class="muted">الباقي</span><b>'+fmt(D.plan.m*(D.plan.n-3))+' ج.م</b></div>'+
+      '<div class="row"><span class="muted">إجمالي العقد</span><b>'+fmt(D.plan.total)+' ج.م</b></div>'+
+    '</div>'+
+    '<div class="split"><button class="btn sm" id="pr">اطبع / نزّل PDF</button><a class="btn ghost sm" href="#/installments">رجوع</a></div>'+
+    '<div class="note">كشف الحساب في النسخة الحقيقية بيتولّد من نظام التحصيل، وبيتبعت إيميل كمان. الرقابة المالية بتطلب كشوف مكتوبة — التأكد من انطباقها على تمويل مسؤولية تمويل.</div>';
+  document.getElementById("pr").addEventListener("click", function(){ window.print(); });
+}
+
+/* ============ closure ============ */
+function scrClosure(){
+  view.innerHTML =
+    '<div class="note warn">الإقفال المالي واستلام الوحدة <b>مرحلتين منفصلتين</b>. الترتيب والتوقيت بيتأكدوا من تمويل، ومش شرط إن الاستلام يستنى آخر قسط.</div>'+
+    '<div class="card stack">'+
+      '<div class="row"><h3>أ) إقفال التمويل</h3><span class="pill info">عند آخر قسط أو السداد المعجل</span></div>'+
+      '<div class="tl">'+
+        '<div class="it"><h4>مخالصة نهائية</h4><p>PDF موقّع ومختوم</p></div>'+
+        '<div class="it"><h4>شهادة سداد</h4><p>بتثبت إن مفيش مستحق عليك</p></div>'+
+        '<div class="it"><h4>استرداد الشيكات المتبقية</h4><p>حالة كل شيك: اتحصل / اترجع / اتلغى</p></div>'+
+      '</div>'+
+      '<p class="tiny">المواعيد تجريبية. قاعدة حساب السداد المعجل ومصاريفه محتاجة سياسة معتمدة من تمويل.</p>'+
+    '</div>'+
+    '<div class="card stack">'+
+      '<div class="row"><h3>ب) استلام الوحدة والتسجيل</h3><span class="pill">مرحلة منفصلة</span></div>'+
+      '<div class="tl">'+
+        '<div class="it"><h4>تسليم الوحدة من المطور</h4><p>معاينة ومحضر استلام</p></div>'+
+        '<div class="it"><h4>نقل الملكية</h4><p>مستندات الشهر العقاري</p></div>'+
+        '<div class="it"><h4>التسجيل العقاري</h4><p>رقم التسجيل ونسخة العقد</p></div>'+
+      '</div>'+
+      '<p class="tiny">ترتيب الخطوات وميعادها بيتأكدوا من تمويل والمطور.</p>'+
+    '</div>'+
+    '<div class="card stack"><h3>حالتك دلوقتي</h3>'+
+      '<div class="row"><span class="muted">أقساط متبقية</span><b>'+(D.plan.n-3)+'</b></div>'+
+      '<div class="row"><span class="muted">الوحدة</span><b>اتسلمت؟</b></div>'+
+      '<p class="tiny">في النسخة دي الوحدة متسلمة، والتمويل لسه شغال — وده بالظبط الفرق اللي كان مش واضح للعميل.</p>'+
+    '</div>';
+}
+
+/* ============ account ============ */
+function scrAccount(){
+  view.innerHTML =
+    '<div class="card stack"><h3>'+D.customer+'</h3>'+
+      '<div class="row"><span class="muted">الموبايل</span><b>0100 000 0000</b></div>'+
+      '<div class="row"><span class="muted">العقد</span><b>'+D.contract+'</b></div>'+
+      '<div class="row"><span class="muted">الوحدة</span><b>'+D.unit+'</b></div>'+
+      '<p class="tiny">بيانات تجريبية بالكامل.</p>'+
+    '</div>'+
+    '<div class="card stack"><h3>التذكيرات والقنوات</h3>'+
+      '<div class="row"><span class="muted">SMS</span><span class="pill ok">مفعّل</span></div>'+
+      '<div class="row"><span class="muted">واتساب</span><span class="pill ok">مفعّل</span></div>'+
+      '<div class="row"><span class="muted">إيميل</span><span class="pill">مقفول</span></div>'+
+      '<p class="tiny">الموافقة على قنوات التواصل وصياغتها محتاجة تأكيد من تمويل.</p>'+
+    '</div>'+
+    '<div class="card stack"><h3>مستنداتي</h3>'+
+      '<div class="row"><span class="muted">بطاقة الرقم القومي</span><span class="pill ok">مقبول</span></div>'+
+      '<div class="row"><span class="muted">إفادة مفردات مرتب</span><span class="pill ok">مقبول</span></div>'+
+      '<div class="row"><span class="muted">كشف حساب بنكي</span><span class="pill ok">مقبول</span></div>'+
+    '</div>'+
+    '<div class="card stack"><h3>عن النسخة</h3>'+
+      '<p class="muted">دي نسخة مراجعة للرحلة الكاملة. الدفع محاكاة، والبيانات وهمية، ومفيش أي حاجة بتتبعت من التطبيق.</p>'+
+      '<a class="btn ghost sm" href="index.html">رجوع لموقع المراجعة</a>'+
+    '</div>';
+}
+
+/* start */
+if(!location.hash) location.hash = "#/home";
+render();
+</script>
+</body>
+</html>
