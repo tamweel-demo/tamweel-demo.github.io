@@ -601,3 +601,5 @@ nav.main a{font-size:14px}
 .pgrid .prod .psol{list-style:none;margin:6px 0 0;padding:0}
 .pgrid .prod .psol li{font-size:12.5px;line-height:1.8;color:#3A4453}
 .pgrid .prod .psol .lbl{color:#8B93A3;font-weight:700}
+.jcard ul:not(.jmeta){direction:ltr;text-align:left;padding-inline-start:18px}
+.jcard .plab{text-align:left;direction:ltr}
