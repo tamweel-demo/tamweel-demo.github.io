@@ -418,3 +418,10 @@ nav.main a{font-size:14px}
 .tbody p{font-size:14px;line-height:1.8;color:#5C667A}
 @media(max-width:900px){.ab-team{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ab-team{grid-template-columns:1fr}}
+
+/* products page: match the site type scale */
+.fact h3{font-size:var(--h2);line-height:1.35}
+.fact .who{font-size:var(--body);line-height:1.85}
+.frow{font-size:15.5px}
+.fact .ex{font-size:14px}
+.pindex a{font-size:var(--small)}
