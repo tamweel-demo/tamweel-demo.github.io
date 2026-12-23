@@ -339,15 +339,15 @@
   var dotEls = dots ? [].slice.call(dots.children) : [];
   function go(i) {
     i = Math.max(0, Math.min(slides.length - 1, i));
-    var rtl = getComputedStyle(track).direction === "rtl";
-    var left = slides[i].offsetLeft - track.offsetLeft;
-    track.scrollTo({ left: rtl ? -left : left, behavior: "smooth" });
+    slides[i].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     dotEls.forEach(function (d, k) { d.classList.toggle("on", k === i); });
   }
   function current() {
+    var mid = track.getBoundingClientRect().left + track.clientWidth / 2;
     var best = 0, bestD = Infinity;
     slides.forEach(function (s, i) {
-      var d = Math.abs(Math.abs(s.offsetLeft - track.offsetLeft) - Math.abs(track.scrollLeft));
+      var r = s.getBoundingClientRect();
+      var d = Math.abs(r.left + r.width / 2 - mid);
       if (d < bestD) { bestD = d; best = i; }
     });
     return best;

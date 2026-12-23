@@ -644,3 +644,4 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
 .pdot{width:9px;height:9px;border-radius:50%;background:#D5DCEA;border:0;padding:0;cursor:pointer;transition:background .2s,transform .2s}
 .pdot.on{background:#324EDE;transform:scale(1.25)}
 @media(max-width:900px){.pslides .prod{grid-template-columns:1fr}.pslides .prod .pbody{grid-column:1}.pslides .prod .pimg{aspect-ratio:16/10;height:auto}}
+.sum-note{margin:12px 0 0;font-size:12.5px;line-height:1.8;color:#6B7690;max-width:760px}
