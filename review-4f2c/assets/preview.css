@@ -448,10 +448,6 @@ nav.main a{font-size:14px}
 .facts{grid-template-columns:1fr !important;gap:clamp(18px,2.4vw,28px)}
 
 /* products: image on the visual left, text anchored to the card start edge */
-.fact{grid-template-columns:minmax(0,1fr) minmax(0,400px)}
-.fact .ph{order:2}
-.fact .fbody{padding-inline-start:clamp(22px,3vw,40px);padding-inline-end:clamp(16px,2vw,24px)}
-@media(max-width:860px){.fact{grid-template-columns:1fr}.fact .ph{order:0}}
 
 
 /* ---------- about: illustration + reveal ---------- */
@@ -476,3 +472,14 @@ nav.main a{font-size:14px}
 .fact .ph{align-self:stretch}
 .fact .ph img{width:100%;height:auto;max-height:340px;object-fit:contain;display:block}
 @media(max-width:860px){.fact .ph img{max-height:230px}}
+
+/* product sheets: text column always on the reading side, illustration always the narrow visual column */
+.facts .fact{grid-template-columns:minmax(0,1fr) minmax(0,400px)}
+.facts .fact .fbody{grid-column:1;padding-inline-start:clamp(22px,3vw,40px);padding-inline-end:clamp(16px,2vw,26px)}
+.facts .fact .ph{grid-column:2;order:0;align-self:stretch;margin:0}
+.facts .fact .ph img{width:100%;height:auto;max-height:340px;object-fit:contain}
+@media(max-width:860px){
+  .facts .fact{grid-template-columns:1fr}
+  .facts .fact .fbody,.facts .fact .ph{grid-column:1}
+  .facts .fact .ph img{max-height:230px}
+}
