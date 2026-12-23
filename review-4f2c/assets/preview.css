@@ -155,3 +155,10 @@ nav.main a{font-size:14px}
 @media(max-width:1180px){nav.main{gap:11px}nav.main a{font-size:13px}}
 
 .pcard>.tag{align-self:flex-start}
+
+/* real logos */
+.dlogo.has{width:128px;height:58px;border-style:solid;border-color:var(--line);background:#fff;padding:6px}
+.dlogo.has[data-plate="dark"]{background:#0B1424;border-color:#0B1424}
+.dlogo.has img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:640px){.dlogo.has{width:104px;height:50px}}
