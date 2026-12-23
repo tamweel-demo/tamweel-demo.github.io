@@ -150,7 +150,7 @@ p.sub{color:var(--ink2);font-size:13.5px;margin:0 0 4px}
 .py-head .cv{color:#C6CCDE;display:grid;place-items:center;transition:transform .18s}
 .py.open .py-head .cv{transform:rotate(-90deg);color:var(--blue)}
 .chip{font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:#EFF2FA;color:#6B7A9E;white-space:nowrap}
-.chip.done{background:var(--blue-soft);color:var(--blue)}
+.chip.full{background:var(--blue-soft);color:var(--blue)}
 .chip.part{background:#fff;border:1px solid rgba(50,79,227,.4);color:var(--blue)}
 .mons{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:2px 0 12px}
 .mon{border:1px solid var(--line);border-radius:10px;background:#F7F9FE;padding:8px 2px;text-align:center;font-family:inherit;font-size:11px;font-weight:800;color:var(--ink2);cursor:pointer;display:grid;gap:2px;place-items:center}
@@ -643,7 +643,7 @@ function renderPlan(){
   $("#plan-sum").innerHTML = '<span>' + d.years.length + ' سنة · ' + TOTAL_N + ' قسط</span>' +
     '<b>اتسدد ' + paidNow + ' من ' + TOTAL_N + '</b>';
   $("#year-list").innerHTML = d.years.map(function(v){
-    var chip = v.done ? '<span class="chip done">مكتمل</span>'
+    var chip = v.done ? '<span class="chip full">مكتمل</span>'
       : '<span class="chip ' + (v.paid > 0 ? 'part' : '') + '">اتسدد ' + v.paid + ' من ' + v.count + '</span>';
     var mons = '';
     if (v.y === OPEN_Y) {
