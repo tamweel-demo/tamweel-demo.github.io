@@ -4,18 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حاسبة التمويل — تمويل</title>
-<meta name="description" content="حاسبة تمويل عقاري فورية بدون كابتشا: احسب القسط الشهري والمبلغ الممول وإجمالي الفائدة.">
+<meta name="description" content="حاسبة تمويل عقاري فورية: احسب القسط الشهري والمبلغ الممول وإجمالي الفائدة.">
 <meta name="theme-color" content="#1F4FD8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=9">
-<link rel="stylesheet" href="assets/motion.css?v=9">
-<link rel="stylesheet" href="assets/premium.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=10">
+<link rel="stylesheet" href="assets/motion.css?v=10">
+<link rel="stylesheet" href="assets/premium.css?v=10">
 </head>
 <body>
 <div class="bgfx" aria-hidden="true"><span class="g1"></span><span class="sky-far"></span><span class="sky-near"></span><span class="g6"></span><span class="g7"></span><span class="h1"></span><span class="h2"></span><span class="h3"></span><span class="h4"></span><span class="k1"></span><span class="p1"></span></div>
-<div class="demo-bar">نسخة تجريبية للعرض — الأرقام والأسعار تقديرية، ومفيش بيانات بتتبعت لأي جهة</div>
 <header class="site">
   <div class="wrap hd">
     <a class="brand" href="index.html" aria-label="تمويل للتمويل العقاري"><img class="brandlogo" src="assets/logo.png" alt="تمويل للتمويل العقاري"></a>
@@ -33,12 +32,12 @@
   <div class="wrap">
     <span class="kicker">الحاسبة</span>
     <h1 style="font-size:clamp(28px,3.4vw,40px)">احسب قسطك بالتفصيل</h1>
-    <p class="lead" style="margin-bottom:30px">حرّك الأرقام وشوف القسط بيتغير قدامك. من غير كابتشا، ومن غير ما تسجل.</p>
+    <p class="lead" style="margin-bottom:30px">حرّك الأرقام وشوف القسط بيتغير قدامك رقم برقم، من غير ما تسجل أي بيانات.</p>
     
     <div class="grid2" style="align-items:start" data-calc>
       <div class="card calc-card">
         <h2>بيانات التمويل</h2>
-        <p class="hint">كل الأرقام تقديرية وبتتحدث لحظيًا.</p>
+        <p class="hint">الأرقام بتتحدث لحظيًا مع كل تغيير.</p>
         <div class="field">
           <label for="f-price">سعر الوحدة (جنيه)</label>
           <input id="f-price" data-price type="text" inputmode="numeric" value="3,000,000">
@@ -57,12 +56,11 @@
         <div class="field">
           <label for="f-rate">نسبة الفائدة السنوية %</label>
           <input id="f-rate" data-rate type="number" min="1" max="40" step="0.5" value="20">
-          <div class="sub">نسبة افتراضية للنموذج. النسبة الفعلية حسب عرض تمويل.</div>
         </div>
       </div>
       <div>
         <div class="result" style="border-radius:16px;padding:26px">
-          <div class="lab">القسط الشهري التقديري</div>
+          <div class="lab">القسط الشهري</div>
           <div class="big" style="font-size:42px"><span data-out-monthly>18,000</span> <small>ج.م</small></div>
           <div class="meta" style="flex-direction:column;gap:8px;align-items:stretch">
             <div style="display:flex;justify-content:space-between"><span>المبلغ الممول</span><b data-out-loan>—</b></div>
@@ -71,9 +69,6 @@
           </div>
         </div>
         <a class="btn block" href="preapproval.html" style="margin-top:16px">قدّم على موافقة مبدئية</a>
-        <div class="empty" style="margin-top:16px;text-align:right;font-size:13.5px">
-          <b style="color:#0F1B33">ملحوظة:</b> الحاسبة بتقدّر القسط فقط. الرسوم الإدارية والتأمين ومصاريف العقد بتتحدد في العرض الرسمي.
-        </div>
       </div>
     </div>
     
@@ -118,12 +113,12 @@
       </div>
     </div>
     <div class="fbot">
-      <span>© <span id="yr">2026</span> شركة تمويل للتمويل العقاري — نموذج تجريبي غير رسمي للعرض.</span>
+      <span>© <span id="yr">2026</span> شركة تمويل للتمويل العقاري. كل الحقوق محفوظة.</span>
       <span>الأحكام والشروط · سياسة الخصوصية</span>
     </div>
   </div>
 </footer>
 <script src="assets/motion.js"></script>
-<script src="assets/app.js?v=9"></script>
+<script src="assets/app.js?v=10"></script>
 </body>
 </html>

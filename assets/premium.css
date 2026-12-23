@@ -358,13 +358,45 @@ footer.site .lic{font-size:11.5px;color:#7D879B;margin-top:14px}
 .bgfx .p1{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAiIGhlaWdodD0iMTQwIiB2aWV3Qm94PSIwIDAgMTQwIDE0MCI+PGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFCNDlEMCIgc3Ryb2tlLXdpZHRoPSIyLjQiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjE1IiBmaWxsPSJub25lIiBzdHJva2U9IiMxQjQ5RDAiIHN0cm9rZS13aWR0aD0iMi40Ii8+PGxpbmUgeDE9IjEwOCIgeTE9IjMwIiB4Mj0iMzIiIHkyPSIxMTAiIHN0cm9rZT0iIzBDOEE4NSIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==")}
 
 /* ---------- separate solutions list (purchase finance) ---------- */
-.sol{margin:18px 0 26px;padding:20px 22px;border:1px solid var(--line);background:linear-gradient(180deg,#FBFAF7,#F6F4EF);border-radius:14px}
-.sol-h{font-family:"Noto Kufi Arabic",sans-serif;font-size:13px;font-weight:700;color:var(--brand);margin-bottom:12px}
-.sol ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.sol li{display:flex;align-items:flex-start;gap:12px;font-size:15.5px;color:var(--ink);line-height:1.65}
-.sol li b{color:var(--brand);font-weight:800}
-.sol .tag{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--teal);background:rgba(12,138,133,.09);border:1px solid rgba(12,138,133,.2);border-radius:99px;padding:2px 10px;margin-top:2px;white-space:nowrap}
+.sol{margin:20px 0 26px;padding:20px;border:1px solid var(--line);background:linear-gradient(180deg,#FBFAF7,#F6F4EF);border-radius:16px}
+.sol-h{font-family:"Noto Kufi Arabic",sans-serif;font-size:13px;font-weight:700;color:var(--brand);margin-bottom:14px}
+.sol-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.solcard{background:#fff;border:1px solid rgba(11,20,36,.08);border-radius:12px;padding:16px;box-shadow:0 10px 24px -22px rgba(11,20,36,.55)}
+.solcard .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--teal);background:rgba(12,138,133,.09);border:1px solid rgba(12,138,133,.22);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.solcard h3{font-size:13.5px;line-height:1.65;color:var(--ink);margin:10px 0 8px;font-weight:600}
+.solcard .sol-amt{font-size:19px;font-weight:800;color:var(--brand);letter-spacing:-.3px;white-space:nowrap}
+@media(max-width:760px){.sol-grid{grid-template-columns:1fr}}
+
 ul.mini{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:8px}
 ul.mini li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink2);line-height:1.55}
 ul.mini li b{color:var(--brand);font-weight:800}
 ul.mini .tag{flex:0 0 auto;font-size:10.5px;font-weight:700;color:var(--teal);background:rgba(12,138,133,.09);border:1px solid rgba(12,138,133,.2);border-radius:99px;padding:1px 8px;margin-top:1px;white-space:nowrap}
+
+/* ---------- unit cards v2: photos + one-line labels ---------- */
+.unit{border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.unit .ph{display:block;height:184px;position:relative;overflow:hidden;background:#E9E4DA}
+.unit .ph:after{display:none}
+.unit .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s cubic-bezier(.22,.61,.36,1)}
+.unit:hover .ph img{transform:scale(1.045)}
+.unit .pcount{
+  position:absolute;bottom:10px;inset-inline-start:10px;z-index:1;
+  background:rgba(11,20,36,.74);color:#fff;font-size:11px;font-weight:700;
+  padding:4px 10px;border-radius:99px;letter-spacing:.2px;
+}
+.unit .thumbs{display:flex;gap:6px;padding:6px 6px 0;background:#fff}
+.unit .thumbs img{flex:1 1 0;height:60px;width:50%;object-fit:cover;border-radius:9px;display:block}
+.unit .bd{padding:14px 18px 18px;display:flex;flex-direction:column;flex:1;gap:0}
+.unit h3{font-size:16px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unit .loc{font-size:12.5px;color:var(--ink2);margin:5px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unit .meta{list-style:none;display:flex;gap:6px;margin:10px 0 0;padding:0;white-space:nowrap;overflow:hidden}
+.unit .meta li{
+  font-size:11.5px;font-weight:600;color:#3C4657;background:#F3F1EB;
+  border:1px solid rgba(11,20,36,.07);border-radius:8px;padding:3px 8px;white-space:nowrap;
+}
+.unit .price{font-size:19px;font-weight:800;color:var(--brand);margin:12px 0 0;white-space:nowrap;letter-spacing:-.3px}
+.unit .price small{font-size:11.5px;font-weight:600;color:var(--ink2)}
+.unit .btn{margin-top:12px;width:100%;justify-content:center;text-align:center}
+@media(max-width:640px){
+  .unit .ph{height:200px}
+  .unit .thumbs img{height:66px}
+}

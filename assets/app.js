@@ -25,12 +25,51 @@
     return { loan: loan, n: n, m: m };
   }
 
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var shown = new WeakMap();
+
+  /* number that counts up/down to its new value instead of snapping */
+  function setNum(el, value, suffix) {
+    if (!el) return;
+    suffix = suffix || "";
+    var from = shown.has(el) ? shown.get(el) : value;
+    if (REDUCED || from === value) {
+      el.textContent = fmt(value) + suffix;
+      shown.set(el, value);
+      return;
+    }
+    if (el.__raf) cancelAnimationFrame(el.__raf);
+    var t0 = 0;
+    var dur = 560;
+    var step = function (now) {
+      if (!t0) t0 = now;
+      var pr = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - pr, 3);
+      el.textContent = fmt(from + (value - from) * e) + suffix;
+      if (pr < 1) {
+        el.__raf = requestAnimationFrame(step);
+      } else {
+        el.__raf = 0;
+        shown.set(el, value);
+      }
+    };
+    el.__raf = requestAnimationFrame(step);
+  }
+
   function readNum(el, fallback) {
     var v = parseFloat(String(el.value).replace(/[^\d.]/g, ""));
     return isFinite(v) && v > 0 ? v : fallback;
   }
 
+  var QS = new URLSearchParams(location.search);
+  var qPrice = parseInt((QS.get("price") || "").replace(/[^\d]/g, ""), 10);
+
   document.querySelectorAll("[data-calc]").forEach(function (root) {
+    if (qPrice > 0) {
+      var pin = root.querySelector("[data-price]");
+      if (pin) pin.value = fmt(qPrice);
+    }
+
     var price = root.querySelector("[data-price]");
     var dp = root.querySelector("[data-dp]");
     var years = root.querySelector("[data-years]");
@@ -46,10 +85,10 @@
       var y = readNum(years, 15);
       var rt = rate ? readNum(rate, 20) : 20;
       var res = monthly(p, d, y, rt);
-      if (outM) outM.textContent = fmt(res.m);
-      if (outL) outL.textContent = fmt(res.loan) + " ج.م";
-      if (outT) outT.textContent = fmt(res.m * res.n) + " ج.م";
-      if (outI) outI.textContent = fmt(res.m * res.n - res.loan) + " ج.م";
+      setNum(outM, res.m, "");
+      setNum(outL, res.loan, " ج.م");
+      setNum(outT, res.m * res.n, " ج.م");
+      setNum(outI, res.m * res.n - res.loan, " ج.م");
     }
     root.querySelectorAll("input").forEach(function (i) {
       i.addEventListener("input", update);
@@ -60,12 +99,12 @@
 
   /* ---------- units ---------- */
   var UNITS = [
-    { t: "شاليه في سيزر باي، رأس الحكمة", loc: "الساحل الشمالي", type: "سكني", area: 110, price: 12000000, specs: "غرفتين نوم · حمامين · بحري", tag: "منشورة على موقع تمويل" },
-    { t: "شقة في كمبوند رودس R7", loc: "العاصمة الإدارية الجديدة", type: "سكني", area: 150, price: 3000000, specs: "غرفتين نوم · كاش", tag: "منشورة على موقع تمويل" },
-    { t: "شقة 120 م²", loc: "6 أكتوبر", type: "سكني", area: 120, price: 4200000, specs: "3 غرف · 2 حمام", tag: "مثال" },
-    { t: "مكتب إداري 85 م²", loc: "الشيخ زايد", type: "إداري", area: 85, price: 5500000, specs: "تشطيب كامل · 2 مكتب", tag: "مثال" },
-    { t: "محل تجاري 60 م²", loc: "القاهرة الجديدة", type: "تجاري", area: 60, price: 7800000, specs: "واجهة 6 متر · أرضي", tag: "مثال" },
-    { t: "شقة 180 م²", loc: "الإسكندرية", type: "سكني", area: 180, price: 5100000, specs: "3 غرف · 3 حمام", tag: "مثال" }
+    { n: "شاليه سيزر باي", loc: "رأس الحكمة · الساحل الشمالي", area: 110, price: 12000000, type: "سكني", specs: "غرفتين نوم · 2 حمام", img: "chalet", more: ["pool", "living"], pc: 6 },
+    { n: "شقة كمبوند رودس R7", loc: "العاصمة الإدارية الجديدة", area: 150, price: 3000000, type: "سكني", specs: "غرفتين نوم · استلام فوري", img: "rhodes", more: ["living", "kitchen"], pc: 5 },
+    { n: "شقة في 6 أكتوبر", loc: "الحي السابع · 6 أكتوبر", area: 120, price: 4200000, type: "سكني", specs: "3 غرف · 2 حمام", img: "october", more: ["kitchen", "bedroom"], pc: 4 },
+    { n: "مكتب إداري", loc: "ذا لاين مول · الشيخ زايد", area: 85, price: 5500000, type: "إداري", specs: "تشطيب كامل · 2 مكتب", img: "office", more: ["living", "kitchen"], pc: 4 },
+    { n: "محل تجاري", loc: "التجمع · القاهرة الجديدة", area: 60, price: 7800000, type: "تجاري", specs: "واجهة 6 متر · أرضي", img: "retail", more: ["office", "pool"], pc: 5 },
+    { n: "شقة بإطلالة بحرية", loc: "سموحة · الإسكندرية", area: 180, price: 5100000, type: "سكني", specs: "3 غرف · 3 حمام", img: "alex", more: ["living", "bedroom"], pc: 4 }
   ];
 
   var grid = document.getElementById("units-grid");
@@ -79,16 +118,23 @@
       if (limit) list = list.slice(0, limit);
       grid.innerHTML = list
         .map(function (u) {
+          var thumbs = u.more
+            .map(function (m) {
+              return '<img src="assets/units/' + m + '.jpg" alt="" loading="lazy">';
+            })
+            .join("");
           return (
             '<article class="unit">' +
-            '<div class="ph" aria-hidden="true"><span class="tag">' + u.tag + "</span>" +
-            '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>' +
-            "</div>" +
-            '<div class="bd"><h3>' + u.t + "</h3>" +
-            '<p class="loc">' + u.loc + " · " + u.area + " م²</p>" +
-            '<p class="specs">' + u.specs + "</p>" +
+            '<a class="ph" href="calculator.html?price=' + u.price + '&area=' + u.area + '">' +
+            '<img src="assets/units/' + u.img + '.jpg" alt="' + u.n + '" loading="lazy">' +
+            '<span class="pcount">' + u.pc + " صور</span></a>" +
+            '<div class="thumbs">' + thumbs + "</div>" +
+            '<div class="bd">' +
+            '<h3 title="' + u.n + '">' + u.n + "</h3>" +
+            '<p class="loc">' + u.loc + "</p>" +
+            '<ul class="meta"><li>' + u.area + " م²</li><li>" + u.type + "</li><li>" + u.specs + "</li></ul>" +
             '<p class="price">' + fmt(u.price) + " <small>جنيه</small></p>" +
-            '<a class="btn ghost sm" href="calculator.html">احسب قسطها</a>' +
+            '<a class="btn sm block" href="calculator.html?price=' + u.price + "&area=" + u.area + '">احسب قسطها</a>' +
             "</div></article>"
           );
         })
@@ -130,7 +176,7 @@
       var box = document.getElementById("form-wrap");
       box.innerHTML =
         '<div class="success" role="status"><h3>وصلنا طلبك يا ' + name + "</h3>" +
-        "<p>ده نموذج تجريبي، مفيش بيانات اتبعتت لأي حد. في النسخة النهائية الطلب بيروح لفرع تمويل المختار، وحد من الفريق بيكلمك في خلال يومين عمل.</p>" +
+        "<p>تم استلام طلبك، وحد من فريق تمويل هيكلمك في خلال يومين عمل.</p>" +
         '<span class="ref">' + ref + "</span>" +
         '<p style="margin-top:16px"><a class="btn" href="calculator.html">احسب قسطك أثناء الانتظار</a></p></div>';
       box.scrollIntoView({ behavior: "smooth", block: "center" });
