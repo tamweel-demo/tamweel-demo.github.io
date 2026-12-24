@@ -343,35 +343,31 @@ dialog::backdrop{background:#1a2147a6}
 .upv{display:flex;align-items:center;gap:12px}
 .upv img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .proofimg{width:100%;max-height:220px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#F7F8FC}
-/* ===== print: clean A4 receipt ===== */
+/* ===== print: clean A4 receipt (separate print container, no dialog) ===== */
+#print{display:none}
 @media print{
  @page{size:A4;margin:0}
  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
- html,body{margin:0!important;padding:0!important;background:#fff!important;color:#0B1424!important}
- body>*:not(dialog){display:none!important}
- dialog{position:static!important;inset:auto!important;display:block!important;margin:0!important;width:100%!important;max-width:100%!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;padding:0!important;background:#fff!important}
- dialog::backdrop{display:none!important}
- .sheet{display:flex!important;flex-direction:column!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-height:0!important;padding:18mm 20mm 12mm!important;gap:0!important;background:#fff!important}
- .sheet>.logo{order:-2;align-self:flex-start!important;height:52px!important;width:auto!important;max-width:none!important;margin:0 0 8mm!important}
- .sheet header{order:-1;position:static!important;display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:8mm!important;background:#fff!important;border-bottom:2.5px solid #324EDE!important;padding:0 0 5mm!important;margin:0 0 7mm!important}
- .sheet header h2{font-size:26px!important;line-height:1.2!important;letter-spacing:-.01em!important;font-weight:700!important}
- .sheet .x,.sheet .btn,.sheet .toast,.sheet .upf{display:none!important}
- .kv{display:block!important;font-size:15px!important;line-height:1.5!important}
- .kv>div{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:10mm!important;border-bottom:1px solid #E7EBF3!important;padding:4.2mm 0!important;break-inside:avoid}
- .kv dt{color:#5C667A!important;font-size:13px!important;flex:0 0 auto}
- .kv dd{font-weight:600!important;text-align:end!important;overflow-wrap:anywhere}
- .kv>.kvnote{display:block!important;border:0!important;padding:6mm 0 0!important}
- .kv>.kvnote .note{background:#F2F5FD!important;border-radius:3mm!important;padding:4mm 5mm!important;font-size:12.5px!important;line-height:1.55!important}
- .kv .tot{margin-top:7mm!important;border:0!important;border-radius:4mm!important;background:#F2F5FD!important;padding:6.5mm 7mm!important;font-size:15px!important;align-items:center!important}
- .kv .tot dd{font-size:26px!important;font-weight:800!important;color:#0B1424!important}
- .kv dd.st,.kv .st{display:inline-block!important;padding:1.2mm 3.2mm!important;border-radius:2mm!important;font-size:12.5px!important;font-weight:700!important;line-height:1.35!important}
- .kv dd.st.o,.kv .st.o{background:#E7F5EC!important;color:#1B7346!important}
- .kv dd.st.w,.kv .st.w{background:#FBF1DC!important;color:#95650F!important}
- .kv dd.st.l,.kv .st.l{background:#FCEAEA!important;color:#A8261F!important}
- .kv dd.st.n,.kv .st.n{background:#EEF1FB!important;color:#2B3F9E!important}
- .sheet>.note{margin:6mm 0 0!important;background:#F2F5FD!important;border-radius:3mm!important;padding:4mm 5mm!important;font-size:12.5px!important;line-height:1.55!important}
- .proofimg{align-self:flex-start!important;break-inside:avoid!important;max-height:70mm!important;width:auto!important;max-width:100%!important;border-radius:3mm!important;margin-top:7mm!important;border:1px solid #E7EBF3!important;background:#fff!important}
- .sample{margin:8mm 0 0!important;padding-top:7mm!important;border-top:1px solid #E7EBF3!important;text-align:center!important;font-size:11px!important;color:#7A8398!important}
+ html,body{margin:0!important;padding:0!important;height:auto!important;background:#fff!important;color:#0B1424!important}
+ body>*:not(#print){display:none!important}
+ #print{display:block!important;box-sizing:border-box!important;padding:18mm 20mm 12mm!important;max-height:288mm!important;overflow:hidden!important;background:#fff!important;font-family:inherit!important}
+ #print .logo{display:block!important;height:50px!important;width:auto!important;margin:0 0 9mm!important}
+ #print h1{margin:0 0 8mm!important;padding:0 0 5mm!important;font-size:26px!important;line-height:1.2!important;font-weight:700!important;letter-spacing:-.01em!important;border-bottom:2.5px solid #324EDE!important}
+ #print .kv{display:block!important;margin:0!important;font-size:15px!important;line-height:1.5!important}
+ #print .kv>div{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:10mm!important;border-bottom:1px solid #E7EBF3!important;padding:4.2mm 0!important;break-inside:avoid!important;page-break-inside:avoid!important}
+ #print .kv dt{margin:0!important;color:#5C667A!important;font-size:13px!important}
+ #print .kv dd{margin:0!important;font-weight:600!important;text-align:end!important;overflow-wrap:anywhere!important}
+ #print .kv dd.st,#print .kv .st{display:inline-block!important;padding:1.2mm 3.2mm!important;border-radius:2mm!important;font-size:12.5px!important;font-weight:700!important;line-height:1.35!important}
+ #print .kv dd.st.o,#print .kv .st.o{background:#E7F5EC!important;color:#1B7346!important}
+ #print .kv dd.st.w,#print .kv .st.w{background:#FBF1DC!important;color:#95650F!important}
+ #print .kv dd.st.l,#print .kv .st.l{background:#FCEAEA!important;color:#A8261F!important}
+ #print .kv>.kvnote{display:block!important;border:0!important;padding:6mm 0 0!important}
+ #print .kv>.kvnote .note{background:#F2F5FD!important;border-radius:3mm!important;padding:4mm 5mm!important;font-size:12.5px!important;line-height:1.55!important}
+ #print .kv .tot{margin-top:7mm!important;border:0!important;border-radius:4mm!important;background:#F2F5FD!important;padding:6mm 7mm!important;font-size:15px!important;align-items:center!important}
+ #print .kv .tot dd{font-size:26px!important;font-weight:800!important}
+ #print .pnote{margin:6mm 0 0!important;background:#F2F5FD!important;border-radius:3mm!important;padding:4mm 5mm!important;font-size:12.5px!important;line-height:1.55!important}
+ #print .proofimg{display:block!important;max-height:50mm!important;width:auto!important;max-width:100%!important;object-fit:contain!important;margin:7mm 0 0!important;border:1px solid #E7EBF3!important;border-radius:3mm!important;break-inside:avoid!important}
+ #print .pfoot{margin:9mm 0 0!important;page-break-inside:avoid!important;padding-top:5mm!important;border-top:1px solid #E7EBF3!important;text-align:center!important;font-size:11px!important;color:#7A8398!important}
 }
 </style>
 </head>
@@ -379,6 +375,7 @@ dialog::backdrop{background:#1a2147a6}
 <div class="proto" id="proto"></div>
 <div id="app"></div>
 <dialog id="dlg" aria-labelledby="dh"></dialog>
+<div id="print" aria-hidden="true"></div>
 <div id="live" role="status"></div>
 <script>
 "use strict";
@@ -656,10 +653,14 @@ function openInst(no){const s=api.schedule()[no-1],i=unpaid().indexOf(s);
   sheet(t("detail",{n:no}),`<dl class="kv"><div><dt>${t("month")}</dt><dd>${mon(s.due)}</dd></div><div><dt>${t("dueOn")}</dt><dd>${date(s.due)}</dd></div><div><dt>${t("status")}</dt><dd class="st ${stc(s)}">${when(s)}</dd></div><div><dt>${t("installment")}</dt><dd>${money(s.amount)}</dd></div>${s.fee?`<div><dt>${t("lateFee")}</dt><dd>${money(s.fee)}</dd></div>`:""}<div><dt>${t("chqNo")}</dt><dd class="ltr">${s.chq}</dd></div><div><dt>${t("chqState")}</dt><dd>${s.wreq?t("chqWithdraw"):s.paid?t("chqGot"):t("chqHeld")}</dd></div></dl>${s.review?(()=>{const p=api.payments().find(p=>p.status=="review"&&p.items.includes(no));return p?`<button class="btn line" data-rec="${p.id}">${t("viewSub")}</button>`:""})():i>=0?`${i>0?`<p class="note">${t("payOlder")} ${nSel(i+1)}: <b>${money(owed(unpaid().slice(0,i+1)))}</b></p>`:""}<button class="btn" data-pay="${i+1}">${t("payTo")}</button>`:(()=>{const p=api.payments().find(p=>p.status=="ok"&&p.items.includes(no));return p?`<button class="btn line" data-rec="${p.id}">${t("viewR")}</button>`:""})()}`)}
 const chqNote=p=>{const rows=p.items.map(n=>{const s=api.schedule()[n-1];const req=api.chequeReqs().some(r=>r.items.includes(n));return (req||!s.paid)?[s.chq,mon(s.due)]:null}).filter(Boolean);
   return rows.length?`<div class="kvnote"><p class="note">${rows.map(([c,m])=>t("chqAfter",{c:`<bdi style="white-space:nowrap">${c}</bdi>`,m})).join("<br>")}</p></div>`:""};
+function printDoc(title,rows,extra){const el=document.getElementById("print");if(el)el.innerHTML=`<div class="pdoc"><img class="logo" src="${LOGO}" alt="Tamweel"><h1>${title}</h1><dl class="kv">${rows}</dl>${extra||""}<p class="pfoot">${t("sampleR")}</p></div>`}
 function openRec(id){const p=api.payments().find(p=>p.id==id),s=api.schedule();
   const it=p.items.map(n=>s[n-1]);
   const chqSt=api.chequeReqs().some(r=>r.items.some(n=>p.items.includes(n)))?`<span class="st w">${t("chqWithdraw")}</span>`:it.every(x=>x.paid)?`<span class="st o">${t("chqGot")}</span>`:`<span class="st">${t("chqHeld")}</span>`;
-  sheet(t("receipt"),`${logo}<dl class="kv"><div><dt>${t("ref")}</dt><dd><bdi>${p.ref}</bdi></dd></div><div><dt>${t("date")}</dt><dd>${date(p.date)}</dd></div><div><dt>${t("method")}</dt><dd>${meth(p)}</dd></div><div><dt>${t("status")}</dt><dd class="st ${p.status=="ok"?"o":p.status=="review"?"w":"l"}">${t(p.status=="ok"?"okS":p.status=="review"?"underReview":"bounced")}</dd></div><div><dt>${t("covers")}</dt><dd>${it.length>2?`${mon(it[0].due)} – ${mon(it.at(-1).due)}`:it.map(x=>mon(x.due)).join("<br>")}</dd></div>${p.chqs&&p.chqs.length?`<div><dt>${t("chqNo")}</dt><dd class="ltr">${p.chqs.join(", ")}</dd></div><div><dt>${t("chqBank")}</dt><dd>${t("chqBankV")}</dd></div><div><dt>${t("chqState")}</dt><dd>${chqSt}</dd></div>${chqNote(p)}`:""}<div class="tot"><dt>${t("total")}</dt><dd>${money(p.amount)}</dd></div></dl>${p.proof?`<img class="proofimg" src="${p.proof}" alt="${t("uploadT")}">`:""}${p.status=="ok"?`<button class="btn line" data-a="print">${t("print")}</button>`:p.status=="review"?`<p class="note">${t("sentP")}</p>`:`<p class="alert">${t("bouncedS")}</p>`}<p class="sample">${t("sampleR")}</p>`)}
+  const rows=`<div><dt>${t("ref")}</dt><dd><bdi>${p.ref}</bdi></dd></div><div><dt>${t("date")}</dt><dd>${date(p.date)}</dd></div><div><dt>${t("method")}</dt><dd>${meth(p)}</dd></div><div><dt>${t("status")}</dt><dd class="st ${p.status=="ok"?"o":p.status=="review"?"w":"l"}">${t(p.status=="ok"?"okS":p.status=="review"?"underReview":"bounced")}</dd></div><div><dt>${t("covers")}</dt><dd>${it.length>2?`${mon(it[0].due)} – ${mon(it.at(-1).due)}`:it.map(x=>mon(x.due)).join("<br>")}</dd></div>${p.chqs&&p.chqs.length?`<div><dt>${t("chqNo")}</dt><dd class="ltr">${p.chqs.join(", ")}</dd></div><div><dt>${t("chqBank")}</dt><dd>${t("chqBankV")}</dd></div><div><dt>${t("chqState")}</dt><dd>${chqSt}</dd></div>${chqNote(p)}`:""}<div class="tot"><dt>${t("total")}</dt><dd>${money(p.amount)}</dd></div>`;
+  const note=p.status=="ok"?"":p.status=="review"?`<p class="pnote">${t("sentP")}</p>`:`<p class="pnote">${t("bouncedS")}</p>`;
+  printDoc(t("receipt"),rows,note);
+  sheet(t("receipt"),`${logo}<dl class="kv">${rows}</dl>${p.proof?`<img class="proofimg" src="${p.proof}" alt="${t("uploadT")}">`:""}${p.status=="ok"?`<button class="btn line" data-a="print">${t("print")}</button>`:p.status=="review"?`<p class="note">${t("sentP")}</p>`:`<p class="alert">${t("bouncedS")}</p>`}<p class="sample">${t("sampleR")}</p>`)}
 const bankRows=()=>[[t("bankName"),t("bankV")],[t("acctName"),"Tamweel Mortgage Finance"],[t("acctNo"),`<bdi class="ltr">2631 8000 0019 0005</bdi>`]];
 const offRows=()=>S.om=="cash"?[[t("nearestBranch"),t("branch1")],[t("hours"),t("hoursV")]]
   :S.om=="instapay"?bankRows().concat([[t("instapay"),`<bdi>tamweel@instapay</bdi>`]])
@@ -723,7 +724,7 @@ fillCard(){set({card:"4242424242424242",exp:"12"+String(TODAY.getFullYear()+3).s
 proofPick(){const i=$("#proofin",dlg);if(i)i.click()},
 reset:openReset,resend(){toast(t("resent"))},more(){S.more+=12;const y=scrollY;render();scrollTo(0,y)},
 logout(){S.user=null;S.sel=1;S.pick=[];S.py=null;S.more=6;S.filter="toPay";S.year="";go("login")},
-close(){dlg.close()},print(){window.print()},
+close(){dlg.close();const pe=document.getElementById("print");if(pe)pe.innerHTML=""},print(){window.print()},
 wreq(id){const p=api.payments().find(x=>x.id==id);if(p&&api.requestWreq(p.items)){p.status=="review"?openSent(p):openDone(p);toast(t("wreqOk"))}},newProd:openNewProd,productsInfo:openProductsInfo,contact:openContact,cert:openCert,faq:openFaq,myData:openData,
 complaint(){toast(t("complaintDone"))},certReq(){toast(t("certDone"))},dataReq(){toast(t("dataDone"))}};
 document.addEventListener("click",e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)dlg.close();return}
