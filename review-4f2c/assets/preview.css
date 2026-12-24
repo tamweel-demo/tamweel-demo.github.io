@@ -914,3 +914,10 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
 @media(max-width:640px){
   .logobar::before,.logobar::after{width:clamp(72px,22vw,96px)}
 }
+
+/* build 100: no frame on the sides — the band keeps one rule above and one below, and the
+   logos come in and out of the band like a tunnel: they fade at each open edge. */
+.logobar{border:0;border-top:1px solid #DFDCD3;border-bottom:1px solid #DFDCD3;border-radius:0;background:#fff}
+@media(max-width:760px){
+  .logobar{margin-inline:0;border:0;border-top:1px solid #DFDCD3;border-bottom:1px solid #DFDCD3;border-radius:0}
+}
