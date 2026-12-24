@@ -333,7 +333,8 @@
     if (/[?&]v=/.test(h)) return;
     var parts = h.split("#");
     var base = parts[0], hash = parts[1] ? "#" + parts[1] : "";
-    a.setAttribute("href", base + "?v=" + V + hash);
+    /* keep an existing query string intact: projects.html?proj=X must stay a valid query */
+    a.setAttribute("href", base + (base.indexOf("?") > -1 ? "&" : "?") + "v=" + V + hash);
   });
 })();
 

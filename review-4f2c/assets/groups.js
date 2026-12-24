@@ -65,7 +65,7 @@ var GROUPS = [{"c": "طلعت مصطفى", "p": ["الرحاب", "مدينتى",
     host.innerHTML = slice.map(function (g) {
       var many = g.p.length > 12;
       var chips = g.p.map(function (p) {
-        return '<a class="pchip" href="calculator.html">' + esc(p) + "</a>";
+        return '<a class="pchip" href="projects.html?proj=' + encodeURIComponent(p) + '#units">' + esc(p) + "</a>";
       }).join("");
       var mark = LOGOS[g.c]
         ? '<div class="dlogo has" data-plate="' + LOGOS[g.c].plate + '"><img src="assets/logos/' + LOGOS[g.c].f +
@@ -78,18 +78,30 @@ var GROUPS = [{"c": "طلعت مصطفى", "p": ["الرحاب", "مدينتى",
           '<div class="dmeta"><h3>' + esc(g.c) + '</h3><span class="tiny">' +
             projCount(g.p.length) + "</span></div>" +
         "</div>" +
-        '<div class="pchips' + (many ? " tall" : "") + '">' + chips + "</div>" +
-        (many ? '<button class="more2" type="button">اعرض كل المشاريع (' + g.p.length + ")</button>" : "") +
+        '<div class="pchips tall">' + chips + "</div>" +
+        '<button class="more2" type="button">عرض المزيد</button>' +
       "</section>";
     }).join("");
 
     renderPager(pages);
 
+    /* build 91: one row of chips by default. If the whole set fits in that row the card needs
+       no toggle at all, so measure and drop it. */
+    host.querySelectorAll(".dgroup").forEach(function (card) {
+      var box = card.querySelector(".pchips");
+      var btn = card.querySelector(".more2");
+      if (!box || !btn) return;
+      if (box.scrollHeight <= box.clientHeight + 2) {
+        box.classList.remove("tall");
+        btn.parentNode.removeChild(btn);
+      }
+    });
+
     host.querySelectorAll(".more2").forEach(function (b) {
       b.addEventListener("click", function () {
         var box = b.previousElementSibling;
-        box.classList.toggle("tall");
-        b.textContent = box.classList.contains("tall") ? b.textContent : "اعرض أقل";
+        var open = box.classList.toggle("tall");
+        b.textContent = open ? "عرض المزيد" : "عرض أقل";
       });
     });
   }

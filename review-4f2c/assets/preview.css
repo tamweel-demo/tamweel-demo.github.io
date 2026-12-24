@@ -853,3 +853,8 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
   #groups .pchips{gap:6px}
   #groups .more2{margin-top:8px}
 }
+
+/* build 91: chips collapse to a single row behind «عرض المزيد», and carry a clear black frame */
+#groups .pchips.tall{max-height:37px;-webkit-mask-image:none;mask-image:none}
+#groups .pchip{border:1px solid #0B1424;background:#fff}
+#groups .pchip:hover{background:#F2F5FD;border-color:#324FE3;color:#324FE3}

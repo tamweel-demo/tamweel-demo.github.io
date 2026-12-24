@@ -26,6 +26,50 @@
     { n: "محل بشارع تجاري", city: "القاهرة الجديدة", proj: "التجمع الأول", dev: "بالم هيلز", area: 90, price: 7300000, type: "تجاري", rooms: 0, baths: 1, yrs: 7, specs: "واجهة 8 متر · مخزن", img: "shopstreet", more: ["mall", "corner"], pc: 4 }
   ];
 
+  /* build 91: one sample unit per approved project so every project chip on the projects page
+     can open the units list filtered to that project. Same illustrative data as the inventory above. */
+  var APPROVED_UNITS = [
+    { n: "شقة في الرحاب", city: "القاهرة الجديدة", proj: "الرحاب", dev: "طلعت مصطفى", area: 130, price: 4300000, type: "سكني", rooms: 3, baths: 2, yrs: 10, specs: "3 غرف غرف · 2 حمام", img: "october", more: ["living", "kitchen"], pc: 4 },
+    { n: "شقة في مدينتى", city: "القاهرة الجديدة", proj: "مدينتى", dev: "طلعت مصطفى", area: 145, price: 5100000, type: "سكني", rooms: 3, baths: 2, yrs: 10, specs: "3 غرف غرف · 2 حمام", img: "compound2", more: ["living", "bedroom"], pc: 4 },
+    { n: "شقة في سيليا", city: "القاهرة الجديدة", proj: "سيليا", dev: "طلعت مصطفى", area: 120, price: 3900000, type: "سكني", rooms: 2, baths: 2, yrs: 7, specs: "غرفتين غرف · 2 حمام", img: "october", more: ["kitchen", "living"], pc: 4 },
+    { n: "شقة في الماي فير", city: "القاهرة الجديدة", proj: "الماي فير", dev: "طلعت مصطفى", area: 160, price: 6200000, type: "سكني", rooms: 3, baths: 3, yrs: 10, specs: "3 غرف غرف · 3 حمام", img: "villa", more: ["pool", "living"], pc: 4 },
+    { n: "شقة في الربوة", city: "القاهرة الجديدة", proj: "الربوة", dev: "طلعت مصطفى", area: 135, price: 4700000, type: "سكني", rooms: 3, baths: 2, yrs: 10, specs: "3 غرف غرف · 2 حمام", img: "compound2", more: ["kitchen", "bedroom"], pc: 4 },
+    { n: "شقة في بورتو أكتوبر", city: "6 أكتوبر", proj: "بورتو أكتوبر", dev: "عامر جروب", area: 115, price: 3400000, type: "سكني", rooms: 2, baths: 2, yrs: 10, specs: "غرفتين غرف · 2 حمام", img: "october", more: ["living", "kitchen"], pc: 4 },
+    { n: "شقة في بورتو بيراميدز", city: "6 أكتوبر", proj: "بورتو بيراميدز", dev: "عامر جروب", area: 125, price: 3600000, type: "سكني", rooms: 2, baths: 2, yrs: 10, specs: "غرفتين غرف · 2 حمام", img: "compound2", more: ["kitchen", "living"], pc: 4 },
+    { n: "شقة في بورتو ريزيدينس", city: "6 أكتوبر", proj: "بورتو ريزيدينس", dev: "عامر جروب", area: 140, price: 4200000, type: "سكني", rooms: 3, baths: 2, yrs: 10, specs: "3 غرف غرف · 2 حمام", img: "october", more: ["living", "bedroom"], pc: 4 },
+    { n: "شقة في بورتو سعيد", city: "القاهرة الجديدة", proj: "بورتو سعيد", dev: "عامر جروب", area: 130, price: 4800000, type: "سكني", rooms: 3, baths: 2, yrs: 10, specs: "3 غرف غرف · 2 حمام", img: "compound2", more: ["kitchen", "living"], pc: 4 },
+    { n: "مكتب في بورتو كايرو ميديكال سنتر", city: "القاهرة الجديدة", proj: "بورتو كايرو ميديكال سنتر", dev: "عامر جروب", area: 75, price: 5900000, type: "إداري", rooms: 0, baths: 2, yrs: 7, specs: "تشطيب كامل · 2 مكتب", img: "offint", more: ["office", "cowork"], pc: 4 },
+    { n: "شقة في بورتو مارينا", city: "الساحل الشمالي", proj: "بورتو مارينا", dev: "عامر جروب", area: 105, price: 8600000, type: "سكني", rooms: 2, baths: 2, yrs: 7, specs: "غرفتين غرف · 2 حمام", img: "chalet", more: ["pool", "living"], pc: 4 },
+    { n: "شقة في بورتو نيو كايرو", city: "القاهرة الجديدة", proj: "بورتو نيو كايرو", dev: "عامر جروب", area: 135, price: 4900000, type: "سكني", rooms: 3, baths: 2, yrs: 10, specs: "3 غرف غرف · 2 حمام", img: "compound2", more: ["living", "kitchen"], pc: 4 },
+    { n: "شقة في بورتو السخنة", city: "العين السخنة", proj: "بورتو السخنة", dev: "عامر جروب", area: 110, price: 5200000, type: "سكني", rooms: 2, baths: 2, yrs: 7, specs: "غرفتين غرف · 2 حمام", img: "sokhna", more: ["pool", "living"], pc: 4 },
+    { n: "شقة في بورتو مطروح", city: "مرسى مطروح", proj: "بورتو مطروح", dev: "عامر جروب", area: 100, price: 4600000, type: "سكني", rooms: 2, baths: 1, yrs: 7, specs: "غرفتين غرف · 1 حمام", img: "chalet", more: ["pool", "bedroom"], pc: 4 },
+    { n: "شقة في جولف بورتو السخنة", city: "العين السخنة", proj: "جولف بورتو السخنة", dev: "عامر جروب", area: 150, price: 7100000, type: "سكني", rooms: 3, baths: 3, yrs: 10, specs: "3 غرف غرف · 3 حمام", img: "sokhna", more: ["pool", "living"], pc: 4 },
+    { n: "شقة في جولف بورتو مارينا", city: "الساحل الشمالي", proj: "جولف بورتو مارينا", dev: "عامر جروب", area: 140, price: 9400000, type: "سكني", rooms: 3, baths: 2, yrs: 10, specs: "3 غرف غرف · 2 حمام", img: "chalet", more: ["pool", "living"], pc: 4 },
+    { n: "شقة في بورتو ثاوث بيتش", city: "العين السخنة", proj: "بورتو ثاوث بيتش", dev: "عامر جروب", area: 95, price: 4300000, type: "سكني", rooms: 2, baths: 1, yrs: 7, specs: "غرفتين غرف · 1 حمام", img: "sokhna", more: ["pool", "bedroom"], pc: 4 },
+    { n: "شقة في توب ناينتي", city: "القاهرة الجديدة", proj: "توب ناينتي", dev: "عامر جروب", area: 155, price: 6800000, type: "سكني", rooms: 3, baths: 3, yrs: 10, specs: "3 غرف غرف · 3 حمام", img: "compound2", more: ["living", "bedroom"], pc: 4 },
+    { n: "مكتب في مشروع ( مييتنج بوينت )", city: "القاهرة الجديدة", proj: "مشروع ( مييتنج بوينت )", dev: "عامر جروب", area: 90, price: 6400000, type: "إداري", rooms: 0, baths: 2, yrs: 7, specs: "تشطيب كامل · 2 مكتب", img: "offtower", more: ["office", "cowork"], pc: 4 },
+    { n: "شقة في جرين 5", city: "6 أكتوبر", proj: "جرين 5", dev: "مباني ادريس", area: 125, price: 3600000, type: "سكني", rooms: 2, baths: 2, yrs: 10, specs: "غرفتين غرف · 2 حمام", img: "october", more: ["kitchen", "living"], pc: 4 },
+    { n: "شقة في الجونة", city: "الغردقة", proj: "الجونة", dev: "أوراسكوم", area: 120, price: 5400000, type: "سكني", rooms: 2, baths: 2, yrs: 7, specs: "غرفتين غرف · 2 حمام", img: "sokhna", more: ["pool", "living"], pc: 4 },
+    { n: "شقة في مارينا أبو تيج", city: "الغردقة", proj: "مارينا أبو تيج", dev: "أوراسكوم", area: 135, price: 6100000, type: "سكني", rooms: 3, baths: 2, yrs: 7, specs: "3 غرف غرف · 2 حمام", img: "chalet", more: ["pool", "bedroom"], pc: 4 },
+    { n: "شقة في بالم باركس", city: "القاهرة الجديدة", proj: "بالم باركس", dev: "بالم هيلز", area: 140, price: 5200000, type: "سكني", rooms: 3, baths: 2, yrs: 10, specs: "3 غرف غرف · 2 حمام", img: "compound2", more: ["living", "kitchen"], pc: 4 },
+    { n: "شقة في بالم هيلز- قطامية اكستنشن", city: "القاهرة الجديدة", proj: "بالم هيلز- قطامية اكستنشن", dev: "بالم هيلز", area: 150, price: 5800000, type: "سكني", rooms: 3, baths: 3, yrs: 10, specs: "3 غرف غرف · 3 حمام", img: "villa", more: ["pool", "living"], pc: 4 },
+    { n: "شقة في بالم هيلز- قطامية", city: "القاهرة الجديدة", proj: "بالم هيلز- قطامية", dev: "بالم هيلز", area: 160, price: 6500000, type: "سكني", rooms: 3, baths: 3, yrs: 10, specs: "3 غرف غرف · 3 حمام", img: "compound2", more: ["living", "bedroom"], pc: 4 },
+    { n: "شقة في جولف اكستنشن", city: "القاهرة الجديدة", proj: "جولف اكستنشن", dev: "بالم هيلز", area: 145, price: 5600000, type: "سكني", rooms: 3, baths: 2, yrs: 10, specs: "3 غرف غرف · 2 حمام", img: "october", more: ["kitchen", "living"], pc: 4 },
+    { n: "شقة في جولف بالم هيلز", city: "القاهرة الجديدة", proj: "جولف بالم هيلز", dev: "بالم هيلز", area: 175, price: 7400000, type: "سكني", rooms: 4, baths: 3, yrs: 10, specs: "4 غرف غرف · 3 حمام", img: "villa", more: ["pool", "living"], pc: 4 },
+    { n: "شقة في فيليدج جاردنز قطامية", city: "القاهرة الجديدة", proj: "فيليدج جاردنز قطامية", dev: "بالم هيلز", area: 130, price: 5000000, type: "سكني", rooms: 3, baths: 2, yrs: 10, specs: "3 غرف غرف · 2 حمام", img: "compound2", more: ["kitchen", "bedroom"], pc: 4 },
+    { n: "شقة في هاسيندا باي", city: "الساحل الشمالي", proj: "هاسيندا باي", dev: "بالم هيلز", area: 115, price: 7900000, type: "سكني", rooms: 2, baths: 2, yrs: 7, specs: "غرفتين غرف · 2 حمام", img: "chalet", more: ["pool", "living"], pc: 4 },
+    { n: "شقة في داره جاردنز", city: "القاهرة الجديدة", proj: "داره جاردنز", dev: "صبور", area: 140, price: 5400000, type: "سكني", rooms: 3, baths: 2, yrs: 10, specs: "3 غرف غرف · 2 حمام", img: "compound2", more: ["living", "kitchen"], pc: 4 },
+    { n: "شقة في بيفرلي هيلز", city: "6 أكتوبر", proj: "بيفرلي هيلز", dev: "سوديك", area: 150, price: 5900000, type: "سكني", rooms: 3, baths: 3, yrs: 10, specs: "3 غرف غرف · 3 حمام", img: "villa", more: ["pool", "living"], pc: 4 },
+    { n: "شقة في فورتي ويست", city: "6 أكتوبر", proj: "فورتي ويست", dev: "سوديك", area: 135, price: 5100000, type: "سكني", rooms: 3, baths: 2, yrs: 10, specs: "3 غرف غرف · 2 حمام", img: "october", more: ["living", "kitchen"], pc: 4 },
+    { n: "محل في أكتوبر بلازا", city: "6 أكتوبر", proj: "أكتوبر بلازا", dev: "سوديك", area: 70, price: 8300000, type: "تجاري", rooms: 0, baths: 1, yrs: 7, specs: "واجهة على الشارع · أرضي", img: "retail", more: ["shopstreet", "mall"], pc: 4 },
+    { n: "شقة في اليجريا", city: "6 أكتوبر", proj: "اليجريا", dev: "سوديك", area: 125, price: 4600000, type: "سكني", rooms: 2, baths: 2, yrs: 10, specs: "غرفتين غرف · 2 حمام", img: "compound2", more: ["kitchen", "living"], pc: 4 },
+    { n: "شقة في ويست تاون", city: "6 أكتوبر", proj: "ويست تاون", dev: "سوديك", area: 145, price: 5500000, type: "سكني", rooms: 3, baths: 2, yrs: 10, specs: "3 غرف غرف · 2 حمام", img: "october", more: ["living", "bedroom"], pc: 4 },
+    { n: "شقة في بوليجون", city: "القاهرة الجديدة", proj: "بوليجون", dev: "سوديك", area: 140, price: 5300000, type: "سكني", rooms: 3, baths: 2, yrs: 10, specs: "3 غرف غرف · 2 حمام", img: "compound2", more: ["kitchen", "living"], pc: 4 },
+    { n: "شقة في ايست تاون", city: "القاهرة الجديدة", proj: "ايست تاون", dev: "سوديك", area: 155, price: 6000000, type: "سكني", rooms: 3, baths: 3, yrs: 10, specs: "3 غرف غرف · 3 حمام", img: "october", more: ["living", "bedroom"], pc: 4 },
+    { n: "شقة في فيليت", city: "القاهرة الجديدة", proj: "فيليت", dev: "سوديك", area: 165, price: 7000000, type: "سكني", rooms: 4, baths: 3, yrs: 10, specs: "4 غرف غرف · 3 حمام", img: "villa", more: ["pool", "living"], pc: 4 }
+  ];
+  UNITS = UNITS.concat(APPROVED_UNITS);
+
   var F = { type: "الكل", city: "", proj: "", dev: "", rooms: "", baths: "", areaMin: "", areaMax: "", priceMin: "", priceMax: "", yrs: "", sort: "def" };
   var countEl = document.getElementById("units-count");
   var emptyEl = document.getElementById("units-empty");
@@ -173,6 +217,28 @@
     render();
   });
 
+  /* build 91: the project chips on the projects page deep-link here as
+     projects.html?proj=<project>#units — pre-select the filters from the query string. */
+  var applyParams = function () {
+    if (!window.URLSearchParams) return;
+    var qs = new URLSearchParams(location.search);
+    var set = function (key, id) {
+      var v = qs.get(key);
+      if (!v) return;
+      F[key] = v;
+      var el = document.getElementById(id);
+      if (el) el.value = v;
+    };
+    set("proj", "f-proj");
+    set("dev", "f-dev");
+    set("city", "f-city");
+    set("type", "f-type");
+    var sel = document.getElementById("f-type");
+    if (sel && F.type) {
+      chips.forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-filter") === F.type ? "true" : "false"); });
+    }
+  };
+
   /* deep links from the nav: projects.html#sakan / #edari / #tegari */
   var applyHash = function () {
     var h = (location.hash || "").replace("#", "");
@@ -186,6 +252,7 @@
     }
   };
   window.addEventListener("hashchange", applyHash);
+  applyParams();
   applyHash();
   render();
 })();
