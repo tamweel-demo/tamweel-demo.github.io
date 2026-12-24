@@ -830,3 +830,7 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
 @media(min-width:901px){
   #groups{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
 }
+
+/* build 86: every project chip inside an approved-projects card gets a frame in the brand accent colour */
+#groups .pchip{border-color:#324FE3}
+#groups .pchip:hover{background:#F2F5FD}
