@@ -867,12 +867,11 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
 .tcarousel{position:relative}
 .tcarousel .parrow,.tcarousel .pnav{display:none}
 @media(max-width:560px){
-  .tcarousel .parrow{display:grid;position:absolute;top:35%;transform:translateY(-50%);z-index:3;
-    width:38px;height:38px;box-shadow:0 6px 18px rgba(11,20,36,.12)}
-  .tcarousel .parrow:hover{transform:translateY(-50%) scale(1.04)}
-  .tcarousel .parrow-prev{right:-6px}
-  .tcarousel .parrow-next{left:-6px}
-  .tcarousel .pnav{display:flex;margin-top:14px}
+  /* build 95: the arrows sit in the control row under the card, never on the photo */
+  .tcarousel .pnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}
+  .tcarousel .pnav .parrow{display:grid;position:static;top:auto;transform:none;z-index:auto;
+    width:40px;height:40px;box-shadow:none}
+  .tcarousel .pnav .parrow:hover{transform:scale(1.04);background:#F2F5FD;border-color:#324EDE}
   .ab-team{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
     gap:14px;margin-top:20px;padding-bottom:4px;scrollbar-width:none;-ms-overflow-style:none}
   .ab-team::-webkit-scrollbar{display:none}

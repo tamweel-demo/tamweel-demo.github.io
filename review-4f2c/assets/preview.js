@@ -351,9 +351,20 @@
     }).join("");
   }
   var dotEls = dots ? [].slice.call(dots.children) : [];
+  var pInstant = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* build 95: endless loop — past the last product wraps to the first, before the first wraps
+     to the last, same as the team carousel. */
   function go(i) {
-    i = Math.max(0, Math.min(slides.length - 1, i));
-    slides[i].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    var n = slides.length;
+    i = ((i % n) + n) % n;
+    if (pInstant) {
+      var was = track.style.scrollBehavior;
+      track.style.scrollBehavior = "auto";
+      slides[i].scrollIntoView({ block: "nearest", inline: "center" });
+      track.style.scrollBehavior = was;
+    } else {
+      slides[i].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
     dotEls.forEach(function (d, k) { d.classList.toggle("on", k === i); });
   }
   function current() {
@@ -413,9 +424,25 @@
     });
     return best;
   }
+  var instant = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var animating = false, animTimer = null;
+  /* build 95: endless loop — next on the last member wraps to the first, previous on the
+     first wraps to the last, so there are no dead ends. */
   function go(i) {
-    i = Math.max(0, Math.min(slides.length - 1, i));
-    slides[i].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    var n = slides.length;
+    i = ((i % n) + n) % n;
+    animating = true;
+    clearTimeout(animTimer);
+    animTimer = setTimeout(function () { animating = false; }, 700);
+    if (instant) {
+      /* the track carries CSS scroll-behavior:smooth, which "auto" would honour — force a jump */
+      var was = track.style.scrollBehavior;
+      track.style.scrollBehavior = "auto";
+      slides[i].scrollIntoView({ block: "nearest", inline: "center" });
+      track.style.scrollBehavior = was;
+    } else {
+      slides[i].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
     setDot(i);
   }
   if (next) next.addEventListener("click", function () { go(current() + 1); });
@@ -423,6 +450,7 @@
   dotEls.forEach(function (d, i) { d.addEventListener("click", function () { go(i); }); });
   var timer = null;
   track.addEventListener("scroll", function () {
+    if (animating) return;
     clearTimeout(timer);
     timer = setTimeout(function () { setDot(current()); }, 90);
   });
