@@ -6,15 +6,9 @@
     return Math.round(n).toLocaleString("en-US");
   };
 
-  /* ---------- mobile nav ---------- */
-  var burger = document.querySelector(".burger");
-  if (burger) {
-    burger.addEventListener("click", function () {
-      var h = document.querySelector("header.site");
-      var open = h.classList.toggle("open");
-      burger.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-  }
+  /* mobile nav: handled once, by the delegated listener in preview.js (build 90).
+     A second direct listener here toggled the same class a second time, so on pages that
+     load both files every tap opened and immediately re-closed the drawer. */
 
   /* ---------- calculator ---------- */
   function monthly(price, dpPct, years, ratePct) {

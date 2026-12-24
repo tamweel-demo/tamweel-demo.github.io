@@ -33,15 +33,28 @@
 
   window.TW = { fmt: fmt, num: num, pay: pay, schedule: schedule, RATE: RATE, KEY: KEY };
 
-  /* mobile nav */
-  var burger = document.querySelector(".burger");
-  if (burger) {
-    burger.addEventListener("click", function () {
-      var h = document.querySelector("header.site");
-      var open = h.classList.toggle("open");
-      burger.setAttribute("aria-expanded", open ? "true" : "false");
-    });
+  /* mobile nav — delegated on document so the toggle keeps working after the page comes
+     back from the back/forward cache (build 90: on iOS the drawer could stay "open" off-screen
+     and swallow taps, so the menu looked dead until a full reload). */
+  function navClose() {
+    var h = document.querySelector("header.site");
+    if (h) h.classList.remove("open");
+    var b = document.querySelector(".burger");
+    if (b) b.setAttribute("aria-expanded", "false");
   }
+  document.addEventListener("click", function (e) {
+    var burger = e.target && e.target.closest ? e.target.closest(".burger") : null;
+    if (!burger) return;
+    var h = document.querySelector("header.site");
+    if (!h) return;
+    var open = h.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  window.addEventListener("pageshow", function () { navClose(); });
+  window.addEventListener("pagehide", function () { navClose(); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") navClose();
+  });
 
   /* any inline mini calculator: [data-calc] */
   document.querySelectorAll("[data-calc]").forEach(function (root) {
