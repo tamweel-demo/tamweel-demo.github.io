@@ -921,3 +921,34 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
 @media(max-width:760px){
   .logobar{margin-inline:0;border:0;border-top:1px solid #DFDCD3;border-bottom:1px solid #DFDCD3;border-radius:0}
 }
+
+/* build 101: the band's white background runs the full width of the screen, so no side edge
+   shows against the tinted section behind it, and the top and bottom rules run with it. The
+   faint line art still stays hidden behind the white, and the logos still fade at the real
+   screen edges. */
+.logobar{
+  margin-inline:calc(50% - 50vw);
+  border:0;
+  border-top:1px solid #DFDCD3;
+  border-bottom:1px solid #DFDCD3;
+  border-radius:0;
+  background:#fff;
+  padding-inline:0;
+}
+@media(max-width:760px){
+  .logobar{margin-inline:calc(50% - 50vw);border:0;border-top:1px solid #DFDCD3;border-bottom:1px solid #DFDCD3;border-radius:0}
+}
+
+/* build 102: the band sits outside the content column, so its white background and its top
+   and bottom rules run edge to edge on the screen at every width — no side edge, no second
+   colour showing at the sides, and the faint line art stays hidden behind the white. */
+.logobar{
+  margin-inline:0;
+  width:auto;
+  border:0;
+  border-top:1px solid #DFDCD3;
+  border-bottom:1px solid #DFDCD3;
+  border-radius:0;
+  background:#fff;
+  padding-inline:0;
+}
