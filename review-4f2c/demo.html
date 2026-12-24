@@ -294,9 +294,9 @@ dialog::backdrop{background:#1a2147a6}
 <style>
 .planh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px;font-size:13.5px;font-weight:800;color:#0B1424}
 .pygrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 16px}
-.py{border:1px solid var(--line);border-radius:14px;background:#F7F8FC;padding:10px 4px;text-align:center;font:inherit;cursor:pointer}
+.py{border:1px solid var(--line);border-radius:14px;background:#F7F8FC;padding:10px 4px;text-align:center;font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:58px}
 .py b{display:block;font-size:13.5px;font-weight:800;color:#0B1424}
-.py span{display:block;margin-top:3px;font-size:10px;color:#8B93A3}
+.py span{display:block;min-height:12px;font-size:10px;line-height:12px;color:#8B93A3}
 .py.done{background:#324EDE;border-color:#324EDE}
 .py.done b,.py.done span{color:#fff}
 .py.on{border:2px solid #324EDE;background:#EEF2FE}
@@ -577,7 +577,7 @@ inst(){const all=api.schedule(),u=all.filter(s=>!s.paid),c=api.contract();
   return`<div class="titl"><h1 tabindex="-1">${t("inst")}</h1><p class="mute">${t("instS")}</p></div>
   <div class="pms csw" role="group" aria-label="${t("myProducts")}">${api.products().map(pp=>`<button type="button" data-sw="${pp.i}" aria-pressed="${pp.i==api.active()}"><bdi>${esc(pp.contract)}</bdi><b>${t(pp.typeKey)}</b></button>`).join("")}</div>
   <section class="sec"><div class="planh"><span>${t("planTerm",{y:Math.round(c.term/12),n:c.term})}</span><span class="mute">${t("planPaid",{p:all.length-u.length,t:all.length})}</span></div>
-  <div class="pygrid">${years.map(yy=>{const a=all.filter(s=>s.due.getFullYear()==yy),p=a.filter(s=>s.paid).length,dn=p==a.length;return `<button class="py${dn?" done":""}${yy==y?" on":""}" data-yr="${yy}"><b>${yy}</b><span>${dn?t("done"):""}</span></button>`}).join("")}</div>
+  <div class="pygrid">${years.map(yy=>{const a=all.filter(s=>s.due.getFullYear()==yy),p=a.filter(s=>s.paid).length,dn=p==a.length;return `<button class="py${dn?" done":""}${yy==y?" on":""}" data-yr="${yy}"><b>${yy}</b><span>${dn?t("done"):"&nbsp;"}</span></button>`}).join("")}</div>
   <div class="planh"><span>${y}</span><span class="mute">${t("paidInYear",{p:paidY,n:inY.length})}</span></div>
   <div class="pmgrid">${inY.map(s=>{const st=kind(s),pk=S.pick.includes(s.no),stl=st=="paid"?t("pmPaid"):st=="review"?t("pmReview"):st=="late"?t("pmLate"):st=="now"?t("pmNow"):t("pmDue",{d:s.due.getDate()+"."+(s.due.getMonth()+1)});return `<button class="pm ${st}${pk?" pick":""}" ${st=="paid"?`data-recv="${s.no}"`:`data-mon="${s.no}" aria-pressed="${pk}"`}><b>${MN[s.due.getMonth()]}</b><span>${t("no")} ${s.no}</span><span class="pmv">${money(s.amount)}</span><span class="pmd">${stl}</span>${st=="late"&&s.fee?`<span class="pmf">+${money(s.fee)}</span>`:""}</button>`}).join("")}</div>
   <div style="margin-top:14px">${legend(all)}</div>
