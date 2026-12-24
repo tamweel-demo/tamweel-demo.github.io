@@ -608,7 +608,7 @@ function pdotSync(){const r=$(".prow"),d=$(".pdots");if(!r||!d||!r.children.leng
  const at=()=>Math.min(r.children.length-1,Math.max(0,Math.round(Math.abs(r.scrollLeft)/w())));
  const paint=i=>[...d.children].forEach((b,k)=>b.setAttribute("aria-current",k==i?"true":"false"));
  const a=Math.max(0,api.active());r.scrollLeft=sg()*w()*a;paint(a);
- r.onscroll=()=>{clearTimeout(r._t);r._t=setTimeout(()=>paint(at()),70)};}
+ r.onscroll=()=>{clearTimeout(r._t);r._t=setTimeout(()=>{const i=at();paint(i);if(i!==api.active()){const y=scrollY;api.setActive(i);S.sel=1;S.pick=[];S.py=null;S.more=6;S.year="";S.ct=[];render();scrollTo(0,y)}},80)};}
 const pgo=i=>{const r=$(".prow");if(!r||!r.children.length)return;r.scrollTo({left:(document.documentElement.dir=="rtl"?-1:1)*(r.children[0].getBoundingClientRect().width+10)*i,behavior:"smooth"})};
 
 /* ============================ SHEETS ============================ */
