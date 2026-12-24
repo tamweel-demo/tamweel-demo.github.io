@@ -861,3 +861,20 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
 #groups .pchip{border:1px solid #0B1424;background:#fff;height:34px;line-height:32px;padding:0 8px;
   text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 #groups .pchip:hover{background:#F2F5FD;border-color:#324FE3;color:#324FE3}
+
+/* build 93: «فريقنا» on phones becomes a swipeable carousel with arrows and dots,
+   the same mechanics as the products carousel. Desktop keeps the four-up grid. */
+.tcarousel{position:relative}
+.tcarousel .parrow,.tcarousel .pnav{display:none}
+@media(max-width:560px){
+  .tcarousel .parrow{display:grid;position:absolute;top:35%;transform:translateY(-50%);z-index:3;
+    width:38px;height:38px;box-shadow:0 6px 18px rgba(11,20,36,.12)}
+  .tcarousel .parrow:hover{transform:translateY(-50%) scale(1.04)}
+  .tcarousel .parrow-prev{right:-6px}
+  .tcarousel .parrow-next{left:-6px}
+  .tcarousel .pnav{display:flex;margin-top:14px}
+  .ab-team{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+    gap:14px;margin-top:20px;padding-bottom:4px;scrollbar-width:none;-ms-overflow-style:none}
+  .ab-team::-webkit-scrollbar{display:none}
+  .ab-team .tcard{flex:0 0 100%;min-width:0;scroll-snap-align:center}
+}

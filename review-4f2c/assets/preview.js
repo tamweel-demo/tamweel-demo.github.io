@@ -386,3 +386,48 @@
     });
   });
 })();
+
+/* build 93: «فريقنا» carousel on phones — arrows, dots and native swipe, same behaviour
+   as the products carousel. Above 560px the section stays the four-up grid. */
+(function () {
+  var track = document.getElementById("team-track");
+  if (!track) return;
+  var slides = [].slice.call(track.querySelectorAll(".tcard"));
+  if (!slides.length) return;
+  var prev = document.getElementById("t-prev"), next = document.getElementById("t-next");
+  var dots = document.getElementById("t-dots");
+  if (dots) {
+    dots.innerHTML = slides.map(function (s, i) {
+      return '<button class="pdot' + (i === 0 ? " on" : "") + '" type="button" aria-label="العضو ' + (i + 1) + '"></button>';
+    }).join("");
+  }
+  var dotEls = dots ? [].slice.call(dots.children) : [];
+  function setDot(i) { dotEls.forEach(function (d, k) { d.classList.toggle("on", k === i); }); }
+  function current() {
+    var mid = track.getBoundingClientRect().left + track.clientWidth / 2;
+    var best = 0, bestD = Infinity;
+    slides.forEach(function (s, i) {
+      var r = s.getBoundingClientRect();
+      var d = Math.abs(r.left + r.width / 2 - mid);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    return best;
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    slides[i].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    setDot(i);
+  }
+  if (next) next.addEventListener("click", function () { go(current() + 1); });
+  if (prev) prev.addEventListener("click", function () { go(current() - 1); });
+  dotEls.forEach(function (d, i) { d.addEventListener("click", function () { go(i); }); });
+  var timer = null;
+  track.addEventListener("scroll", function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { setDot(current()); }, 90);
+  });
+  track.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") go(current() + 1);
+    if (e.key === "ArrowRight") go(current() - 1);
+  });
+})();
