@@ -831,9 +831,11 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
   #groups{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
 }
 
-/* build 86: every project chip inside an approved-projects card gets a frame in the brand accent colour */
-#groups .pchip{border-color:#324FE3}
-#groups .pchip:hover{background:#F2F5FD}
+/* build 89: the accent frame goes around the whole developer card, not the chips
+   (build 86 put it on the chips; he wants it on the card instead). */
+#groups .pchip{border-color:var(--line)}
+#groups .pchip:hover{background:#F2F5FD;border-color:#324FE3;color:#324FE3}
+#groups .dgroup{border:1.5px solid #324FE3}
 
 /* build 87: the logo marquee band is gone, so the section head no longer needs the
    old 40px clearance before the counters — close the dead space on phones. */
