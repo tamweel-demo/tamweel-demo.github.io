@@ -457,19 +457,21 @@ const api=(()=>{
     contract:()=>({financed:cur().financed,monthly:cur().monthly,term:cur().term,typeKey:cur().typeKey,propKey:cur().propKey,contract:cur().contract}),
     schedule:()=>cur().sched, payments:()=>cur().pays, chequeReqs:()=>cur().reqs,
     async startPayment(nos,card,method="visa"){await wait(900);if(method=="visa"&&card=="4000000000000002")throw"decl";pending={nos,last:method=="visa"?card.slice(-4):"",p:active,method}},
-    async confirmPayment(code,wreq){await wait(900);const mth=pending.method||"visa";if(mth!="instapay"&&code!="123456")throw"eCode";
+    async confirmPayment(code){await wait(900);const mth=pending.method||"visa";if(mth!="instapay"&&code!="123456")throw"eCode";
       const prod=P[pending.p],sched=prod.sched,pays=prod.pays;
       const add=(date,items,amount,method,last,status="ok")=>pays.unshift({id:pays.length+1,date,items,amount,method,last,status,chqs:items.map(n=>sched[n-1].chq),ref:"SMP-"+(100200+pays.length*37)});
       const it=sched.filter(s=>pending.nos.includes(s.no));
       add(new Date(),pending.nos,it.reduce((a,s)=>a+s.amount+s.fee,0),mth,pending.last);it.forEach(s=>s.paid=true);
-      if(wreq){prod.reqs.unshift({id:prod.reqs.length+1,date:new Date(),items:pending.nos.slice(),status:"review",ref:"CHQ-R-"+(300100+prod.reqs.length*41)});it.forEach(s=>s.wreq=true)}
       const out=pays[0];pending=null;return out},
-    async submitOffline(nos,method,proof,wreq){await wait(900);
+    async submitOffline(nos,method,proof){await wait(900);
       const prod=P[active],sched=prod.sched,pays=prod.pays,it=sched.filter(s=>nos.includes(s.no));
       const rec={id:pays.length+1,date:new Date(),items:nos.slice(),amount:it.reduce((a,s)=>a+s.amount+s.fee,0),method,last:"",status:"review",chqs:nos.map(n=>sched[n-1].chq),ref:"SMP-"+(100200+pays.length*37),proof:proof||""};
       pays.unshift(rec);it.forEach(s=>s.review=true);
-      if(wreq){prod.reqs.unshift({id:prod.reqs.length+1,date:new Date(),items:nos.slice(),status:"review",ref:"CHQ-R-"+(300100+prod.reqs.length*41)});it.forEach(s=>s.wreq=true)}
-      return rec}
+      return rec},
+    requestWreq(nos){const prod=P[active],sched=prod.sched;
+      if(prod.reqs.some(r=>r.items.some(n=>nos.includes(n))))return false;
+      prod.reqs.unshift({id:prod.reqs.length+1,date:new Date(),items:nos.slice(),status:"review",ref:"CHQ-R-"+(300100+prod.reqs.length*41)});
+      sched.filter(s=>nos.includes(s.no)).forEach(s=>s.wreq=true);return true}
   };
 })();
 
@@ -632,10 +634,10 @@ function openPay(nos){payN=nos;const it=api.schedule().filter(s=>nos.includes(s.
   const body=S.pm=="off"?offBody()
     :`<form data-form="card" novalidate>${alertBox}${field("card",t("cardNo"),{num:1,max:19})}<div class="two">${field("exp",t("exp"),{num:1,max:5})}${field("cvv",t("cvv"),{num:1,max:3,hint:t("cvvH")})}</div>${field("cname",t("cname"))}
   <button class="btn" type="submit">${t("pay")}</button></form><div class="note">${t("testCard")}<br><button class="link" data-a="fillCard">${t("fillCard")}</button></div>`;
-  const early=it.every(s=>s.due>TODAY);
-  const chq=early?`<div class="chqbox"><div class="chqh"><b>${t("wreqT")}</b><span class="small mute">${t("wreqN")}</span></div><div class="chqrow"><span class="mute">${t("chqNo")}</span><b class="ltr">${it.map(s=>s.chq).join(", ")}</b></div><button type="button" class="btn ${S.wreq?"":"line"}" data-a="wreq">${S.wreq?`${t("wreqS")} · ${t("underReview")}`:t("wreqB")}</button></div>`:"";
-  sheet(t("payT"),`<dl class="kv"><div><dt>${nSel(nos.length)}</dt><dd>${money(owed(it)-fee)}</dd></div>${fee?`<div><dt>${t("lateFee")}</dt><dd>${money(fee)}</dd></div>`:""}<div class="tot"><dt>${t("total")}</dt><dd>${tot}</dd></div></dl>${sw}${chq}${body}`)}
-function openSent(p){sheet(t("sentT"),`<div class="done"><p style="font-size:17px">${t("sentS",{a:`<b>${money(p.amount)}</b>`})}</p><p class="mute small">${t("ref")} <bdi>${p.ref}</bdi></p></div><p class="note">${t("sentP")}</p><button class="btn" data-rec="${p.id}">${t("viewSub")}</button><button class="btn line" data-a="close">${t("close")}</button><p class="sample">${t("sampleR")}</p>`)}
+  sheet(t("payT"),`<dl class="kv"><div><dt>${nSel(nos.length)}</dt><dd>${money(owed(it)-fee)}</dd></div>${fee?`<div><dt>${t("lateFee")}</dt><dd>${money(fee)}</dd></div>`:""}<div class="tot"><dt>${t("total")}</dt><dd>${tot}</dd></div></dl>${sw}${body}`)}
+const chqAsk=p=>{const it=api.schedule().filter(s=>p.items.includes(s.no));if(!it.length||!it.every(s=>s.due>TODAY))return "";const done=it.some(s=>s.wreq);
+  return `<div class="chqbox"><div class="chqh"><b>${t("wreqT")}</b><span class="small mute">${t("wreqN")}</span></div><div class="chqrow"><span class="mute">${t("chqNo")}</span><b class="ltr">${it.map(s=>s.chq).join(", ")}</b></div><button type="button" class="btn ${done?"":"line"}" data-wreq="${p.id}" ${done?"disabled":""}>${done?`${t("wreqS")} · ${t("underReview")}`:t("wreqB")}</button></div>`};
+function openSent(p){sheet(t("sentT"),`<div class="done"><p style="font-size:17px">${t("sentS",{a:`<b>${money(p.amount)}</b>`})}</p><p class="mute small">${t("ref")} <bdi>${p.ref}</bdi></p></div><p class="note">${t("sentP")}</p>${chqAsk(p)}<button class="btn" data-rec="${p.id}">${t("viewSub")}</button><button class="btn line" data-a="close">${t("close")}</button><p class="sample">${t("sampleR")}</p>`)}
 
 function openNewProd(){sheet(t("newProdT"),`<p>${t("newProdS")}</p><h3 style="margin:14px 0 6px;font-size:15px">${t("newProdSteps")}</h3><ol style="margin:0;padding-inline-start:20px;line-height:1.9"><li>${t("step1")}</li><li>${t("step2")}</li><li>${t("step3")}</li></ol><button class="btn line" data-a="productsInfo">${t("prodInfoT")}</button><button class="btn line" data-a="contact">${t("callUs")}</button><p class="sample">${t("protoNote")}</p>`)}
 function openProductsInfo(){sheet(t("prodInfoT"),`<dl class="kv"><div><dt>${t("prodBuy")}</dt><dd>${t("prodBuyS")}</dd></div><div><dt>${t("prodIjara")}</dt><dd>${t("prodIjaraS")}</dd></div><div><dt>${t("prodFinish")}</dt><dd>${t("prodFinishS")}</dd></div><div><dt>${t("prodPort")}</dt><dd>${t("prodPortS")}</dd></div></dl><p class="sample">${t("protoNote")}</p>`)}
@@ -644,7 +646,7 @@ function openCert(){sheet(t("certT"),`<p>${t("certS")}</p><button class="btn" da
 function openFaq(){sheet(t("faqT"),`<dl class="kv"><div><dt>${t("faq1")}</dt><dd>${t("faq1a")}</dd></div><div><dt>${t("faq2")}</dt><dd>${t("faq2a")}</dd></div><div><dt>${t("faq3")}</dt><dd>${t("faq3a")}</dd></div><div><dt>${t("faq4")}</dt><dd>${t("faq4a")}</dd></div></dl>`)}
 function openData(){sheet(t("dataT"),`<p>${t("dataS")}</p><button class="btn" data-a="dataReq">${t("dataBtn")}</button><p class="sample">${t("protoNote")}</p>`)}
 function openBank(){sheet(t("bankT"),`<p>${t("bankS",{a:`<b>${money(owed(api.schedule().filter(s=>payN.includes(s.no))))}</b>`})}</p><form data-form="bank" novalidate>${field("code",t("code"),{num:1,max:6,hint:t("demoCode"),ac:"one-time-code"})}<button class="btn" type="submit">${t("confirm")}</button></form>`)}
-function openDone(p){sheet(t("doneT"),`<div class="done paid"><div class="bars fresh" aria-hidden="true">${p.items.slice(0,8).map(()=>`<i class="bar"></i>`).join("")}</div><p style="font-size:17px">${t(p.method=="instapay"?"doneSI":"doneS",{a:`<b>${money(p.amount)}</b>`,c:`<bdi>${p.last}</bdi>`})}</p><p class="mute small">${t("ref")} <bdi>${p.ref}</bdi></p></div><button class="btn" data-rec="${p.id}">${t("viewR")}</button><button class="btn line" data-a="close">${t("close")}</button><p class="sample">${t("sampleR")}</p>`)}
+function openDone(p){sheet(t("doneT"),`<div class="done paid"><div class="bars fresh" aria-hidden="true">${p.items.slice(0,8).map(()=>`<i class="bar"></i>`).join("")}</div><p style="font-size:17px">${t(p.method=="instapay"?"doneSI":"doneS",{a:`<b>${money(p.amount)}</b>`,c:`<bdi>${p.last}</bdi>`})}</p><p class="mute small">${t("ref")} <bdi>${p.ref}</bdi></p></div>${chqAsk(p)}<button class="btn" data-rec="${p.id}">${t("viewR")}</button><button class="btn line" data-a="close">${t("close")}</button><p class="sample">${t("sampleR")}</p>`)}
 const openReset=()=>sheet(t("resetT"),`<p>${t("resetS")}</p><form data-form="reset1" novalidate>${field("mobile",t("mobile"),{num:1,max:11})}<button class="btn" type="submit">${t("sendCode")}</button></form>`);
 
 /* ============================ FORMS ============================ */
@@ -663,8 +665,8 @@ async card(f,d){const e={},n=digits(d.card),x=digits(d.exp),mm=+x.slice(0,2),end
   if(n&&n[0]!="4")e.card=t("eVisa");else if(n.length!=16||!luhn(n))e.card=t("eCard");else if(!["4242424242424242","4000000000000002"].includes(n))e.card=t("eTest");
   if(x.length!=4||mm<1||mm>12||end<=TODAY)e.exp=t("eExp");if(digits(d.cvv).length!=3)e.cvv=t("eCvv");if(!d.cname.trim())e.cname=t("eReq",{f:S.lang=="en"?"name as shown on the card":t("cname")});
   if(!setErr(f,e))return;try{await busy(f,()=>api.startPayment(payN,n));if(f.isConnected&&dlg.open)openBank()}catch(x){if(!TXT.en[x])throw x;setErr(f,{_:t(x)});$(".alert",f).scrollIntoView({block:"center"})}},
-async bank(f,d){const wq=S.wreq;try{lastPay=await busy(f,()=>api.confirmPayment(digits(d.code),wq));S.sel=1;S.fresh=lastPay.items;S.wreq=false;render();openDone(lastPay);S.fresh=lastPay.items;if(wq)toast(t("wreqOk"))}catch(x){if(!TXT.en[x])throw x;setErr(f,{code:t(x)})}},
-async off(f,d){if(!S.proof)return setErr(f,{proof:t("eProof")});const wq=S.wreq;try{const rec=await busy(f,()=>api.submitOffline(payN,S.om,S.proof,wq));S.proof=null;S.pick=[];S.wreq=false;render();openSent(rec);if(wq)toast(t("wreqOk"))}catch(x){if(!TXT.en[x])throw x;setErr(f,{_:t(x)})}}
+async bank(f,d){try{lastPay=await busy(f,()=>api.confirmPayment(digits(d.code)));S.sel=1;S.fresh=lastPay.items;render();openDone(lastPay);S.fresh=lastPay.items}catch(x){if(!TXT.en[x])throw x;setErr(f,{code:t(x)})}},
+async off(f,d){if(!S.proof)return setErr(f,{proof:t("eProof")});try{const rec=await busy(f,()=>api.submitOffline(payN,S.om,S.proof));S.proof=null;S.pick=[];render();openSent(rec)}catch(x){if(!TXT.en[x])throw x;setErr(f,{_:t(x)})}}
 };
 document.addEventListener("submit",e=>{e.preventDefault();const f=e.target;if($("button[type=submit]",f).disabled)return;F[f.dataset.form](f,Object.fromEntries(new FormData(f)))});
 document.addEventListener("input",e=>{const i=e.target;if(i.id=="card")i.value=digits(i.value).slice(0,16).replace(/(.{4})(?=.)/g,"$1 ");
@@ -681,11 +683,11 @@ proofPick(){const i=$("#proofin",dlg);if(i)i.click()},
 reset:openReset,resend(){toast(t("resent"))},more(){S.more+=12;const y=scrollY;render();scrollTo(0,y)},
 logout(){S.user=null;S.sel=1;S.pick=[];S.py=null;S.more=6;S.filter="toPay";S.year="";go("login")},
 close(){dlg.close()},print(){window.print()},
-wreq(){S.wreq=!S.wreq;openPay(payN)},newProd:openNewProd,productsInfo:openProductsInfo,contact:openContact,cert:openCert,faq:openFaq,myData:openData,
+wreq(id){const p=api.payments().find(x=>x.id==id);if(p&&api.requestWreq(p.items)){p.status=="review"?openSent(p):openDone(p);toast(t("wreqOk"))}},newProd:openNewProd,productsInfo:openProductsInfo,contact:openContact,cert:openCert,faq:openFaq,myData:openData,
 complaint(){toast(t("complaintDone"))},certReq(){toast(t("certDone"))},dataReq(){toast(t("dataDone"))}};
 document.addEventListener("click",e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)dlg.close();return}
   const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-  if(d.a)A[d.a](b);else if(d.pm){S.pm=d.pm;openPay(payN)}else if(d.om){S.om=d.om;openPay(payN)}else if(d.go)go(d.go);else if(d.paynos)openPay(d.paynos.split(",").map(Number));else if(d.inst)openInst(+d.inst);else if(d.rec)openRec(+d.rec);else if(d.ad){toast(t("adDemo"))}
+  if(d.a)A[d.a](b);else if(d.wreq)A.wreq(+d.wreq);else if(d.pm){S.pm=d.pm;openPay(payN)}else if(d.om){S.om=d.om;openPay(payN)}else if(d.go)go(d.go);else if(d.paynos)openPay(d.paynos.split(",").map(Number));else if(d.inst)openInst(+d.inst);else if(d.rec)openRec(+d.rec);else if(d.ad){toast(t("adDemo"))}
   else if(d.filter){S.filter=d.filter;render()}else if("year"in d){S.year=d.year;render()}
   else if(d.yr!==undefined){S.py=+d.yr;const y=scrollY;render();scrollTo(0,y)}
   else if(d.recv!==undefined){const no=+d.recv,p0=api.payments().find(x=>x.status=="ok"&&x.items.includes(no));if(p0)openRec(p0.id);else openInst(no)}
