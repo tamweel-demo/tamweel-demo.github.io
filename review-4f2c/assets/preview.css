@@ -892,3 +892,15 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
    visitor sees which card the page landed on. */
 .dgroup{transition:box-shadow .35s ease}
 #groups .dgroup.devhit{box-shadow:0 0 0 4px rgba(50,79,227,.30)}
+
+/* build 98: the logo band is one framed card at every width — on phones it used to run edge
+   to edge with only hairline rules — and the logos share one optical weight. */
+.logobar{--u:1px;border-top:1px solid #DFDCD3;border-bottom:1px solid #DFDCD3;touch-action:pan-y}
+@media(max-width:760px){
+  .logobar{margin-inline:0;border:1px solid #DFDCD3;border-radius:18px}
+}
+.lgitem img{height:calc(var(--h, 56) * var(--u));width:auto;max-width:none}
+@media(max-width:640px){
+  .logobar{--u:.68px}
+  .lgitem img{height:calc(var(--h, 56) * var(--u));max-width:none}
+}
