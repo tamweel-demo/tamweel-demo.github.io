@@ -180,6 +180,11 @@ dialog::backdrop{background:#1a2147a6}
 <style>
 .pswitch{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 10px;margin:0 0 4px}
 .pswitch::-webkit-scrollbar{display:none}
+.csw{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;margin:0 0 2px}
+.csw button{min-height:58px;min-width:0;overflow:hidden;padding:8px 12px;gap:2px;font-size:12.5px;line-height:1.45;justify-content:center}
+.csw b{font-size:11px;font-weight:600;color:#8B93A3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.csw bdi{font-weight:700;white-space:nowrap;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.csw [aria-pressed=true] b{color:#2C3E63}
 .pchip{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;align-items:flex-start;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer;font:inherit;text-align:start;min-height:52px}
 .pchip .pnm{font-size:13px;font-weight:800;color:#0B1424}
 .pchip .pno{font-size:11px;color:#8B93A3}
@@ -570,6 +575,7 @@ inst(){const all=api.schedule(),u=all.filter(s=>!s.paid),c=api.contract();
   const MN=S.lang=="ar"?["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const picked=all.filter(s=>S.pick.includes(s.no));
   return`<div class="titl"><h1 tabindex="-1">${t("inst")}</h1><p class="mute">${t("instS")}</p></div>
+  <div class="pms csw" role="group" aria-label="${t("myProducts")}">${api.products().map(pp=>`<button type="button" data-sw="${pp.i}" aria-pressed="${pp.i==api.active()}"><bdi>${esc(pp.contract)}</bdi><b>${t(pp.typeKey)}</b></button>`).join("")}</div>
   <section class="sec"><div class="planh"><span>${t("planTerm",{y:Math.round(c.term/12),n:c.term})}</span><span class="mute">${t("planPaid",{p:all.length-u.length,t:all.length})}</span></div>
   <div class="pygrid">${years.map(yy=>{const a=all.filter(s=>s.due.getFullYear()==yy),p=a.filter(s=>s.paid).length,dn=p==a.length;return `<button class="py${dn?" done":""}${yy==y?" on":""}" data-yr="${yy}"><b>${yy}</b><span>${dn?t("done"):""}</span></button>`}).join("")}</div>
   <div class="planh"><span>${y}</span><span class="mute">${t("paidInYear",{p:paidY,n:inY.length})}</span></div>
@@ -697,6 +703,7 @@ document.addEventListener("click",e=>{if(e.target===dlg){const r=dlg.getBounding
   else if(d.mon!==undefined){const no=+d.mon;const s0=api.schedule()[no-1];if(s0.review){const pr=api.payments().find(x=>x.status=="review"&&x.items.includes(no));if(pr)openRec(pr.id)}else if(!s0.paid){S.pick=S.pick.includes(no)?S.pick.filter(x=>x!==no):S.pick.concat([no]);const y=scrollY;render();scrollTo(0,y)}}
   else if(d.pd!==undefined)pgo(+d.pd);
   else if(d.ai!==undefined)adgo(+d.ai);
+  else if(d.sw!==undefined){api.setActive(+d.sw);S.sel=1;S.pick=[];S.py=null;S.more=6;S.year="";S.ct=[];render()}
   else if(d.prod!==undefined){api.setActive(+d.prod);S.sel=1;S.pick=[];S.py=null;S.more=6;S.year="";go("home")}
   else if(d.ctr!==undefined){const ci=+d.ctr;S.ct=S.ct.includes(ci)?S.ct.filter(x=>x!==ci):S.ct.concat([ci]);const y=scrollY;render();scrollTo(0,y)}});
 dlg.addEventListener("close",()=>{dlg.innerHTML="";if(S.fresh.length&&S.view=="home")render()});
