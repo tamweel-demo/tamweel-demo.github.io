@@ -433,7 +433,7 @@ const api=(()=>{
     sched.forEach(s=>{if(!s.paid&&s.due<TODAY)s.fee=Math.round(cfg.monthly*.0005*Math.round((TODAY-s.due)/DAY))}); // sample late-fee rule
     const reqs=[];
     const add=(date,items,amount,method,last,status="ok")=>pays.unshift({id:pays.length+1,date,items,amount,method,last,status,chqs:items.map(n=>sched[n-1].chq),ref:"SMP-"+(100200+pays.length*37)});
-    const revIdx=cfg.review?cfg.paid-2:-1;
+    const revIdx=cfg.review?cfg.paid-1:-1;
     for(let i=0;i<cfg.paid;i++){if(i===revIdx)continue;const m=i%6==0?"bank":i%4==0?"instapay":"visa";add(new Date(+sched[i].due-(i%4)*DAY),[i+1],cfg.monthly,m,m=="visa"?"4242":"")}
     if(revIdx>=0){const k=revIdx;sched[k].paid=false;sched[k].review=true;pays.unshift({id:pays.length+1,date:new Date(+sched[k].due-3*DAY),items:[k+1],amount:cfg.monthly,method:"deposit",last:"",status:"review",chqs:[sched[k].chq],ref:"SMP-"+(100200+pays.length*37)})}
     pays.sort((a,b)=>b.date-a.date);
