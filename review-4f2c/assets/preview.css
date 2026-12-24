@@ -812,3 +812,9 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
   .prod-slider .parrow svg{width:14px;height:14px}
   .pslides .prod .pbody{padding:18px}
 }
+
+/* build 80: developer logos in the approved-projects block show in full colour.
+   The block used a grayscale/60% treatment that only cleared on hover, and phones never hover,
+   so every logo sat faded. */
+.dgroup .dlogo.has img{filter:none;opacity:1}
+.dgroup .dlogo.has{border-color:#DCE3F2}
