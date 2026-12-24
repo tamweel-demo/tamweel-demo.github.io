@@ -175,7 +175,7 @@ dialog::backdrop{background:#1a2147a6}
 }
 @media(max-width:899px){.home{display:grid;gap:28px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{body>*:not(dialog){display:none!important}dialog{position:static;max-height:none;width:100%}.sheet .btn,.x{display:none}}
+/* print styles live in the print block at the end of the stylesheets */
 </style>
 <style>
 .pswitch{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 10px;margin:0 0 4px}
@@ -343,6 +343,36 @@ dialog::backdrop{background:#1a2147a6}
 .upv{display:flex;align-items:center;gap:12px}
 .upv img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .proofimg{width:100%;max-height:220px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#F7F8FC}
+/* ===== print: clean A4 receipt ===== */
+@media print{
+ @page{size:A4;margin:0}
+ *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ html,body{margin:0!important;padding:0!important;background:#fff!important;color:#0B1424!important}
+ body>*:not(dialog){display:none!important}
+ dialog{position:static!important;inset:auto!important;display:block!important;margin:0!important;width:100%!important;max-width:100%!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;padding:0!important;background:#fff!important}
+ dialog::backdrop{display:none!important}
+ .sheet{display:flex!important;flex-direction:column!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-height:0!important;padding:18mm 20mm 12mm!important;gap:0!important;background:#fff!important}
+ .sheet>.logo{order:-2;align-self:flex-start!important;height:52px!important;width:auto!important;max-width:none!important;margin:0 0 8mm!important}
+ .sheet header{order:-1;position:static!important;display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:8mm!important;background:#fff!important;border-bottom:2.5px solid #324EDE!important;padding:0 0 5mm!important;margin:0 0 7mm!important}
+ .sheet header h2{font-size:26px!important;line-height:1.2!important;letter-spacing:-.01em!important;font-weight:700!important}
+ .sheet .x,.sheet .btn,.sheet .toast,.sheet .upf{display:none!important}
+ .kv{display:block!important;font-size:15px!important;line-height:1.5!important}
+ .kv>div{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:10mm!important;border-bottom:1px solid #E7EBF3!important;padding:4.2mm 0!important;break-inside:avoid}
+ .kv dt{color:#5C667A!important;font-size:13px!important;flex:0 0 auto}
+ .kv dd{font-weight:600!important;text-align:end!important;overflow-wrap:anywhere}
+ .kv>.kvnote{display:block!important;border:0!important;padding:6mm 0 0!important}
+ .kv>.kvnote .note{background:#F2F5FD!important;border-radius:3mm!important;padding:4mm 5mm!important;font-size:12.5px!important;line-height:1.55!important}
+ .kv .tot{margin-top:7mm!important;border:0!important;border-radius:4mm!important;background:#F2F5FD!important;padding:6.5mm 7mm!important;font-size:15px!important;align-items:center!important}
+ .kv .tot dd{font-size:26px!important;font-weight:800!important;color:#0B1424!important}
+ .kv dd.st,.kv .st{display:inline-block!important;padding:1.2mm 3.2mm!important;border-radius:2mm!important;font-size:12.5px!important;font-weight:700!important;line-height:1.35!important}
+ .kv dd.st.o,.kv .st.o{background:#E7F5EC!important;color:#1B7346!important}
+ .kv dd.st.w,.kv .st.w{background:#FBF1DC!important;color:#95650F!important}
+ .kv dd.st.l,.kv .st.l{background:#FCEAEA!important;color:#A8261F!important}
+ .kv dd.st.n,.kv .st.n{background:#EEF1FB!important;color:#2B3F9E!important}
+ .sheet>.note{margin:6mm 0 0!important;background:#F2F5FD!important;border-radius:3mm!important;padding:4mm 5mm!important;font-size:12.5px!important;line-height:1.55!important}
+ .proofimg{align-self:flex-start!important;break-inside:avoid!important;max-height:70mm!important;width:auto!important;max-width:100%!important;border-radius:3mm!important;margin-top:7mm!important;border:1px solid #E7EBF3!important;background:#fff!important}
+ .sample{margin:8mm 0 0!important;padding-top:7mm!important;border-top:1px solid #E7EBF3!important;text-align:center!important;font-size:11px!important;color:#7A8398!important}
+}
 </style>
 </head>
 <body>
