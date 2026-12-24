@@ -12,6 +12,22 @@ var GROUPS = [{"c": "طلعت مصطفى", "p": ["الرحاب", "مدينتى",
   var q = document.getElementById("q") || { value: "" };
   var sort = document.getElementById("sort") || { value: "site", addEventListener: function () {} };
   var list = GROUPS.slice();
+  /* build 88: six companies per page, then a pager in the same style as the units page */
+  var PAGE = 6;
+  var page = 1;
+  var pagerEl = document.getElementById("groups-pager");
+
+  function renderPager(pages) {
+    if (!pagerEl) return;
+    if (pages <= 1) { pagerEl.hidden = true; pagerEl.innerHTML = ""; return; }
+    pagerEl.hidden = false;
+    var html = '<button type="button" data-page="' + (page - 1) + '"' + (page === 1 ? " disabled" : "") + ' aria-label="الصفحة السابقة">السابق</button>';
+    for (var n = 1; n <= pages; n++) {
+      html += '<button type="button" data-page="' + n + '"' + (n === page ? ' aria-current="page"' : "") + ' aria-label="صفحة ' + n + '">' + n + "</button>";
+    }
+    html += '<button type="button" data-page="' + (page + 1) + '"' + (page === pages ? " disabled" : "") + ' aria-label="الصفحة التالية">التالي</button>';
+    pagerEl.innerHTML = html;
+  }
 
   function initials(name) {
     var w = name.replace(/[()،,]/g, " ").split(/\s+/).filter(Boolean);
@@ -25,7 +41,7 @@ var GROUPS = [{"c": "طلعت مصطفى", "p": ["الرحاب", "مدينتى",
     return n + " مشروع معتمد";
   }
 
-  function render() {
+  function render(keepPage) {
     var term = (q.value || "").trim();
     var items = list.filter(function (g) {
       if (!term) return true;
@@ -40,7 +56,13 @@ var GROUPS = [{"c": "طلعت مصطفى", "p": ["الرحاب", "مدينتى",
     if (devEl) devEl.textContent = items.length;
     if (projEl) projEl.textContent = items.reduce(function (s, g) { return s + g.p.length; }, 0);
 
-    host.innerHTML = items.map(function (g) {
+    var pages = Math.max(1, Math.ceil(items.length / PAGE));
+    if (!keepPage) page = 1;
+    if (page > pages) page = pages;
+    if (page < 1) page = 1;
+    var slice = items.slice((page - 1) * PAGE, page * PAGE);
+
+    host.innerHTML = slice.map(function (g) {
       var many = g.p.length > 12;
       var chips = g.p.map(function (p) {
         return '<a class="pchip" href="calculator.html">' + esc(p) + "</a>";
@@ -61,6 +83,8 @@ var GROUPS = [{"c": "طلعت مصطفى", "p": ["الرحاب", "مدينتى",
       "</section>";
     }).join("");
 
+    renderPager(pages);
+
     host.querySelectorAll(".more2").forEach(function (b) {
       b.addEventListener("click", function () {
         var box = b.previousElementSibling;
@@ -70,7 +94,19 @@ var GROUPS = [{"c": "طلعت مصطفى", "p": ["الرحاب", "مدينتى",
     });
   }
 
+  if (pagerEl) pagerEl.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("button[data-page]") : null;
+    if (!btn || btn.disabled) return;
+    var n = parseInt(btn.getAttribute("data-page"), 10);
+    if (!n || n === page) return;
+    page = n;
+    render(true);
+    var sec = document.getElementById("approved");
+    var top = (sec ? sec.getBoundingClientRect().top : 0) + window.pageYOffset - 84;
+    window.scrollTo({ top: top > 0 ? top : 0, behavior: "smooth" });
+  });
+
   render();
-  if (q.addEventListener) q.addEventListener("input", render);
-  if (sort.addEventListener) sort.addEventListener("change", render);
+  if (q.addEventListener) q.addEventListener("input", function () { render(); });
+  if (sort.addEventListener) sort.addEventListener("change", function () { render(); });
 })();
