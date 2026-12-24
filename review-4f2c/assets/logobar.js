@@ -5,9 +5,11 @@ window.LOGOBAR = [{"f": "official-palmhills.png", "a": "بالم هيلز", "p":
   "use strict";
   var hosts = document.querySelectorAll("[data-logobar]");
   if (!hosts.length) return;
+  var APPROVED = "https://tamweel-mortgage.com/ar/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9-%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D9%85%D8%AF%D8%A9/";
   var html = window.LOGOBAR.map(function (o) {
-    return '<span class="lgitem" data-plate="' + o.p + '"><img src="assets/logos/' + o.f +
-           '" alt="' + o.a + '" title="' + o.a + '" loading="lazy" decoding="async"></span>';
+    return '<span class="lgitem" data-plate="' + o.p + '"><a href="' + APPROVED +
+           '" target="_blank" rel="noopener" title="مشاريع ' + o.a + ' في صفحة المشاريع المعتمدة">' +
+           '<img src="assets/logos/' + o.f + '" alt="' + o.a + '" loading="lazy" decoding="async"></a></span>';
   }).join("");
   for (var i = 0; i < hosts.length; i++) {
     var track = hosts[i].querySelector(".logotrack");
