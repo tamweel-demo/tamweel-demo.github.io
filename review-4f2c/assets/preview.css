@@ -782,3 +782,10 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
   .pslides .prod .pbody .pdocs li{line-height:1.6}
   .pslides .prod .pbody .btn{margin-top:14px}
 }
+/* build 76: identical card rectangle + illustration frame on every mobile card */
+@media(max-width:900px){
+  .pslides .prod{grid-template-columns:minmax(0,1fr)!important;align-content:start;align-items:start}
+  .pslides .prod .pbody{grid-column:1!important}
+  .pslides .prod .pimg{position:relative;width:100%;height:auto;aspect-ratio:16/9;display:block;padding:0}
+  .pslides .prod .pimg img{position:absolute;top:8px;left:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain;display:block}
+}
