@@ -90,7 +90,7 @@ form{display:grid;gap:16px}
 .head{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:#fff}
 .head .logo{height:30px}
 nav.tabs{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;font-size:12px;color:var(--mute);font-weight:500}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:0 4px;font-size:11.5px;line-height:1.2;text-align:center;color:var(--mute);font-weight:500}
 nav.tabs [aria-current]{color:var(--blue);font-weight:650}
 nav.tabs .logo{display:none}
 main{padding:22px 20px 110px;width:100%;max-width:1080px;margin:0 auto;display:grid;gap:26px;align-content:start}
@@ -269,7 +269,7 @@ signupSub:"Use the details on your finance contract.",name:"Full name",nid:"Nati
 passHint:"At least 8 characters, with a letter and a number.",agree:"I agree to the terms of use and privacy policy.",cont:"Continue",haveAcc:"Already signed up?",back:"Back",
 otpT:"Enter the code",otpS:"We sent a 6-digit code to",code:"Code",demoCode:"Demo code: 123456",create:"Create account",resend:"Send a new code",resent:"New code sent",
 resetT:"Reset password",resetS:"Enter your mobile number and we'll send you a code.",sendCode:"Send code",newPass:"New password",savePass:"Save password",saved:"Password saved. Log in with your new password.",
-home:"Home",inst:"Installments",hist:"Payments",acct:"Account",hello:"Hello, ",
+home:"Home",inst:"Installments & payments",hist:"Payments",acct:"Account",hello:"Hello, ",
 nextDue:"Next installment",amtDue:"Amount due",overdueT:"1 installment overdue",overdueN:"{n} installments overdue",pay:"Pay",payNow:"Pay with Visa",lateFee:"Late fee",installment:"Installment",dueOn:"Due",allPaid:"All installments are paid",allPaidS:"There is nothing left to pay on this contract.",
 planT:"Your finance plan",planS:"<b>{p} of {t}</b> installments paid",remaining:"Remaining",paid:"Paid",overdue:"Overdue",dueNow:"Due next",upcoming:"Upcoming",
 recent:"Recent payments",seeAll:"See all",
@@ -301,7 +301,7 @@ signupSub:"استخدم البيانات المكتوبة في عقد التمو
 passHint:"8 أحرف على الأقل، تشمل حرفًا ورقمًا.",agree:"أوافق على شروط الاستخدام وسياسة الخصوصية.",cont:"متابعة",haveAcc:"لديك حساب بالفعل؟",back:"رجوع",
 otpT:"أدخل الرمز",otpS:"أرسلنا رمزًا من 6 أرقام إلى",code:"الرمز",demoCode:"الرمز التجريبي: 123456",create:"إنشاء الحساب",resend:"إرسال رمز جديد",resent:"تم إرسال رمز جديد",
 resetT:"إعادة تعيين كلمة المرور",resetS:"أدخل رقم الموبايل وسنرسل لك رمزًا.",sendCode:"إرسال الرمز",newPass:"كلمة المرور الجديدة",savePass:"حفظ كلمة المرور",saved:"تم حفظ كلمة المرور. سجّل الدخول بها الآن.",
-home:"الرئيسية",inst:"الأقساط",hist:"المدفوعات",acct:"حسابي",hello:"أهلًا، ",
+home:"الرئيسية",inst:"الأقساط والمدفوعات",hist:"المدفوعات",acct:"حسابي",hello:"أهلًا، ",
 nextDue:"القسط القادم",amtDue:"المبلغ المستحق",overdueT:"قسط واحد متأخر",overdueN:"أقساط متأخرة: {n}",pay:"ادفع",payNow:"ادفع بفيزا",lateFee:"غرامة تأخير",installment:"القسط",dueOn:"يستحق في",allPaid:"تم سداد كل الأقساط",allPaidS:"لا يوجد أي مبلغ متبقٍ على هذا العقد.",
 planT:"خطة التمويل",planS:"تم سداد <b>{p} من {t}</b> قسطًا",remaining:"المتبقي",paid:"مدفوع",overdue:"متأخر",dueNow:"المستحق التالي",upcoming:"قادم",
 recent:"آخر المدفوعات",seeAll:"عرض الكل",
