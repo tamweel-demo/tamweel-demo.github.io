@@ -834,3 +834,20 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
 /* build 86: every project chip inside an approved-projects card gets a frame in the brand accent colour */
 #groups .pchip{border-color:#324FE3}
 #groups .pchip:hover{background:#F2F5FD}
+
+/* build 87: the logo marquee band is gone, so the section head no longer needs the
+   old 40px clearance before the counters — close the dead space on phones. */
+@media(max-width:900px){
+  #approved .sec-head{margin-bottom:20px}
+  #approved .sec-head p{margin-top:6px}
+}
+
+/* build 87 (cont.): he asked for any exaggerated spacing in the approved-projects block to go.
+   Phones get tighter cards, card gaps and chips; desktop keeps the approved 3-up rhythm. */
+@media(max-width:900px){
+  #groups{gap:12px}
+  #groups .dgroup{padding:14px 16px}
+  #groups .dhead{margin-bottom:10px}
+  #groups .pchips{gap:6px}
+  #groups .more2{margin-top:8px}
+}
