@@ -764,3 +764,21 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
   .pslides .prod .pbody .pdocs{margin-top:6px}
   .pslides .prod .pbody .pdocs li{line-height:1.7}
 }
+/* build 75: breathing room between the documents list and the CTA on mobile cards */
+@media(max-width:900px){
+  .pslides .prod .pbody .pdocs{margin-bottom:2px}
+  .pslides .prod .pbody .btn{margin-top:18px}
+}
+/* build 75b: compress the mobile card column so a card fits a phone screen */
+@media(max-width:900px){
+  .pslides .prod .pimg{aspect-ratio:16/9}
+  .pslides .prod .pbody{padding:16px}
+  .pslides .prod .pbody h2{font-size:20px;margin-bottom:6px}
+  .pslides .prod .pbody .pdesc{margin-bottom:0}
+  .pslides .prod .pbody .psol{margin-top:4px}
+  .pslides .prod .pbody .psol li{line-height:1.6}
+  .pslides .prod .pbody .plab{margin:8px 0 2px}
+  .pslides .prod .pbody .pex{margin:8px 0 0;line-height:1.7}
+  .pslides .prod .pbody .pdocs li{line-height:1.6}
+  .pslides .prod .pbody .btn{margin-top:14px}
+}
