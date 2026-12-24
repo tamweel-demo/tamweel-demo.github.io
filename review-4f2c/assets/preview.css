@@ -818,3 +818,10 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
    so every logo sat faded. */
 .dgroup .dlogo.has img{filter:none;opacity:1}
 .dgroup .dlogo.has{border-color:#DCE3F2}
+
+/* build 82: MD portrait one size up (desktop column wider, phone portrait wider) */
+.ab-md{grid-template-columns:minmax(260px,380px) 1fr}
+@media(max-width:900px){
+  .ab-md{grid-template-columns:1fr}
+  .ab-md .ab-portrait{max-width:320px}
+}
