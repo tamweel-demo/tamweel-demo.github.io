@@ -750,3 +750,7 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
   .pslides .prod .pimg{aspect-ratio:auto;height:auto;align-self:auto;margin:12px;padding:8px;background:#fff;border:1px solid #324EDE;border-radius:14px;overflow:hidden;display:block}
   .pslides .prod .pimg img{width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;display:block}
 }
+/* build 72: المستندات المطلوبة heading matches مثال محسوب (same brand blue, same size) */
+.pslides .prod .pbody .plab-docs{color:#324EDE;font-size:12px;font-weight:800;line-height:1.6;letter-spacing:.02em}
+/* build 72: keep spec labels (سقف التمويل etc.) on one line on mobile */
+@media(max-width:900px){.pslides .prod .pbody .pspec li span{white-space:nowrap}}
