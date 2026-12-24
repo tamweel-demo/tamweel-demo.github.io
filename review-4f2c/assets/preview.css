@@ -754,3 +754,13 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
 .pslides .prod .pbody .plab-docs{color:#324EDE;font-size:12px;font-weight:800;line-height:1.6;letter-spacing:.02em}
 /* build 72: keep spec labels (سقف التمويل etc.) on one line on mobile */
 @media(max-width:900px){.pslides .prod .pbody .pspec li span{white-space:nowrap}}
+/* build 73: mobile product cards — shorter spec column, one-line سقف التمويل row */
+.val-short{display:none}
+@media(max-width:900px){
+  .val-full{display:none}
+  .val-short{display:inline}
+  .pslides .prod .pbody .pspec{margin-top:6px}
+  .pslides .prod .pbody .pspec li{padding:4px 0;line-height:1.5}
+  .pslides .prod .pbody .pdocs{margin-top:6px}
+  .pslides .prod .pbody .pdocs li{line-height:1.7}
+}
