@@ -825,3 +825,8 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
   .ab-md{grid-template-columns:1fr}
   .ab-md .ab-portrait{max-width:320px}
 }
+
+/* build 84: approved-projects cards — three per row on desktop, one per row on phones */
+@media(min-width:901px){
+  #groups{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+}
