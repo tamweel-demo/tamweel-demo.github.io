@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=63">
 <link rel="stylesheet" href="assets/premium.css?v=63">
-<link rel="stylesheet" href="assets/preview.css?v=63">
+<link rel="stylesheet" href="assets/preview.css?v=71">
 <link rel="icon" type="image/png" href="assets/icon-192.png?v=59"><link rel="apple-touch-icon" href="assets/icon-192.png?v=59">
 </head>
 <body>
@@ -70,10 +70,10 @@
         <label class="uf span2"><span>السعر (جنيه)</span>
           <span class="uf-two"><input id="f-price-min" type="number" min="0" step="100000" placeholder="من"><input id="f-price-max" type="number" min="0" step="100000" placeholder="إلى"></span>
         </label>
-        <label class="uf"><span>مدة التقسيط</span>
+        <label class="uf uf-half"><span>مدة التقسيط</span>
           <select id="f-yrs"><option value="">أي مدة</option><option value="5">حتى 5 سنين</option><option value="7">حتى 7 سنين</option><option value="10">حتى 10 سنين</option><option value="15">حتى 15 سنة</option></select>
         </label>
-        <label class="uf"><span>الترتيب</span>
+        <label class="uf uf-half"><span>الترتيب</span>
           <select id="f-sort"><option value="def">الترتيب الافتراضي</option><option value="cheap">الأرخص أولًا</option><option value="rich">الأغلى أولًا</option><option value="big">الأكبر مساحة</option></select>
         </label>
       </div>
@@ -84,6 +84,7 @@
     </form>
     <p class="uf-empty" id="units-empty" hidden>مفيش وحدات مطابقة للفلاتر دي. جرّب توسيع نطاق السعر أو المساحة، أو اضغط «مسح الفلاتر».</p>
     <div class="grid3" id="units-grid" data-limit="0"></div>
+    <nav class="pager" id="units-pager" aria-label="صفحات الوحدات" hidden></nav>
   </div>
 </section>
 
@@ -142,7 +143,7 @@ var GROUPS = [{"c": "أركو", "p": ["رويال ميدوز", "ميدوز با�
 </script>
 <script src="assets/preview.js?v=63"></script>
 <script src="assets/logobar.js?v=63"></script>
-<script src="assets/units.js?v=63"></script>
+<script src="assets/units.js?v=71"></script>
   <script src="assets/app.js?v=63"></script>
 <script>
 (function(){

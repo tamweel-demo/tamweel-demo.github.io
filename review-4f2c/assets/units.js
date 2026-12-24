@@ -77,12 +77,33 @@
     big: function (a, b) { return b.area - a.area; }
   };
 
-  var render = function () {
+  var PAGE = 10;
+  var page = 1;
+  var pagerEl = document.getElementById("units-pager");
+
+  var renderPager = function (pages) {
+    if (!pagerEl) return;
+    if (pages <= 1) { pagerEl.hidden = true; pagerEl.innerHTML = ""; return; }
+    pagerEl.hidden = false;
+    var html = '<button type="button" data-page="' + (page - 1) + '"' + (page === 1 ? " disabled" : "") + ' aria-label="الصفحة السابقة">السابق</button>';
+    for (var p = 1; p <= pages; p++) {
+      html += '<button type="button" data-page="' + p + '"' + (p === page ? ' aria-current="page"' : "") + ' aria-label="صفحة ' + p + '">' + p + "</button>";
+    }
+    html += '<button type="button" data-page="' + (page + 1) + '"' + (page === pages ? " disabled" : "") + ' aria-label="الصفحة التالية">التالي</button>';
+    pagerEl.innerHTML = html;
+  };
+
+  var render = function (keepPage) {
     var list = UNITS.filter(match);
     if (sorters[F.sort]) list = list.slice().sort(sorters[F.sort]);
+    var pages = Math.max(1, Math.ceil(list.length / PAGE));
+    if (!keepPage) page = 1;
+    if (page > pages) page = pages;
+    if (page < 1) page = 1;
     if (countEl) countEl.textContent = list.length ? "عدد النتائج: " + list.length + " وحدة" : "مفيش نتائج مطابقة";
     if (emptyEl) emptyEl.hidden = list.length > 0;
-    grid.innerHTML = list.map(function (u) {
+    var slice = list.slice((page - 1) * PAGE, page * PAGE);
+    grid.innerHTML = slice.map(function (u) {
       var thumbs = u.more.map(function (m) {
         return '<img src="assets/units/' + m + '.jpg" alt="" loading="lazy">';
       }).join("");
@@ -99,8 +120,21 @@
         '<a class="btn sm block" href="calculator.html?price=' + u.price + "&area=" + u.area + '">احسب قسطها</a>' +
         "</div></article>";
     }).join("");
+    renderPager(pages);
     if (window.__animRefresh) window.__animRefresh();
   };
+
+  if (pagerEl) pagerEl.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("button[data-page]") : null;
+    if (!btn || btn.disabled) return;
+    var p = parseInt(btn.getAttribute("data-page"), 10);
+    if (!p || p === page) return;
+    page = p;
+    render(true);
+    var sec = document.getElementById("units");
+    var top = (sec ? sec.getBoundingClientRect().top : 0) + window.pageYOffset - 84;
+    window.scrollTo({ top: top > 0 ? top : 0, behavior: "smooth" });
+  });
 
   /* type chips keep working on top of the filters */
   var chips = document.querySelectorAll("[data-filter]");
