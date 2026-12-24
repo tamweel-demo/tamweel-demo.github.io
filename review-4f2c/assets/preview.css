@@ -904,3 +904,13 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
   .logobar{--u:.68px}
   .lgitem img{height:calc(var(--h, 56) * var(--u));max-width:none}
 }
+
+/* build 99: the logos used to be chopped off at the band's frame — the soft edge was only
+   ~35px wide on phones, so a logo was cut in half. The fade is now wide and smooth on both
+   edges at every width, so logos dissolve into the frame instead of being sliced. */
+.logobar::before,.logobar::after{width:clamp(84px,9vw,168px)}
+.logobar::before{background:linear-gradient(to left,#fff 0%,rgba(255,255,255,.96) 26%,rgba(255,255,255,.62) 58%,rgba(255,255,255,0) 100%)}
+.logobar::after{background:linear-gradient(to right,#fff 0%,rgba(255,255,255,.96) 26%,rgba(255,255,255,.62) 58%,rgba(255,255,255,0) 100%)}
+@media(max-width:640px){
+  .logobar::before,.logobar::after{width:clamp(72px,22vw,96px)}
+}
