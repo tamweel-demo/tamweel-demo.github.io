@@ -854,7 +854,10 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
   #groups .more2{margin-top:8px}
 }
 
-/* build 91: chips collapse to a single row behind «عرض المزيد», and carry a clear black frame */
-#groups .pchips.tall{max-height:37px;-webkit-mask-image:none;mask-image:none}
-#groups .pchip{border:1px solid #0B1424;background:#fff}
+/* build 91: chips collapse to a single row behind «عرض المزيد», and carry a clear black frame.
+   build 92: every chip is the same width and height — three equal columns, so no long/short chips. */
+#groups .pchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#groups .pchips.tall{max-height:36px;-webkit-mask-image:none;mask-image:none}
+#groups .pchip{border:1px solid #0B1424;background:#fff;height:34px;line-height:32px;padding:0 8px;
+  text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 #groups .pchip:hover{background:#F2F5FD;border-color:#324FE3;color:#324FE3}

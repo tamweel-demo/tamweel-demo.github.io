@@ -65,7 +65,7 @@ var GROUPS = [{"c": "طلعت مصطفى", "p": ["الرحاب", "مدينتى",
     host.innerHTML = slice.map(function (g) {
       var many = g.p.length > 12;
       var chips = g.p.map(function (p) {
-        return '<a class="pchip" href="projects.html?proj=' + encodeURIComponent(p) + '#units">' + esc(p) + "</a>";
+        return '<a class="pchip" href="projects.html?proj=' + encodeURIComponent(p) + '#units" title="' + esc(p) + '">' + esc(p) + "</a>";
       }).join("");
       var mark = LOGOS[g.c]
         ? '<div class="dlogo has" data-plate="' + LOGOS[g.c].plate + '"><img src="assets/logos/' + LOGOS[g.c].f +
