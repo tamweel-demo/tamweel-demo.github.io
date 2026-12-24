@@ -877,3 +877,18 @@ footer.site .fnote{margin:8px 0 0;font-size:12.5px;line-height:1.8;color:#9AA3B8
   .ab-team::-webkit-scrollbar{display:none}
   .ab-team .tcard{flex:0 0 100%;min-width:0;scroll-snap-align:center}
 }
+
+/* build 96: the home logo band gets more room and bigger logos, and the logos can be pushed
+   along by hand while the band is hovered (see logobar.js). */
+.logobar{padding:clamp(34px,4.4vw,58px) 0}
+.logotrack{gap:clamp(52px,6.6vw,104px);padding-inline:clamp(28px,4.4vw,68px)}
+.lgitem img{height:clamp(50px,5.2vw,74px);max-width:260px}
+.lgitem[data-plate="dark"] img{padding:10px 15px;border-radius:12px}
+@media(max-width:640px){.lgitem img{height:42px;max-width:170px}.logotrack{gap:46px}}
+.logobar{cursor:grab}
+.logobar:active{cursor:grabbing}
+
+/* build 97: a logo tap on the home band opens the developer's card — brief ring so the
+   visitor sees which card the page landed on. */
+.dgroup{transition:box-shadow .35s ease}
+#groups .dgroup.devhit{box-shadow:0 0 0 4px rgba(50,79,227,.30)}
